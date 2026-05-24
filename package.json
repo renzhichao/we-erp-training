@@ -1,0 +1,27 @@
+{
+  "name": "we-erp",
+  "version": "1.0.0",
+  "description": "ERP 系统重构项目。",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/renzhichao/we-ERP.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/renzhichao/we-ERP/issues"
+  },
+  "homepage": "https://github.com/renzhichao/we-ERP#readme",
+  "dependencies": {
+    "playwright": "^1.60.0"
+  }
+}

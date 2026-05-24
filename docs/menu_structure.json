@@ -1,0 +1,262 @@
+[
+  {
+    "group": "01_系统管理",
+    "items": [
+      {
+        "id": "c0102",
+        "name": "角色管理",
+        "url": "Role.php"
+      },
+      {
+        "id": "c0103",
+        "name": "权限管理",
+        "url": "Purview.php"
+      },
+      {
+        "id": "c0104",
+        "name": "用户管理",
+        "url": "OrgUser.php"
+      },
+      {
+        "id": "c0109",
+        "name": "日志管理",
+        "url": "Log.php"
+      }
+    ]
+  },
+  {
+    "group": "02_基础设置",
+    "items": [
+      {
+        "id": "c0201",
+        "name": "图片上传",
+        "url": "Upload_Pic.php"
+      },
+      {
+        "id": "c0202",
+        "name": "分类维护",
+        "url": "Cate.php"
+      },
+      {
+        "id": "c0203",
+        "name": "款式维护",
+        "url": "Style.php"
+      },
+      {
+        "id": "c0205",
+        "name": "客商维护",
+        "url": "Vendor.php"
+      },
+      {
+        "id": "c0208",
+        "name": "配置管理",
+        "url": "Config.php"
+      },
+      {
+        "id": "c0209",
+        "name": "标签管理",
+        "url": "Lable.php"
+      }
+    ]
+  },
+  {
+    "group": "03_采购管理",
+    "items": [
+      {
+        "id": "c0301",
+        "name": "采购单",
+        "url": "PurOrder_Index.php"
+      },
+      {
+        "id": "c0302",
+        "name": "入库单",
+        "url": "MaterHand_Index.php"
+      }
+    ]
+  },
+  {
+    "group": "05_出库管理",
+    "items": [
+      {
+        "id": "c0501",
+        "name": "销售开单",
+        "url": "Sale_Index.php"
+      },
+      {
+        "id": "c0502",
+        "name": "事务发料单",
+        "url": "SendOut_Index.php"
+      },
+      {
+        "id": "c0503",
+        "name": "借出归还单",
+        "url": "Lendreturn_Index.php"
+      },
+      {
+        "id": "c0505",
+        "name": "客户需求单",
+        "url": "Record_Index.php"
+      },
+      {
+        "id": "c0506",
+        "name": "饰品改款单",
+        "url": "Fang_Index.php"
+      },
+      {
+        "id": "c0504",
+        "name": "处置单",
+        "url": "SaleModify.php"
+      },
+      {
+        "id": "c0511",
+        "name": "兑换记录",
+        "url": "WxJuan_Index.php"
+      },
+      {
+        "id": "c0512",
+        "name": "兑换管理",
+        "url": "WxCent_Index.php"
+      },
+      {
+        "id": "c0513",
+        "name": "电子保单",
+        "url": "WxSale_Index.php"
+      },
+      {
+        "id": "c0514",
+        "name": "绑定手机",
+        "url": "Mobile_Index.php"
+      }
+    ]
+  },
+  {
+    "group": "06_库存管理",
+    "items": [
+      {
+        "id": "c0601",
+        "name": "库存维护",
+        "url": "Mater_Storelist.php"
+      },
+      {
+        "id": "c0602",
+        "name": "库存明细",
+        "url": "Report_Storelist.php"
+      },
+      {
+        "id": "c0603",
+        "name": "盘点单",
+        "url": "Check_Index.php"
+      }
+    ]
+  },
+  {
+    "group": "07_财务管理",
+    "items": [
+      {
+        "id": "c0701",
+        "name": "费用输入",
+        "url": "Charge_Index.php"
+      },
+      {
+        "id": "c0702",
+        "name": "费用审核",
+        "url": "Charge_Check.php"
+      },
+      {
+        "id": "c0703",
+        "name": "费用查询",
+        "url": "Charge_Find.php"
+      },
+      {
+        "id": "c0704",
+        "name": "应收管理",
+        "url": "Receive_Index.php"
+      },
+      {
+        "id": "c0705",
+        "name": "费用报表",
+        "url": "Charge_Rep.php"
+      },
+      {
+        "id": "c0706",
+        "name": "收付列表",
+        "url": "Recall_Index.php"
+      },
+      {
+        "id": "c0708",
+        "name": "应付管理",
+        "url": "Pay_Index.php"
+      },
+      {
+        "id": "c0709",
+        "name": "已收统计",
+        "url": "Receive_Group.php"
+      }
+    ]
+  },
+  {
+    "group": "08_统计报表",
+    "items": [
+      {
+        "id": "c0801",
+        "name": "事务出库报表",
+        "url": "Report_Sendout.php"
+      },
+      {
+        "id": "c0803",
+        "name": "销售明细报表",
+        "url": "Report_Salelist.php"
+      },
+      {
+        "id": "c0805",
+        "name": "在库明细报表",
+        "url": "Report_Stocklist.php"
+      },
+      {
+        "id": "c0806",
+        "name": "月销售统计报表",
+        "url": "Report_SaleMaoli.php"
+      },
+      {
+        "id": "c0807",
+        "name": "销售分类统计报表",
+        "url": "Report_Salesum.php"
+      },
+      {
+        "id": "c0808",
+        "name": "会员管理表",
+        "url": "Report_SaleRule.php"
+      },
+      {
+        "id": "c0809",
+        "name": "流转记录",
+        "url": "Report_OrnaLog.php"
+      },
+      {
+        "id": "c0810",
+        "name": "销售礼品报表",
+        "url": "Report_SaleLp.php"
+      }
+    ]
+  },
+  {
+    "group": "09_其他",
+    "items": [
+      {
+        "id": "home",
+        "name": "首页-发货列表",
+        "url": "admin_start.php"
+      },
+      {
+        "id": "org",
+        "name": "切换组织",
+        "url": "Change_ORG.php"
+      },
+      {
+        "id": "pwd",
+        "name": "修改密码",
+        "url": "modifypassword.php"
+      }
+    ]
+  }
+]

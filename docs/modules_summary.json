@@ -1,0 +1,3249 @@
+[
+  {
+    "group": "01_系统管理",
+    "name": "角色管理",
+    "url": "http://203.0.113.1/liuy/web/Role.php",
+    "title": "管理后台",
+    "fieldCount": 3,
+    "tableCount": 1,
+    "buttons": [
+      "添加角色",
+      "更新成本"
+    ],
+    "tableHeaders": [
+      [
+        "角色名称",
+        "角色说明",
+        "数据天数",
+        "查看成本",
+        "操作选项"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "Cancel",
+        "label": "",
+        "type": "button"
+      },
+      {
+        "name": "Updates",
+        "label": "",
+        "type": "button"
+      },
+      {
+        "name": "turnpage",
+        "label": "",
+        "type": "select-one"
+      }
+    ],
+    "bodyPreview": " \t\n角色名称\t角色说明\t数据天数\t查看成本\t操作选项\n系统管理员\t\t100000\t是\t修改\n采购管理员\t\t100000\t是\t修改 | 删除\n后台运营管理\t运营\t100000\t是\t修改 | 删除\n平台运营管理\t摄影\t100000\t否\t修改 | 删除\n销售顾问\t\t100000\t是\t修改 | 删除\n辅助"
+  },
+  {
+    "group": "01_系统管理",
+    "name": "权限管理",
+    "url": "http://203.0.113.1/liuy/web/Purview.php",
+    "title": "管理后台",
+    "fieldCount": 1,
+    "tableCount": 1,
+    "buttons": [],
+    "tableHeaders": [
+      [
+        "岗位名称",
+        "岗位说明",
+        "操作选项",
+        "操作选项"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "turnpage",
+        "label": "",
+        "type": "select-one"
+      }
+    ],
+    "bodyPreview": "岗位名称\t岗位说明\t操作选项\t操作选项\n系统管理员\t\t菜单权限\t功能权限\n采购管理员\t\t菜单权限\t功能权限\n后台运营管理\t运营\t菜单权限\t功能权限\n平台运营管理\t摄影\t菜单权限\t功能权限\n销售顾问\t\t菜单权限\t功能权限\n辅助后台管理\t\t菜单权限\t功能权限\n 共6条记录 第一页 前一页 下一页 最末页"
+  },
+  {
+    "group": "01_系统管理",
+    "name": "用户管理",
+    "url": "http://203.0.113.1/liuy/web/OrgUser.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 0,
+    "tableCount": 0,
+    "buttons": [],
+    "tableHeaders": [],
+    "fields": [],
+    "bodyPreview": "公司名称\n六月天使珠宝\n\t"
+  },
+  {
+    "group": "01_系统管理",
+    "name": "日志管理",
+    "url": "http://203.0.113.1/liuy/web/Log.php",
+    "title": "管理后台",
+    "fieldCount": 6,
+    "tableCount": 2,
+    "buttons": [
+      "搜 索"
+    ],
+    "tableHeaders": [
+      [
+        "时间始\n    \n\t时间止\n    \n\t操作说明"
+      ],
+      [
+        "用户名称",
+        "IP地址",
+        "来源页面",
+        "操作说明",
+        "操作时间"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "DATE_STR",
+        "label": "时间始\n    \n\t时间止\n    \n\t操作说明",
+        "type": "text"
+      },
+      {
+        "name": "DATE_END",
+        "label": "时间始\n    \n\t时间止\n    \n\t操作说明",
+        "type": "text"
+      },
+      {
+        "name": "Contents",
+        "label": "时间始\n    \n\t时间止\n    \n\t操作说明",
+        "type": "text"
+      },
+      {
+        "name": "Action",
+        "label": "时间始\n    \n\t时间止\n    \n\t操作说明",
+        "type": "hidden"
+      },
+      {
+        "name": "Submit",
+        "label": "时间始\n    \n\t时间止\n    \n\t操作说明",
+        "type": "submit"
+      },
+      {
+        "name": "turnpage",
+        "label": "",
+        "type": "select-one"
+      }
+    ],
+    "bodyPreview": "时间始  时间止  操作说明  \n用户名称\tIP地址\t来源页面\t操作说明\t操作时间\nLYTS888\t203.0.113.2\tlogin.php\t用户登录\t2026-05-24 17:21:43\nLYTS888\t203.0.113.2\tlogin.php\t用户登录\t2026-05-24 17:19"
+  },
+  {
+    "group": "02_基础设置",
+    "name": "图片上传",
+    "url": "http://203.0.113.1/liuy/web/Upload_Pic.php",
+    "title": "",
+    "fieldCount": 2,
+    "tableCount": 0,
+    "buttons": [],
+    "tableHeaders": [],
+    "fields": [
+      {
+        "name": "file_upload",
+        "label": "",
+        "type": "file"
+      },
+      {
+        "name": "tmpdir",
+        "label": "",
+        "type": "hidden"
+      }
+    ],
+    "bodyPreview": "上传说明： 查看图片\n1、一次最多上传20张图片,格式为：jpg；\n2、图片名为饰品编码和款式款号会自动关联相应饰品和款式；\n3、先点选择图片,再点上传图片,如上传失败,按右键刷新后再上传。\n\n"
+  },
+  {
+    "group": "02_基础设置",
+    "name": "分类维护",
+    "url": "http://203.0.113.1/liuy/web/Cate.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 0,
+    "tableCount": 0,
+    "buttons": [],
+    "tableHeaders": [],
+    "fields": [],
+    "bodyPreview": "分类维护\n大类维护\n小类维护\n\t"
+  },
+  {
+    "group": "02_基础设置",
+    "name": "款式维护",
+    "url": "http://203.0.113.1/liuy/web/Style.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 14,
+    "tableCount": 1,
+    "buttons": [
+      "新增",
+      "导入",
+      "搜 索",
+      "导出excel"
+    ],
+    "tableHeaders": [
+      [
+        "大类",
+        "小类",
+        "系列",
+        "款式款号",
+        "款式名称",
+        "金属成色",
+        "款式形状",
+        "链接",
+        "备注"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "Cancel",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "button"
+      },
+      {
+        "name": "Cancel",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "button"
+      },
+      {
+        "name": "delids",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "hidden"
+      },
+      {
+        "name": "Action",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "hidden"
+      },
+      {
+        "name": "print_type",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "hidden"
+      },
+      {
+        "name": "BIG_NO",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "select-one"
+      },
+      {
+        "name": "SMA_NO",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "select-one"
+      },
+      {
+        "name": "STYLETYPE",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "STYLENO",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "STYLENAME",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "QUALITYNO",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "select-one"
+      },
+      {
+        "name": "WWWURL",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "select-one"
+      },
+      {
+        "name": "Submit",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "submit"
+      },
+      {
+        "name": "out_excel",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "button"
+      }
+    ],
+    "bodyPreview": "  大类 \n请选择\n珍珠\n钻石\n其它宝石\n琥珀\n翡翠\n配件\n足金\n改款镶嵌\n木制品\n赠送\n活动\n时尚珠宝\n大牌\n卡梅奥（Cameo)\n非洲翠\n和田玉\n 小类 \n请选择\n耳坠+吊坠\n耳环+手链\n戒指+胸针+吊坠\n吊坠+珍珠扣\n耳坠+吊坠+戒指\n项链\n吊坠\n耳环\n裸石\n戒指\n手链手镯\n胸针\n配件\n车挂、"
+  },
+  {
+    "group": "02_基础设置",
+    "name": "客商维护",
+    "url": "http://203.0.113.1/liuy/web/Vendor.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 11,
+    "tableCount": 1,
+    "buttons": [
+      "添加",
+      "导入",
+      "搜 索"
+    ],
+    "tableHeaders": [
+      [
+        "客商编号",
+        "客商名称",
+        "可用积分",
+        "微信昵称",
+        "微信号",
+        "推荐人姓名",
+        "绑定手机",
+        "手机",
+        "地址",
+        "生日",
+        "手寸1-手寸",
+        "手寸1-佩戴左右手",
+        "手寸1-佩戴手指",
+        "手寸2-手寸",
+        "手寸2-佩戴左右手",
+        "手寸2-佩戴手指",
+        "手腕周长",
+        "耳洞到耳垂底部的距离",
+        "耳垂厚度",
+        "备注",
+        "类型",
+        "分类"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "Cancel",
+        "label": "推荐人姓名\n    \n      客商编号或名称\n    \n\t\n      微信号或妮称\n    \n      电话\n ",
+        "type": "button"
+      },
+      {
+        "name": "Imps",
+        "label": "推荐人姓名\n    \n      客商编号或名称\n    \n\t\n      微信号或妮称\n    \n      电话\n ",
+        "type": "button"
+      },
+      {
+        "name": "VENDORNO",
+        "label": "推荐人姓名\n    \n      客商编号或名称\n    \n\t\n      微信号或妮称\n    \n      电话\n ",
+        "type": "text"
+      },
+      {
+        "name": "VENDORNAME",
+        "label": "推荐人姓名\n    \n      客商编号或名称\n    \n\t\n      微信号或妮称\n    \n      电话\n ",
+        "type": "text"
+      },
+      {
+        "name": "WXNAME",
+        "label": "推荐人姓名\n    \n      客商编号或名称\n    \n\t\n      微信号或妮称\n    \n      电话\n ",
+        "type": "text"
+      },
+      {
+        "name": "VENDORTEL",
+        "label": "推荐人姓名\n    \n      客商编号或名称\n    \n\t\n      微信号或妮称\n    \n      电话\n ",
+        "type": "text"
+      },
+      {
+        "name": "VENDORTYPE",
+        "label": "推荐人姓名\n    \n      客商编号或名称\n    \n\t\n      微信号或妮称\n    \n      电话\n ",
+        "type": "select-one"
+      },
+      {
+        "name": "CASHMODEL",
+        "label": "推荐人姓名\n    \n      客商编号或名称\n    \n\t\n      微信号或妮称\n    \n      电话\n ",
+        "type": "select-one"
+      },
+      {
+        "name": "SALEUSER",
+        "label": "推荐人姓名\n    \n      客商编号或名称\n    \n\t\n      微信号或妮称\n    \n      电话\n ",
+        "type": "select-one"
+      },
+      {
+        "name": "Submit",
+        "label": "推荐人姓名\n    \n      客商编号或名称\n    \n\t\n      微信号或妮称\n    \n      电话\n ",
+        "type": "submit"
+      },
+      {
+        "name": "turnpage",
+        "label": "",
+        "type": "select-one"
+      }
+    ],
+    "bodyPreview": "  推荐人姓名  客商编号或名称  微信号或妮称  电话  类型 \n请选择\n供应商\n工厂\n客户\n 分类\n请选择\n个人\n同行\nBNI\n贵人圈\n视频号\n 客服管理员\n请选择\nadmin\nedmondwu\nritawen\n崔总\n刘雨婷\n倪乙丹\n销售\n张莹莹\n郑雅匀\n直播间\n \t\n客商编号\t客商名称\t可用积"
+  },
+  {
+    "group": "02_基础设置",
+    "name": "配置管理",
+    "url": "http://203.0.113.1/liuy/web/Config.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 0,
+    "tableCount": 0,
+    "buttons": [],
+    "tableHeaders": [],
+    "fields": [],
+    "bodyPreview": "配置管理\n入库配置\n销售配置\n财务费用\n顾客配置\n采购配置\n收支配置\n广发刷卡机二维码（吴光宇）\n\t"
+  },
+  {
+    "group": "02_基础设置",
+    "name": "标签管理",
+    "url": "http://203.0.113.1/liuy/web/Lable.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 6,
+    "tableCount": 1,
+    "buttons": [
+      "添加",
+      "复制标签项"
+    ],
+    "tableHeaders": [
+      [
+        "标签类型",
+        "标签说明",
+        "操作选项",
+        "操作选项"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "Cancel",
+        "label": "源标签类型\n\t  请选择\n         12345678          \n  新标签类型\n\t  请选择\n    ",
+        "type": "button"
+      },
+      {
+        "name": "LABLE_TYPEA",
+        "label": "源标签类型\n\t  请选择\n         12345678          \n  新标签类型\n\t  请选择\n    ",
+        "type": "select-one"
+      },
+      {
+        "name": "LABLE_TYPEB",
+        "label": "源标签类型\n\t  请选择\n         12345678          \n  新标签类型\n\t  请选择\n    ",
+        "type": "select-one"
+      },
+      {
+        "name": "Action",
+        "label": "源标签类型\n\t  请选择\n         12345678          \n  新标签类型\n\t  请选择\n    ",
+        "type": "hidden"
+      },
+      {
+        "name": "copy",
+        "label": "源标签类型\n\t  请选择\n         12345678          \n  新标签类型\n\t  请选择\n    ",
+        "type": "button"
+      },
+      {
+        "name": "turnpage",
+        "label": "",
+        "type": "select-one"
+      }
+    ],
+    "bodyPreview": " 源标签类型\n请选择\n1\n2\n3\n4\n5\n6\n7\n8\n 新标签类型\n请选择\n1\n2\n3\n4\n5\n6\n7\n8\n \t\n标签类型\t标签说明\t操作选项\t操作选项\n1\t宝石耳环/项链/戒指类\t设置标签项\t修改 | 删除\n2\t珍珠/翡翠/蜜蜡类成品\t设置标签项\t修改 | 删除\n3\t宝石裸石类\t设置标签项\t修改 "
+  },
+  {
+    "group": "03_采购管理",
+    "name": "采购单",
+    "url": "http://203.0.113.1/liuy/web/PurOrder_Index.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 13,
+    "tableCount": 1,
+    "buttons": [
+      "新增",
+      "关闭单据",
+      "打开单据",
+      "搜 索"
+    ],
+    "tableHeaders": [
+      [
+        "采购单号",
+        "凭证号",
+        "单据时间",
+        "供应商",
+        "采购员",
+        "采购重量",
+        "采购粒数",
+        "采购金额",
+        "人民币金额",
+        "汇率",
+        "备注",
+        "状态"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "delids",
+        "label": "时间始\n    \n\t时间止\n    \n\t采购单号\n    \n\t凭证号\n    \n\t供应商\n\t\n\t\t  请选择\n     ",
+        "type": "hidden"
+      },
+      {
+        "name": "Cancel",
+        "label": "时间始\n    \n\t时间止\n    \n\t采购单号\n    \n\t凭证号\n    \n\t供应商\n\t\n\t\t  请选择\n     ",
+        "type": "button"
+      },
+      {
+        "name": "Cancel",
+        "label": "时间始\n    \n\t时间止\n    \n\t采购单号\n    \n\t凭证号\n    \n\t供应商\n\t\n\t\t  请选择\n     ",
+        "type": "button"
+      },
+      {
+        "name": "Cancels",
+        "label": "时间始\n    \n\t时间止\n    \n\t采购单号\n    \n\t凭证号\n    \n\t供应商\n\t\n\t\t  请选择\n     ",
+        "type": "button"
+      },
+      {
+        "name": "DATE_STR",
+        "label": "时间始\n    \n\t时间止\n    \n\t采购单号\n    \n\t凭证号\n    \n\t供应商\n\t\n\t\t  请选择\n     ",
+        "type": "text"
+      },
+      {
+        "name": "DATE_END",
+        "label": "时间始\n    \n\t时间止\n    \n\t采购单号\n    \n\t凭证号\n    \n\t供应商\n\t\n\t\t  请选择\n     ",
+        "type": "text"
+      },
+      {
+        "name": "BILLNO",
+        "label": "时间始\n    \n\t时间止\n    \n\t采购单号\n    \n\t凭证号\n    \n\t供应商\n\t\n\t\t  请选择\n     ",
+        "type": "text"
+      },
+      {
+        "name": "DOCNO",
+        "label": "时间始\n    \n\t时间止\n    \n\t采购单号\n    \n\t凭证号\n    \n\t供应商\n\t\n\t\t  请选择\n     ",
+        "type": "text"
+      },
+      {
+        "name": "VENDORID",
+        "label": "时间始\n    \n\t时间止\n    \n\t采购单号\n    \n\t凭证号\n    \n\t供应商\n\t\n\t\t  请选择\n     ",
+        "type": "select-one"
+      },
+      {
+        "name": "MEMOS",
+        "label": "时间始\n    \n\t时间止\n    \n\t采购单号\n    \n\t凭证号\n    \n\t供应商\n\t\n\t\t  请选择\n     ",
+        "type": "text"
+      },
+      {
+        "name": "Action",
+        "label": "时间始\n    \n\t时间止\n    \n\t采购单号\n    \n\t凭证号\n    \n\t供应商\n\t\n\t\t  请选择\n     ",
+        "type": "hidden"
+      },
+      {
+        "name": "Submit",
+        "label": "时间始\n    \n\t时间止\n    \n\t采购单号\n    \n\t凭证号\n    \n\t供应商\n\t\n\t\t  请选择\n     ",
+        "type": "submit"
+      },
+      {
+        "name": "chkall",
+        "label": "",
+        "type": "checkbox"
+      }
+    ],
+    "bodyPreview": "   时间始  时间止  采购单号  凭证号  供应商 \n请选择\n?（can）辉\nAMIT\nAQUEEN\nAsi\nASI ABIR\nA亿帝珠宝\nBeauty Gems\nBenson\nBOB\nBRIGHT GEMSTONE\nBUONO DI CONSEGNA\nCeylon\nCOCO\nDaiwa Jew"
+  },
+  {
+    "group": "03_采购管理",
+    "name": "入库单",
+    "url": "http://203.0.113.1/liuy/web/MaterHand_Index.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 32,
+    "tableCount": 1,
+    "buttons": [
+      "新增",
+      "关闭单据",
+      "打开单据",
+      "搜 索",
+      "所有查询"
+    ],
+    "tableHeaders": [
+      [
+        "入库单号",
+        "单据时间",
+        "供应商",
+        "采购单号",
+        "成本合计",
+        "件数合计",
+        "重量合计",
+        "金额合计",
+        "备注",
+        "状态",
+        "饰品入库"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "delids",
+        "label": "时间始\n    \n\t时间止\n    \n   \t\t采购员\n\t\n\t\t请选择\n         张三李四王五刘华其它     ",
+        "type": "hidden"
+      },
+      {
+        "name": "Cancel",
+        "label": "时间始\n    \n\t时间止\n    \n   \t\t采购员\n\t\n\t\t请选择\n         张三李四王五刘华其它     ",
+        "type": "button"
+      },
+      {
+        "name": "Cancel",
+        "label": "时间始\n    \n\t时间止\n    \n   \t\t采购员\n\t\n\t\t请选择\n         张三李四王五刘华其它     ",
+        "type": "button"
+      },
+      {
+        "name": "Opens",
+        "label": "时间始\n    \n\t时间止\n    \n   \t\t采购员\n\t\n\t\t请选择\n         张三李四王五刘华其它     ",
+        "type": "button"
+      },
+      {
+        "name": "DATE_STR",
+        "label": "时间始\n    \n\t时间止\n    \n   \t\t采购员\n\t\n\t\t请选择\n         张三李四王五刘华其它     ",
+        "type": "text"
+      },
+      {
+        "name": "DATE_END",
+        "label": "时间始\n    \n\t时间止\n    \n   \t\t采购员\n\t\n\t\t请选择\n         张三李四王五刘华其它     ",
+        "type": "text"
+      },
+      {
+        "name": "BUY_USER",
+        "label": "时间始\n    \n\t时间止\n    \n   \t\t采购员\n\t\n\t\t请选择\n         张三李四王五刘华其它     ",
+        "type": "select-one"
+      },
+      {
+        "name": "BILLNO",
+        "label": "时间始\n    \n\t时间止\n    \n   \t\t采购员\n\t\n\t\t请选择\n         张三李四王五刘华其它     ",
+        "type": "text"
+      },
+      {
+        "name": "DOCNO",
+        "label": "时间始\n    \n\t时间止\n    \n   \t\t采购员\n\t\n\t\t请选择\n         张三李四王五刘华其它     ",
+        "type": "text"
+      },
+      {
+        "name": "VENDORID",
+        "label": "时间始\n    \n\t时间止\n    \n   \t\t采购员\n\t\n\t\t请选择\n         张三李四王五刘华其它     ",
+        "type": "select-one"
+      },
+      {
+        "name": "SSTATE",
+        "label": "时间始\n    \n\t时间止\n    \n   \t\t采购员\n\t\n\t\t请选择\n         张三李四王五刘华其它     ",
+        "type": "select-one"
+      },
+      {
+        "name": "MEMOS",
+        "label": "时间始\n    \n\t时间止\n    \n   \t\t采购员\n\t\n\t\t请选择\n         张三李四王五刘华其它     ",
+        "type": "text"
+      },
+      {
+        "name": "Action",
+        "label": "时间始\n    \n\t时间止\n    \n   \t\t采购员\n\t\n\t\t请选择\n         张三李四王五刘华其它     ",
+        "type": "hidden"
+      },
+      {
+        "name": "Submit",
+        "label": "时间始\n    \n\t时间止\n    \n   \t\t采购员\n\t\n\t\t请选择\n         张三李四王五刘华其它     ",
+        "type": "submit"
+      },
+      {
+        "name": "InivS",
+        "label": "时间始\n    \n\t时间止\n    \n   \t\t采购员\n\t\n\t\t请选择\n         张三李四王五刘华其它     ",
+        "type": "button"
+      },
+      {
+        "name": "chkall",
+        "label": "",
+        "type": "checkbox"
+      },
+      {
+        "name": "HEADID[]",
+        "label": "",
+        "type": "checkbox"
+      },
+      {
+        "name": "HEADID[]",
+        "label": "",
+        "type": "checkbox"
+      },
+      {
+        "name": "HEADID[]",
+        "label": "",
+        "type": "checkbox"
+      },
+      {
+        "name": "HEADID[]",
+        "label": "",
+        "type": "checkbox"
+      },
+      {
+        "name": "HEADID[]",
+        "label": "",
+        "type": "checkbox"
+      },
+      {
+        "name": "HEADID[]",
+        "label": "",
+        "type": "checkbox"
+      },
+      {
+        "name": "HEADID[]",
+        "label": "",
+        "type": "checkbox"
+      },
+      {
+        "name": "HEADID[]",
+        "label": "",
+        "type": "checkbox"
+      },
+      {
+        "name": "HEADID[]",
+        "label": "",
+        "type": "checkbox"
+      },
+      {
+        "name": "HEADID[]",
+        "label": "",
+        "type": "checkbox"
+      },
+      {
+        "name": "HEADID[]",
+        "label": "",
+        "type": "checkbox"
+      },
+      {
+        "name": "HEADID[]",
+        "label": "",
+        "type": "checkbox"
+      },
+      {
+        "name": "HEADID[]",
+        "label": "",
+        "type": "checkbox"
+      },
+      {
+        "name": "HEADID[]",
+        "label": "",
+        "type": "checkbox"
+      },
+      {
+        "name": "HEADID[]",
+        "label": "",
+        "type": "checkbox"
+      },
+      {
+        "name": "turnpage",
+        "label": "",
+        "type": "select-one"
+      }
+    ],
+    "bodyPreview": "   时间始  时间止  采购员 \n请选择\n张三\n李四\n王五\n刘华\n其它\n 入库单号  凭证号  供应商： \n请选择\n?（can）辉\nAMIT\nAQUEEN\nAsi\nASI ABIR\nA亿帝珠宝\nBeauty Gems\nBenson\nBOB\nBRIGHT GEMSTONE\nBUONO DI CONS"
+  },
+  {
+    "group": "05_出库管理",
+    "name": "销售开单",
+    "url": "http://203.0.113.1/liuy/web/Sale_Index.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 21,
+    "tableCount": 1,
+    "buttons": [
+      "销售开单",
+      "搜 索",
+      "导出Excel"
+    ],
+    "tableHeaders": [
+      [
+        "销售单号",
+        "销售时间",
+        "创建时间",
+        "销售人员",
+        "销售分类",
+        "客户姓名",
+        "快递单号",
+        "发票1",
+        "发票2",
+        "饰品名称",
+        "备注",
+        "件数",
+        "销售金额",
+        "收款金额",
+        "付款金额",
+        "状态"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "delids",
+        "label": "单号\n    \n\t销售时间始\n    \n\t销售时间止\n    \n\t创建时间始\n    \n\t创建时间止\n    \n\t销售类",
+        "type": "hidden"
+      },
+      {
+        "name": "lins",
+        "label": "单号\n    \n\t销售时间始\n    \n\t销售时间止\n    \n\t创建时间始\n    \n\t创建时间止\n    \n\t销售类",
+        "type": "button"
+      },
+      {
+        "name": "BILLNO",
+        "label": "单号\n    \n\t销售时间始\n    \n\t销售时间止\n    \n\t创建时间始\n    \n\t创建时间止\n    \n\t销售类",
+        "type": "text"
+      },
+      {
+        "name": "DATE_STR",
+        "label": "单号\n    \n\t销售时间始\n    \n\t销售时间止\n    \n\t创建时间始\n    \n\t创建时间止\n    \n\t销售类",
+        "type": "text"
+      },
+      {
+        "name": "DATE_END",
+        "label": "单号\n    \n\t销售时间始\n    \n\t销售时间止\n    \n\t创建时间始\n    \n\t创建时间止\n    \n\t销售类",
+        "type": "text"
+      },
+      {
+        "name": "CREATE_STR",
+        "label": "单号\n    \n\t销售时间始\n    \n\t销售时间止\n    \n\t创建时间始\n    \n\t创建时间止\n    \n\t销售类",
+        "type": "text"
+      },
+      {
+        "name": "CREATE_END",
+        "label": "单号\n    \n\t销售时间始\n    \n\t销售时间止\n    \n\t创建时间始\n    \n\t创建时间止\n    \n\t销售类",
+        "type": "text"
+      },
+      {
+        "name": "SALETYPE",
+        "label": "单号\n    \n\t销售时间始\n    \n\t销售时间止\n    \n\t创建时间始\n    \n\t创建时间止\n    \n\t销售类",
+        "type": "select-one"
+      },
+      {
+        "name": "HSTATE",
+        "label": "单号\n    \n\t销售时间始\n    \n\t销售时间止\n    \n\t创建时间始\n    \n\t创建时间止\n    \n\t销售类",
+        "type": "select-one"
+      },
+      {
+        "name": "SALEUSER",
+        "label": "单号\n    \n\t销售时间始\n    \n\t销售时间止\n    \n\t创建时间始\n    \n\t创建时间止\n    \n\t销售类",
+        "type": "select-one"
+      },
+      {
+        "name": "CUSTNAME",
+        "label": "单号\n    \n\t销售时间始\n    \n\t销售时间止\n    \n\t创建时间始\n    \n\t创建时间止\n    \n\t销售类",
+        "type": "text"
+      },
+      {
+        "name": "SOURCENO",
+        "label": "单号\n    \n\t销售时间始\n    \n\t销售时间止\n    \n\t创建时间始\n    \n\t创建时间止\n    \n\t销售类",
+        "type": "select-one"
+      },
+      {
+        "name": "SALEFLAG",
+        "label": "单号\n    \n\t销售时间始\n    \n\t销售时间止\n    \n\t创建时间始\n    \n\t创建时间止\n    \n\t销售类",
+        "type": "select-one"
+      },
+      {
+        "name": "CASHMODEL",
+        "label": "单号\n    \n\t销售时间始\n    \n\t销售时间止\n    \n\t创建时间始\n    \n\t创建时间止\n    \n\t销售类",
+        "type": "select-one"
+      },
+      {
+        "name": "WANGNO",
+        "label": "单号\n    \n\t销售时间始\n    \n\t销售时间止\n    \n\t创建时间始\n    \n\t创建时间止\n    \n\t销售类",
+        "type": "text"
+      },
+      {
+        "name": "MEMOS",
+        "label": "单号\n    \n\t销售时间始\n    \n\t销售时间止\n    \n\t创建时间始\n    \n\t创建时间止\n    \n\t销售类",
+        "type": "text"
+      },
+      {
+        "name": "ORNANOS",
+        "label": "单号\n    \n\t销售时间始\n    \n\t销售时间止\n    \n\t创建时间始\n    \n\t创建时间止\n    \n\t销售类",
+        "type": "text"
+      },
+      {
+        "name": "Action",
+        "label": "单号\n    \n\t销售时间始\n    \n\t销售时间止\n    \n\t创建时间始\n    \n\t创建时间止\n    \n\t销售类",
+        "type": "hidden"
+      },
+      {
+        "name": "Submit",
+        "label": "单号\n    \n\t销售时间始\n    \n\t销售时间止\n    \n\t创建时间始\n    \n\t创建时间止\n    \n\t销售类",
+        "type": "submit"
+      },
+      {
+        "name": "Excels",
+        "label": "单号\n    \n\t销售时间始\n    \n\t销售时间止\n    \n\t创建时间始\n    \n\t创建时间止\n    \n\t销售类",
+        "type": "button"
+      },
+      {
+        "name": "turnpage",
+        "label": "",
+        "type": "select-one"
+      }
+    ],
+    "bodyPreview": " 单号  销售时间始  销售时间止  创建时间始  创建时间止  销售类型 \n请选择\n销售\n退货\n 状态 \n请选择\n已记帐\n已关闭\n 销售人员 \n请选择\nadmin\nedmondwu\nritawen\n崔总\n刘雨婷\n倪乙丹\n销售\n张莹莹\n郑雅匀\n直播间\n 客户姓名  是否收款 \n请选择\n未收款\n已收款"
+  },
+  {
+    "group": "05_出库管理",
+    "name": "事务发料单",
+    "url": "http://203.0.113.1/liuy/web/SendOut_Index.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 17,
+    "tableCount": 1,
+    "buttons": [
+      "新增",
+      "搜 索",
+      "导出Excel"
+    ],
+    "tableHeaders": [
+      [
+        "出库单号",
+        "下单时间",
+        "客户",
+        "定制人员",
+        "出库类型",
+        "出库客商",
+        "出库粒数",
+        "出库重量",
+        "出库金额",
+        "裸石价",
+        "镶嵌费",
+        "备注",
+        "单据进程",
+        "出库日期",
+        "定金",
+        "货物名称",
+        "货物备注",
+        "主石尺寸",
+        "状态"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "delids",
+        "label": "下单时间始\n    \n\t下单时间止\n    \n\t客户姓名\n    \n  单号\n    \n\t定制人员\n    \n\t编码\n ",
+        "type": "hidden"
+      },
+      {
+        "name": "Cancel",
+        "label": "下单时间始\n    \n\t下单时间止\n    \n\t客户姓名\n    \n  单号\n    \n\t定制人员\n    \n\t编码\n ",
+        "type": "button"
+      },
+      {
+        "name": "DATE_STR",
+        "label": "下单时间始\n    \n\t下单时间止\n    \n\t客户姓名\n    \n  单号\n    \n\t定制人员\n    \n\t编码\n ",
+        "type": "text"
+      },
+      {
+        "name": "DATE_END",
+        "label": "下单时间始\n    \n\t下单时间止\n    \n\t客户姓名\n    \n  单号\n    \n\t定制人员\n    \n\t编码\n ",
+        "type": "text"
+      },
+      {
+        "name": "CUSTNAMES",
+        "label": "下单时间始\n    \n\t下单时间止\n    \n\t客户姓名\n    \n  单号\n    \n\t定制人员\n    \n\t编码\n ",
+        "type": "text"
+      },
+      {
+        "name": "BILLNO",
+        "label": "下单时间始\n    \n\t下单时间止\n    \n\t客户姓名\n    \n  单号\n    \n\t定制人员\n    \n\t编码\n ",
+        "type": "text"
+      },
+      {
+        "name": "DINGUSER",
+        "label": "下单时间始\n    \n\t下单时间止\n    \n\t客户姓名\n    \n  单号\n    \n\t定制人员\n    \n\t编码\n ",
+        "type": "text"
+      },
+      {
+        "name": "ORNANOS",
+        "label": "下单时间始\n    \n\t下单时间止\n    \n\t客户姓名\n    \n  单号\n    \n\t定制人员\n    \n\t编码\n ",
+        "type": "text"
+      },
+      {
+        "name": "VENDORID",
+        "label": "下单时间始\n    \n\t下单时间止\n    \n\t客户姓名\n    \n  单号\n    \n\t定制人员\n    \n\t编码\n ",
+        "type": "select-one"
+      },
+      {
+        "name": "BILLTYPE",
+        "label": "下单时间始\n    \n\t下单时间止\n    \n\t客户姓名\n    \n  单号\n    \n\t定制人员\n    \n\t编码\n ",
+        "type": "select-one"
+      },
+      {
+        "name": "HSTATE",
+        "label": "下单时间始\n    \n\t下单时间止\n    \n\t客户姓名\n    \n  单号\n    \n\t定制人员\n    \n\t编码\n ",
+        "type": "select-one"
+      },
+      {
+        "name": "HEADSTATE",
+        "label": "下单时间始\n    \n\t下单时间止\n    \n\t客户姓名\n    \n  单号\n    \n\t定制人员\n    \n\t编码\n ",
+        "type": "select-one"
+      },
+      {
+        "name": "HSORT",
+        "label": "下单时间始\n    \n\t下单时间止\n    \n\t客户姓名\n    \n  单号\n    \n\t定制人员\n    \n\t编码\n ",
+        "type": "select-one"
+      },
+      {
+        "name": "Action",
+        "label": "下单时间始\n    \n\t下单时间止\n    \n\t客户姓名\n    \n  单号\n    \n\t定制人员\n    \n\t编码\n ",
+        "type": "hidden"
+      },
+      {
+        "name": "Submit",
+        "label": "下单时间始\n    \n\t下单时间止\n    \n\t客户姓名\n    \n  单号\n    \n\t定制人员\n    \n\t编码\n ",
+        "type": "submit"
+      },
+      {
+        "name": "out_excel",
+        "label": "下单时间始\n    \n\t下单时间止\n    \n\t客户姓名\n    \n  单号\n    \n\t定制人员\n    \n\t编码\n ",
+        "type": "button"
+      },
+      {
+        "name": "turnpage",
+        "label": "",
+        "type": "select-one"
+      }
+    ],
+    "bodyPreview": " 下单时间始  下单时间止  客户姓名  单号  定制人员  编码  出库客商： \n请选择\n?（can）辉\nAMIT\nAQUEEN\nAsi\nASI ABIR\nA亿帝珠宝\nBeauty Gems\nBenson\nBOB\nBRIGHT GEMSTONE\nBUONO DI CONSEGNA\nCeylon\nC"
+  },
+  {
+    "group": "05_出库管理",
+    "name": "借出归还单",
+    "url": "http://203.0.113.1/liuy/web/Lendreturn_Index.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 15,
+    "tableCount": 1,
+    "buttons": [
+      "新增",
+      "搜 索"
+    ],
+    "tableHeaders": [
+      [
+        "借出单号",
+        "借出时间",
+        "借出类型",
+        "借出人员",
+        "借货人员",
+        "凭证号",
+        "未归还件数",
+        "金额合计",
+        "主石尺寸",
+        "备注",
+        "状态",
+        "操作"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "delids",
+        "label": "单号\n  \n\t借出时间始\n    \n\t借出时间止\n    \n\t借出类型\n\t \n\t     请选择\n         参展",
+        "type": "hidden"
+      },
+      {
+        "name": "Cancel",
+        "label": "单号\n  \n\t借出时间始\n    \n\t借出时间止\n    \n\t借出类型\n\t \n\t     请选择\n         参展",
+        "type": "button"
+      },
+      {
+        "name": "BILLNO",
+        "label": "单号\n  \n\t借出时间始\n    \n\t借出时间止\n    \n\t借出类型\n\t \n\t     请选择\n         参展",
+        "type": "text"
+      },
+      {
+        "name": "DATE_STR",
+        "label": "单号\n  \n\t借出时间始\n    \n\t借出时间止\n    \n\t借出类型\n\t \n\t     请选择\n         参展",
+        "type": "text"
+      },
+      {
+        "name": "DATE_END",
+        "label": "单号\n  \n\t借出时间始\n    \n\t借出时间止\n    \n\t借出类型\n\t \n\t     请选择\n         参展",
+        "type": "text"
+      },
+      {
+        "name": "OUTTYPE",
+        "label": "单号\n  \n\t借出时间始\n    \n\t借出时间止\n    \n\t借出类型\n\t \n\t     请选择\n         参展",
+        "type": "select-one"
+      },
+      {
+        "name": "LENDUSER",
+        "label": "单号\n  \n\t借出时间始\n    \n\t借出时间止\n    \n\t借出类型\n\t \n\t     请选择\n         参展",
+        "type": "text"
+      },
+      {
+        "name": "LENDNAME",
+        "label": "单号\n  \n\t借出时间始\n    \n\t借出时间止\n    \n\t借出类型\n\t \n\t     请选择\n         参展",
+        "type": "text"
+      },
+      {
+        "name": "NOBACK",
+        "label": "单号\n  \n\t借出时间始\n    \n\t借出时间止\n    \n\t借出类型\n\t \n\t     请选择\n         参展",
+        "type": "select-one"
+      },
+      {
+        "name": "VOCHER",
+        "label": "单号\n  \n\t借出时间始\n    \n\t借出时间止\n    \n\t借出类型\n\t \n\t     请选择\n         参展",
+        "type": "text"
+      },
+      {
+        "name": "MEMOS",
+        "label": "单号\n  \n\t借出时间始\n    \n\t借出时间止\n    \n\t借出类型\n\t \n\t     请选择\n         参展",
+        "type": "text"
+      },
+      {
+        "name": "ORNANOS",
+        "label": "单号\n  \n\t借出时间始\n    \n\t借出时间止\n    \n\t借出类型\n\t \n\t     请选择\n         参展",
+        "type": "text"
+      },
+      {
+        "name": "Action",
+        "label": "单号\n  \n\t借出时间始\n    \n\t借出时间止\n    \n\t借出类型\n\t \n\t     请选择\n         参展",
+        "type": "hidden"
+      },
+      {
+        "name": "Submit",
+        "label": "单号\n  \n\t借出时间始\n    \n\t借出时间止\n    \n\t借出类型\n\t \n\t     请选择\n         参展",
+        "type": "submit"
+      },
+      {
+        "name": "turnpage",
+        "label": "",
+        "type": "select-one"
+      }
+    ],
+    "bodyPreview": " 单号  借出时间始  借出时间止  借出类型 \n请选择\n参展\n代销\n做样品\n其它\n 借出人员  借货人员  归还 \n请选择\n已归还完成\n未归还完成\n 凭证号  备注  编码  \n借出单号\t借出时间\t借出类型\t借出人员\t借货人员\t凭证号\t未归还件数\t金额合计\t主石尺寸\t备注\t状态\t操作\nJ12604"
+  },
+  {
+    "group": "05_出库管理",
+    "name": "客户需求单",
+    "url": "http://203.0.113.1/liuy/web/Record_Index.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 11,
+    "tableCount": 1,
+    "buttons": [
+      "新增",
+      "搜 索"
+    ],
+    "tableHeaders": [
+      [
+        "单据编号",
+        "客户姓名",
+        "需求登记日期",
+        "大类",
+        "小类",
+        "货品名称",
+        "款号",
+        "尺寸",
+        "主石名称",
+        "主石数量",
+        "主石重量",
+        "主石重量单位",
+        "主石销售价格预算",
+        "主石成本预估",
+        "主石尺寸",
+        "主石颜色",
+        "主石形状",
+        "主石品质",
+        "主石产地",
+        "主石证书要求",
+        "镶嵌款式要求",
+        "镶嵌价格预算",
+        "镶嵌金属要求",
+        "备注",
+        "状态"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "delids",
+        "label": "单据编号\n    \n\t需求登记日期始\n    \n\t止\n    \n\t客户姓名\n    \n    货品名称\n    \n   ",
+        "type": "hidden"
+      },
+      {
+        "name": "Cancel",
+        "label": "单据编号\n    \n\t需求登记日期始\n    \n\t止\n    \n\t客户姓名\n    \n    货品名称\n    \n   ",
+        "type": "button"
+      },
+      {
+        "name": "BILLNO",
+        "label": "单据编号\n    \n\t需求登记日期始\n    \n\t止\n    \n\t客户姓名\n    \n    货品名称\n    \n   ",
+        "type": "text"
+      },
+      {
+        "name": "DATE_STR",
+        "label": "单据编号\n    \n\t需求登记日期始\n    \n\t止\n    \n\t客户姓名\n    \n    货品名称\n    \n   ",
+        "type": "text"
+      },
+      {
+        "name": "DATE_END",
+        "label": "单据编号\n    \n\t需求登记日期始\n    \n\t止\n    \n\t客户姓名\n    \n    货品名称\n    \n   ",
+        "type": "text"
+      },
+      {
+        "name": "OUTTYPE",
+        "label": "单据编号\n    \n\t需求登记日期始\n    \n\t止\n    \n\t客户姓名\n    \n    货品名称\n    \n   ",
+        "type": "text"
+      },
+      {
+        "name": "ORNANO",
+        "label": "单据编号\n    \n\t需求登记日期始\n    \n\t止\n    \n\t客户姓名\n    \n    货品名称\n    \n   ",
+        "type": "text"
+      },
+      {
+        "name": "STYLENO",
+        "label": "单据编号\n    \n\t需求登记日期始\n    \n\t止\n    \n\t客户姓名\n    \n    货品名称\n    \n   ",
+        "type": "text"
+      },
+      {
+        "name": "Action",
+        "label": "单据编号\n    \n\t需求登记日期始\n    \n\t止\n    \n\t客户姓名\n    \n    货品名称\n    \n   ",
+        "type": "hidden"
+      },
+      {
+        "name": "Submit",
+        "label": "单据编号\n    \n\t需求登记日期始\n    \n\t止\n    \n\t客户姓名\n    \n    货品名称\n    \n   ",
+        "type": "submit"
+      },
+      {
+        "name": "turnpage",
+        "label": "",
+        "type": "select-one"
+      }
+    ],
+    "bodyPreview": " 单据编号  需求登记日期始  止  客户姓名  货品名称  款号  \n单据编号\t客户姓名\t需求登记日期\t大类\t小类\t货品名称\t款号\t尺寸\t主石名称\t主石数量\t主石重量\t主石重量单位\t主石销售价格预算\t主石成本预估\t主石尺寸\t主石颜色\t主石形状\t主石品质\t主石产地\t主石证书要求\t镶嵌款式要求\t镶嵌价"
+  },
+  {
+    "group": "05_出库管理",
+    "name": "饰品改款单",
+    "url": "http://203.0.113.1/liuy/web/Fang_Index.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 13,
+    "tableCount": 1,
+    "buttons": [
+      "新增",
+      "搜 索",
+      "导出Excel"
+    ],
+    "tableHeaders": [
+      [
+        "单据编号",
+        "金属回收商",
+        "来货/下单日期",
+        "出库日期",
+        "客户姓名",
+        "联系电话",
+        "来货名称",
+        "处理方式",
+        "定金支付情况",
+        "来货总重",
+        "金属回收价格",
+        "预估镶嵌费",
+        "备注",
+        "状态"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "delids",
+        "label": "单据编号\n    \n\t来货日期始\n    \n\t来货日期期止\n    \n\t客户姓名\n    \n    来货名称\n    \n",
+        "type": "hidden"
+      },
+      {
+        "name": "Cancel",
+        "label": "单据编号\n    \n\t来货日期始\n    \n\t来货日期期止\n    \n\t客户姓名\n    \n    来货名称\n    \n",
+        "type": "button"
+      },
+      {
+        "name": "BILLNO",
+        "label": "单据编号\n    \n\t来货日期始\n    \n\t来货日期期止\n    \n\t客户姓名\n    \n    来货名称\n    \n",
+        "type": "text"
+      },
+      {
+        "name": "DATE_STR",
+        "label": "单据编号\n    \n\t来货日期始\n    \n\t来货日期期止\n    \n\t客户姓名\n    \n    来货名称\n    \n",
+        "type": "text"
+      },
+      {
+        "name": "DATE_END",
+        "label": "单据编号\n    \n\t来货日期始\n    \n\t来货日期期止\n    \n\t客户姓名\n    \n    来货名称\n    \n",
+        "type": "text"
+      },
+      {
+        "name": "OUTTYPE",
+        "label": "单据编号\n    \n\t来货日期始\n    \n\t来货日期期止\n    \n\t客户姓名\n    \n    来货名称\n    \n",
+        "type": "text"
+      },
+      {
+        "name": "ALLWEIGHT",
+        "label": "单据编号\n    \n\t来货日期始\n    \n\t来货日期期止\n    \n\t客户姓名\n    \n    来货名称\n    \n",
+        "type": "text"
+      },
+      {
+        "name": "LENDDATE",
+        "label": "单据编号\n    \n\t来货日期始\n    \n\t来货日期期止\n    \n\t客户姓名\n    \n    来货名称\n    \n",
+        "type": "text"
+      },
+      {
+        "name": "HSTATE",
+        "label": "单据编号\n    \n\t来货日期始\n    \n\t来货日期期止\n    \n\t客户姓名\n    \n    来货名称\n    \n",
+        "type": "select-one"
+      },
+      {
+        "name": "Action",
+        "label": "单据编号\n    \n\t来货日期始\n    \n\t来货日期期止\n    \n\t客户姓名\n    \n    来货名称\n    \n",
+        "type": "hidden"
+      },
+      {
+        "name": "Submit",
+        "label": "单据编号\n    \n\t来货日期始\n    \n\t来货日期期止\n    \n\t客户姓名\n    \n    来货名称\n    \n",
+        "type": "submit"
+      },
+      {
+        "name": "out_excel",
+        "label": "单据编号\n    \n\t来货日期始\n    \n\t来货日期期止\n    \n\t客户姓名\n    \n    来货名称\n    \n",
+        "type": "button"
+      },
+      {
+        "name": "turnpage",
+        "label": "",
+        "type": "select-one"
+      }
+    ],
+    "bodyPreview": " 单据编号  来货日期始  来货日期期止  客户姓名  来货名称  出库日期  状态 \n请选择\n已记帐\n已关闭\n  \n单据编号\t金属回收商\t来货/下单日期\t出库日期\t客户姓名\t联系电话\t来货名称\t处理方式\t定金支付情况\t来货总重\t金属回收价格\t预估镶嵌费\t备注\t状态\nF1260519001\t\t202"
+  },
+  {
+    "group": "05_出库管理",
+    "name": "处置单",
+    "url": "http://203.0.113.1/liuy/web/SaleModify.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 7,
+    "tableCount": 1,
+    "buttons": [
+      "新增",
+      "搜 索"
+    ],
+    "tableHeaders": [
+      [
+        "时间",
+        "单据编号",
+        "客户",
+        "金属材料",
+        "金重",
+        "金价",
+        "金含量",
+        "扣点",
+        "金属回收价格",
+        "出库日期",
+        "工厂",
+        "状态",
+        "备注"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "Add",
+        "label": "时间始\n    \n    时间止\n    \n    工厂\n\t\t  请选择\n          F.R.JEWELLERY",
+        "type": "button"
+      },
+      {
+        "name": "STR_DATE",
+        "label": "时间始\n    \n    时间止\n    \n    工厂\n\t\t  请选择\n          F.R.JEWELLERY",
+        "type": "text"
+      },
+      {
+        "name": "END_DATE",
+        "label": "时间始\n    \n    时间止\n    \n    工厂\n\t\t  请选择\n          F.R.JEWELLERY",
+        "type": "text"
+      },
+      {
+        "name": "OLDORNANAME",
+        "label": "时间始\n    \n    时间止\n    \n    工厂\n\t\t  请选择\n          F.R.JEWELLERY",
+        "type": "select-one"
+      },
+      {
+        "name": "Action",
+        "label": "时间始\n    \n    时间止\n    \n    工厂\n\t\t  请选择\n          F.R.JEWELLERY",
+        "type": "hidden"
+      },
+      {
+        "name": "Submit",
+        "label": "时间始\n    \n    时间止\n    \n    工厂\n\t\t  请选择\n          F.R.JEWELLERY",
+        "type": "submit"
+      },
+      {
+        "name": "turnpage",
+        "label": "",
+        "type": "select-one"
+      }
+    ],
+    "bodyPreview": " 时间始  时间止  工厂\n请选择\nF.R.JEWELLERY LIMITED\nGUILD\nKB Asia Pacific.Ltd.\nLeach&garner\nPJ配件\nSunny\nWCJ-工厂\n阿华-工厂\n柏睿-工厂\n包总-工厂\n彩虹之星\n陈凝\n陈伟勇\n创永-工厂\n待定\n鼎佩珠宝\n非易\n抚翠\n龚荔"
+  },
+  {
+    "group": "05_出库管理",
+    "name": "兑换记录",
+    "url": "http://203.0.113.1/liuy/web/WxJuan_Index.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 8,
+    "tableCount": 1,
+    "buttons": [
+      "搜 索"
+    ],
+    "tableHeaders": [
+      [
+        "兑换手机",
+        "兑换劵号",
+        "产品编码",
+        "产品名称",
+        "兑换积分",
+        "劵面金额",
+        "有效期止",
+        "状态",
+        "备注",
+        "确认人员",
+        "确认时间"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "delids",
+        "label": "兑换手机\n    \n    兑换劵号\n     \n     产品编码\n     \n   状态 \n\t       请选择\n",
+        "type": "hidden"
+      },
+      {
+        "name": "PCUSTNO",
+        "label": "兑换手机\n    \n    兑换劵号\n     \n     产品编码\n     \n   状态 \n\t       请选择\n",
+        "type": "text"
+      },
+      {
+        "name": "PJUANNO",
+        "label": "兑换手机\n    \n    兑换劵号\n     \n     产品编码\n     \n   状态 \n\t       请选择\n",
+        "type": "text"
+      },
+      {
+        "name": "PPRODNO",
+        "label": "兑换手机\n    \n    兑换劵号\n     \n     产品编码\n     \n   状态 \n\t       请选择\n",
+        "type": "text"
+      },
+      {
+        "name": "HSTATE",
+        "label": "兑换手机\n    \n    兑换劵号\n     \n     产品编码\n     \n   状态 \n\t       请选择\n",
+        "type": "select-one"
+      },
+      {
+        "name": "Action",
+        "label": "兑换手机\n    \n    兑换劵号\n     \n     产品编码\n     \n   状态 \n\t       请选择\n",
+        "type": "hidden"
+      },
+      {
+        "name": "Submit",
+        "label": "兑换手机\n    \n    兑换劵号\n     \n     产品编码\n     \n   状态 \n\t       请选择\n",
+        "type": "submit"
+      },
+      {
+        "name": "turnpage",
+        "label": "",
+        "type": "select-one"
+      }
+    ],
+    "bodyPreview": "兑换手机  兑换劵号  产品编码  状态 \n请选择\n未使用\n已使用\n \n兑换手机\t兑换劵号\t产品编码\t产品名称\t兑换积分\t劵面金额\t有效期止\t状态\t备注\t确认人员\t确认时间\n13603003163\t260513131550\tDJQ20251201\t500元代金券\t5000\t500\t2027-05-1"
+  },
+  {
+    "group": "05_出库管理",
+    "name": "兑换管理",
+    "url": "http://203.0.113.1/liuy/web/WxCent_Index.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 8,
+    "tableCount": 1,
+    "buttons": [
+      "新增",
+      "搜 索"
+    ],
+    "tableHeaders": [
+      [
+        "产品编码",
+        "产品名称",
+        "产品数量",
+        "有效天数",
+        "领取次数",
+        "产品类型",
+        "产品图片",
+        "兑换积分",
+        "劵面金额",
+        "是否推荐",
+        "备注"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "delids",
+        "label": "产品编码\n    \n    产品名称\n    \n    产品类型 \n\t       请选择\n\t\t  现金劵\n      ",
+        "type": "hidden"
+      },
+      {
+        "name": "Cancel",
+        "label": "产品编码\n    \n    产品名称\n    \n    产品类型 \n\t       请选择\n\t\t  现金劵\n      ",
+        "type": "button"
+      },
+      {
+        "name": "CUSTNAME",
+        "label": "产品编码\n    \n    产品名称\n    \n    产品类型 \n\t       请选择\n\t\t  现金劵\n      ",
+        "type": "text"
+      },
+      {
+        "name": "CUSTTEL",
+        "label": "产品编码\n    \n    产品名称\n    \n    产品类型 \n\t       请选择\n\t\t  现金劵\n      ",
+        "type": "text"
+      },
+      {
+        "name": "HSTATE",
+        "label": "产品编码\n    \n    产品名称\n    \n    产品类型 \n\t       请选择\n\t\t  现金劵\n      ",
+        "type": "select-one"
+      },
+      {
+        "name": "Action",
+        "label": "产品编码\n    \n    产品名称\n    \n    产品类型 \n\t       请选择\n\t\t  现金劵\n      ",
+        "type": "hidden"
+      },
+      {
+        "name": "Submit",
+        "label": "产品编码\n    \n    产品名称\n    \n    产品类型 \n\t       请选择\n\t\t  现金劵\n      ",
+        "type": "submit"
+      },
+      {
+        "name": "turnpage",
+        "label": "",
+        "type": "select-one"
+      }
+    ],
+    "bodyPreview": " 产品编码  产品名称  产品类型 \n请选择\n现金劵\n礼品\n \n产品编码\t产品名称\t产品数量\t有效天数\t领取次数\t产品类型\t产品图片\t兑换积分\t劵面金额\t是否推荐\t备注\nDJQ20260421\t母亲节代金券\t86\t30\t1次\t现金劵\t\t0\t288\t是\t\nDJQ20251201\t500元代金券\t93\t"
+  },
+  {
+    "group": "05_出库管理",
+    "name": "电子保单",
+    "url": "http://203.0.113.1/liuy/web/WxSale_Index.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 8,
+    "tableCount": 1,
+    "buttons": [
+      "新增",
+      "搜 索"
+    ],
+    "tableHeaders": [
+      [
+        "客户姓名",
+        "客户绑定手机",
+        "销售日期",
+        "产品类型",
+        "饰品名称",
+        "饰品重量",
+        "饰品数量",
+        "证书编码1",
+        "证书编码2"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "delids",
+        "label": "客户绑定手机\n    \n    饰品名称\n    \n    产品类型 \n\t       请选择\n\t\t  成品\n     ",
+        "type": "hidden"
+      },
+      {
+        "name": "Cancel",
+        "label": "客户绑定手机\n    \n    饰品名称\n    \n    产品类型 \n\t       请选择\n\t\t  成品\n     ",
+        "type": "button"
+      },
+      {
+        "name": "CUSTNAME",
+        "label": "客户绑定手机\n    \n    饰品名称\n    \n    产品类型 \n\t       请选择\n\t\t  成品\n     ",
+        "type": "text"
+      },
+      {
+        "name": "CUSTTEL",
+        "label": "客户绑定手机\n    \n    饰品名称\n    \n    产品类型 \n\t       请选择\n\t\t  成品\n     ",
+        "type": "text"
+      },
+      {
+        "name": "HSTATE",
+        "label": "客户绑定手机\n    \n    饰品名称\n    \n    产品类型 \n\t       请选择\n\t\t  成品\n     ",
+        "type": "select-one"
+      },
+      {
+        "name": "Action",
+        "label": "客户绑定手机\n    \n    饰品名称\n    \n    产品类型 \n\t       请选择\n\t\t  成品\n     ",
+        "type": "hidden"
+      },
+      {
+        "name": "Submit",
+        "label": "客户绑定手机\n    \n    饰品名称\n    \n    产品类型 \n\t       请选择\n\t\t  成品\n     ",
+        "type": "submit"
+      },
+      {
+        "name": "turnpage",
+        "label": "",
+        "type": "select-one"
+      }
+    ],
+    "bodyPreview": " 客户绑定手机  饰品名称  产品类型 \n请选择\n成品\n裸石\n \n客户姓名\t客户绑定手机\t销售日期\t产品类型\t饰品名称\t饰品重量\t饰品数量\t证书编码1\t证书编码2\nEcho孙月\t13798531009\t2025-12-04\t成品\t鸢影芬达石耳环\t\t\t\t\n梅梅\t18665899217\t2025-12-"
+  },
+  {
+    "group": "05_出库管理",
+    "name": "绑定手机",
+    "url": "http://203.0.113.1/liuy/web/Mobile_Index.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 6,
+    "tableCount": 2,
+    "buttons": [
+      "搜 索"
+    ],
+    "tableHeaders": [
+      [
+        "昵称/姓名/手机\n    \n\n绑定时间始\n\t  \n\t止"
+      ],
+      [
+        "微信昵称",
+        "微信头像",
+        "姓名",
+        "性别",
+        "生日",
+        "手机",
+        "推荐人",
+        "绑定时间"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "LINKNAME",
+        "label": "昵称/姓名/手机\n    \n\n绑定时间始\n\t  \n\t止",
+        "type": "text"
+      },
+      {
+        "name": "DATE_STR",
+        "label": "昵称/姓名/手机\n    \n\n绑定时间始\n\t  \n\t止",
+        "type": "text"
+      },
+      {
+        "name": "DATE_END",
+        "label": "昵称/姓名/手机\n    \n\n绑定时间始\n\t  \n\t止",
+        "type": "text"
+      },
+      {
+        "name": "Action",
+        "label": "昵称/姓名/手机\n    \n\n绑定时间始\n\t  \n\t止",
+        "type": "hidden"
+      },
+      {
+        "name": "Submit",
+        "label": "昵称/姓名/手机\n    \n\n绑定时间始\n\t  \n\t止",
+        "type": "submit"
+      },
+      {
+        "name": "turnpage",
+        "label": "",
+        "type": "select-one"
+      }
+    ],
+    "bodyPreview": "昵称/姓名/手机  绑定时间始  止  \n微信昵称\t微信头像\t姓名\t性别\t生日\t手机\t推荐人\t绑定时间\nAI zeng\t\t曾小小\t女\t1978-09-03\t13603003163\t13603003163\t2026-05-13 13:01:21\n刘莹瑞\t\t刘莹瑞\t女\t1992-07-16\t185431"
+  },
+  {
+    "group": "06_库存管理",
+    "name": "库存明细",
+    "url": "http://203.0.113.1/liuy/web/Report_Storelist.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 24,
+    "tableCount": 1,
+    "buttons": [
+      "搜 索",
+      "导出Excel"
+    ],
+    "tableHeaders": [
+      [
+        "编码",
+        "名称",
+        "图片",
+        "大类",
+        "小类",
+        "国际证书号",
+        "主石尺寸",
+        "主石形状",
+        "主石颜色",
+        "主石品质",
+        "尺寸",
+        "主石重量",
+        "主石数量",
+        "标签售价",
+        "状态",
+        "操作类型",
+        "操作单号"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "ORG_ID",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "hidden"
+      },
+      {
+        "name": "BIGNO",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "select-one"
+      },
+      {
+        "name": "SMANO",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "select-one"
+      },
+      {
+        "name": "INV_CODE",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "select-one"
+      },
+      {
+        "name": "QUALITYNO",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "select-one"
+      },
+      {
+        "name": "ORNANO",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "ORNANAME",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "VENDOR_ID",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "WEIGHT_STR",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "WEIGHT_END",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "MAINWEIGHT_STR",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "MAINWEIGHT_END",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "MONEY_STR",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "MONEY_END",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "MSTATE",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "select-one"
+      },
+      {
+        "name": "MAINSHAPE",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "PCOLOR",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "PCLEAN",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "PMEASURE",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "CHECKNO",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "PURCODE",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "out_find",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "button"
+      },
+      {
+        "name": "out_excel",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "button"
+      },
+      {
+        "name": "turnpage",
+        "label": "",
+        "type": "select-one"
+      }
+    ],
+    "bodyPreview": "\nWarning: Missing argument 30 for DBMaster::GetCount(), called in D:\\AppServ\\www\\liuy\\web\\Report_Storelist.php on line 59 and defined in D:\\AppServ\\ww"
+  },
+  {
+    "group": "06_库存管理",
+    "name": "盘点单",
+    "url": "http://203.0.113.1/liuy/web/Check_Index.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 12,
+    "tableCount": 1,
+    "buttons": [
+      "新增盘点单",
+      "关闭盘点单据",
+      "本期盘点差异",
+      "搜 索"
+    ],
+    "tableHeaders": [
+      [
+        "盘点单号",
+        "盘点时间",
+        "盘点类型",
+        "件数合计",
+        "重量合计",
+        "金额合计",
+        "备注",
+        "状态"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "Add",
+        "label": "盘点时间始\n    \n\t盘点时间止\n    \n\t盘点类型\n\t \n\t     请选择\t\t \n\t     裸石盘点\n\t   ",
+        "type": "button"
+      },
+      {
+        "name": "Close",
+        "label": "盘点时间始\n    \n\t盘点时间止\n    \n\t盘点类型\n\t \n\t     请选择\t\t \n\t     裸石盘点\n\t   ",
+        "type": "button"
+      },
+      {
+        "name": "delids",
+        "label": "盘点时间始\n    \n\t盘点时间止\n    \n\t盘点类型\n\t \n\t     请选择\t\t \n\t     裸石盘点\n\t   ",
+        "type": "hidden"
+      },
+      {
+        "name": "Cancel",
+        "label": "盘点时间始\n    \n\t盘点时间止\n    \n\t盘点类型\n\t \n\t     请选择\t\t \n\t     裸石盘点\n\t   ",
+        "type": "button"
+      },
+      {
+        "name": "DATE_STR",
+        "label": "盘点时间始\n    \n\t盘点时间止\n    \n\t盘点类型\n\t \n\t     请选择\t\t \n\t     裸石盘点\n\t   ",
+        "type": "text"
+      },
+      {
+        "name": "DATE_END",
+        "label": "盘点时间始\n    \n\t盘点时间止\n    \n\t盘点类型\n\t \n\t     请选择\t\t \n\t     裸石盘点\n\t   ",
+        "type": "text"
+      },
+      {
+        "name": "CHECK_TYPE",
+        "label": "盘点时间始\n    \n\t盘点时间止\n    \n\t盘点类型\n\t \n\t     请选择\t\t \n\t     裸石盘点\n\t   ",
+        "type": "select-one"
+      },
+      {
+        "name": "ORNANO",
+        "label": "盘点时间始\n    \n\t盘点时间止\n    \n\t盘点类型\n\t \n\t     请选择\t\t \n\t     裸石盘点\n\t   ",
+        "type": "text"
+      },
+      {
+        "name": "Action",
+        "label": "盘点时间始\n    \n\t盘点时间止\n    \n\t盘点类型\n\t \n\t     请选择\t\t \n\t     裸石盘点\n\t   ",
+        "type": "hidden"
+      },
+      {
+        "name": "ORG_ID",
+        "label": "盘点时间始\n    \n\t盘点时间止\n    \n\t盘点类型\n\t \n\t     请选择\t\t \n\t     裸石盘点\n\t   ",
+        "type": "hidden"
+      },
+      {
+        "name": "Submit",
+        "label": "盘点时间始\n    \n\t盘点时间止\n    \n\t盘点类型\n\t \n\t     请选择\t\t \n\t     裸石盘点\n\t   ",
+        "type": "submit"
+      },
+      {
+        "name": "chkall",
+        "label": "",
+        "type": "checkbox"
+      }
+    ],
+    "bodyPreview": "   盘点时间始  盘点时间止  盘点类型 \n请选择\n裸石盘点\n成品盘点\n 编码  \n\t盘点单号\t盘点时间\t盘点类型\t件数合计\t重量合计\t金额合计\t备注\t状态"
+  },
+  {
+    "group": "07_财务管理",
+    "name": "费用输入",
+    "url": "http://203.0.113.1/liuy/web/Charge_Index.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 9,
+    "tableCount": 1,
+    "buttons": [
+      "新增",
+      "搜 索"
+    ],
+    "tableHeaders": [
+      [
+        "报销单号",
+        "单据时间",
+        "报销人员",
+        "报销金额",
+        "支付类型",
+        "备注",
+        "状态"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "delids",
+        "label": "时间始\n    \n\t时间止\n    \n\t报销人\n\t \n\t     请选择\n         陆静屈竹节闻欢欢小吴哥对公帐",
+        "type": "hidden"
+      },
+      {
+        "name": "Cancel",
+        "label": "时间始\n    \n\t时间止\n    \n\t报销人\n\t \n\t     请选择\n         陆静屈竹节闻欢欢小吴哥对公帐",
+        "type": "button"
+      },
+      {
+        "name": "DATE_STR",
+        "label": "时间始\n    \n\t时间止\n    \n\t报销人\n\t \n\t     请选择\n         陆静屈竹节闻欢欢小吴哥对公帐",
+        "type": "text"
+      },
+      {
+        "name": "DATE_END",
+        "label": "时间始\n    \n\t时间止\n    \n\t报销人\n\t \n\t     请选择\n         陆静屈竹节闻欢欢小吴哥对公帐",
+        "type": "text"
+      },
+      {
+        "name": "BILLUSER",
+        "label": "时间始\n    \n\t时间止\n    \n\t报销人\n\t \n\t     请选择\n         陆静屈竹节闻欢欢小吴哥对公帐",
+        "type": "select-one"
+      },
+      {
+        "name": "Action",
+        "label": "时间始\n    \n\t时间止\n    \n\t报销人\n\t \n\t     请选择\n         陆静屈竹节闻欢欢小吴哥对公帐",
+        "type": "hidden"
+      },
+      {
+        "name": "Submit",
+        "label": "时间始\n    \n\t时间止\n    \n\t报销人\n\t \n\t     请选择\n         陆静屈竹节闻欢欢小吴哥对公帐",
+        "type": "submit"
+      },
+      {
+        "name": "reset",
+        "label": "时间始\n    \n\t时间止\n    \n\t报销人\n\t \n\t     请选择\n         陆静屈竹节闻欢欢小吴哥对公帐",
+        "type": "reset"
+      },
+      {
+        "name": "chkall",
+        "label": "",
+        "type": "checkbox"
+      }
+    ],
+    "bodyPreview": " 时间始  时间止  报销人 \n请选择\n陆静\n屈竹节\n闻欢欢\n小吴哥\n对公帐户\n张卫华\n郑丽丽\n  \n\t报销单号\t单据时间\t报销人员\t报销金额\t支付类型\t备注\t状态\n合计\t\t\t\t"
+  },
+  {
+    "group": "07_财务管理",
+    "name": "费用审核",
+    "url": "http://203.0.113.1/liuy/web/Charge_Check.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 9,
+    "tableCount": 1,
+    "buttons": [
+      "审核",
+      "搜 索"
+    ],
+    "tableHeaders": [
+      [
+        "报销单号",
+        "单据时间",
+        "报销人员",
+        "报销金额",
+        "支付类型",
+        "备注",
+        "状态"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "delids",
+        "label": "",
+        "type": "hidden"
+      },
+      {
+        "name": "Check",
+        "label": "",
+        "type": "button"
+      },
+      {
+        "name": "DATE_STR",
+        "label": "",
+        "type": "text"
+      },
+      {
+        "name": "DATE_END",
+        "label": "",
+        "type": "text"
+      },
+      {
+        "name": "BILLUSER",
+        "label": "",
+        "type": "select-one"
+      },
+      {
+        "name": "Action",
+        "label": "",
+        "type": "hidden"
+      },
+      {
+        "name": "Submit",
+        "label": "",
+        "type": "submit"
+      },
+      {
+        "name": "reset",
+        "label": "",
+        "type": "reset"
+      },
+      {
+        "name": "chkall",
+        "label": "",
+        "type": "checkbox"
+      }
+    ],
+    "bodyPreview": "\t时间始  时间止  报销人员 \n请选择\n陆静\n屈竹节\n闻欢欢\n小吴哥\n对公帐户\n张卫华\n郑丽丽\n  \n\t报销单号\t单据时间\t报销人员\t报销金额\t支付类型\t备注\t状态"
+  },
+  {
+    "group": "07_财务管理",
+    "name": "费用查询",
+    "url": "http://203.0.113.1/liuy/web/Charge_Find.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 10,
+    "tableCount": 1,
+    "buttons": [
+      "搜 索",
+      "导出excel"
+    ],
+    "tableHeaders": [
+      [
+        "报销单号",
+        "单据时间",
+        "报销人员",
+        "单据金额",
+        "支付类型",
+        "费用时间",
+        "费用类型",
+        "费用金额",
+        "费用说明"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "DATE_STR",
+        "label": "费用时间始\n    \n\t止\n    \n\t报销人员\n\t \n\t     请选择\n         陆静屈竹节闻欢欢小吴哥对公",
+        "type": "text"
+      },
+      {
+        "name": "DATE_END",
+        "label": "费用时间始\n    \n\t止\n    \n\t报销人员\n\t \n\t     请选择\n         陆静屈竹节闻欢欢小吴哥对公",
+        "type": "text"
+      },
+      {
+        "name": "BILLUSER",
+        "label": "费用时间始\n    \n\t止\n    \n\t报销人员\n\t \n\t     请选择\n         陆静屈竹节闻欢欢小吴哥对公",
+        "type": "select-one"
+      },
+      {
+        "name": "CHARGETYPE",
+        "label": "费用时间始\n    \n\t止\n    \n\t报销人员\n\t \n\t     请选择\n         陆静屈竹节闻欢欢小吴哥对公",
+        "type": "select-one"
+      },
+      {
+        "name": "BILLTYPE",
+        "label": "费用时间始\n    \n\t止\n    \n\t报销人员\n\t \n\t     请选择\n         陆静屈竹节闻欢欢小吴哥对公",
+        "type": "select-one"
+      },
+      {
+        "name": "CHARGE_MEMO",
+        "label": "费用时间始\n    \n\t止\n    \n\t报销人员\n\t \n\t     请选择\n         陆静屈竹节闻欢欢小吴哥对公",
+        "type": "text"
+      },
+      {
+        "name": "Action",
+        "label": "费用时间始\n    \n\t止\n    \n\t报销人员\n\t \n\t     请选择\n         陆静屈竹节闻欢欢小吴哥对公",
+        "type": "hidden"
+      },
+      {
+        "name": "out_find",
+        "label": "费用时间始\n    \n\t止\n    \n\t报销人员\n\t \n\t     请选择\n         陆静屈竹节闻欢欢小吴哥对公",
+        "type": "button"
+      },
+      {
+        "name": "out_excel",
+        "label": "费用时间始\n    \n\t止\n    \n\t报销人员\n\t \n\t     请选择\n         陆静屈竹节闻欢欢小吴哥对公",
+        "type": "button"
+      },
+      {
+        "name": "turnpage",
+        "label": "",
+        "type": "select-one"
+      }
+    ],
+    "bodyPreview": "费用时间始  止  报销人员 \n请选择\n陆静\n屈竹节\n闻欢欢\n小吴哥\n对公帐户\n张卫华\n郑丽丽\n 费用类型 \n请选择\n房租\n水电物业\n招待费用\n车辆费用\n工资\n税费\n办公用品\n社保\n包装\n保洁\n快递\n摄影费用\n直播\n差旅\n坚果云\nERP系统维护费\n银行手续费\n银行账户管理费\n赠送礼品\n活动\n工具费\n"
+  },
+  {
+    "group": "07_财务管理",
+    "name": "应收管理",
+    "url": "http://203.0.113.1/liuy/web/Receive_Index.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 9,
+    "tableCount": 1,
+    "buttons": [
+      "搜 索",
+      "导出excel"
+    ],
+    "tableHeaders": [
+      [
+        "销售单号",
+        "销售时间",
+        "客户",
+        "销售员",
+        "收款金额",
+        "已收金额",
+        "待收金额",
+        "操作"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "DATE_STR",
+        "label": "销售时间始\n    \n\t销售时间止\n    \n\t客户\n    \n\t销售员\n    \n    销售单号\n    \n   排",
+        "type": "text"
+      },
+      {
+        "name": "DATE_END",
+        "label": "销售时间始\n    \n\t销售时间止\n    \n\t客户\n    \n\t销售员\n    \n    销售单号\n    \n   排",
+        "type": "text"
+      },
+      {
+        "name": "CUSTNAME",
+        "label": "销售时间始\n    \n\t销售时间止\n    \n\t客户\n    \n\t销售员\n    \n    销售单号\n    \n   排",
+        "type": "text"
+      },
+      {
+        "name": "SALEUSER",
+        "label": "销售时间始\n    \n\t销售时间止\n    \n\t客户\n    \n\t销售员\n    \n    销售单号\n    \n   排",
+        "type": "text"
+      },
+      {
+        "name": "BILLNO",
+        "label": "销售时间始\n    \n\t销售时间止\n    \n\t客户\n    \n\t销售员\n    \n    销售单号\n    \n   排",
+        "type": "text"
+      },
+      {
+        "name": "PSORT",
+        "label": "销售时间始\n    \n\t销售时间止\n    \n\t客户\n    \n\t销售员\n    \n    销售单号\n    \n   排",
+        "type": "select-one"
+      },
+      {
+        "name": "Submit",
+        "label": "销售时间始\n    \n\t销售时间止\n    \n\t客户\n    \n\t销售员\n    \n    销售单号\n    \n   排",
+        "type": "submit"
+      },
+      {
+        "name": "out_excel",
+        "label": "销售时间始\n    \n\t销售时间止\n    \n\t客户\n    \n\t销售员\n    \n    销售单号\n    \n   排",
+        "type": "button"
+      },
+      {
+        "name": "turnpage",
+        "label": "",
+        "type": "select-one"
+      }
+    ],
+    "bodyPreview": "销售时间始  销售时间止  客户  销售员  销售单号  排序 \n请选择\n待收金额从小到大\n待收金额从大到小\n  \n销售单号\t销售时间\t客户\t销售员\t收款金额\t已收金额\t待收金额\t操作\nM20260521001\t2026-05-21 11:16:30\t余凯（Jacky)\tadmin\t3200\t320"
+  },
+  {
+    "group": "07_财务管理",
+    "name": "费用报表",
+    "url": "http://203.0.113.1/liuy/web/Charge_Rep.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 5,
+    "tableCount": 1,
+    "buttons": [
+      "搜 索",
+      "导出excel"
+    ],
+    "tableHeaders": [
+      [
+        "费用时间始\n\t止"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "Datestr",
+        "label": "费用时间始\n\t止",
+        "type": "text"
+      },
+      {
+        "name": "Dateend",
+        "label": "费用时间始\n\t止",
+        "type": "text"
+      },
+      {
+        "name": "Finds",
+        "label": "费用时间始\n\t止",
+        "type": "hidden"
+      },
+      {
+        "name": "out_find",
+        "label": "费用时间始\n\t止",
+        "type": "button"
+      },
+      {
+        "name": "out_excel",
+        "label": "费用时间始\n\t止",
+        "type": "button"
+      }
+    ],
+    "bodyPreview": "费 用 统 计\n费用时间始 止  "
+  },
+  {
+    "group": "07_财务管理",
+    "name": "收付列表",
+    "url": "http://203.0.113.1/liuy/web/Recall_Index.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 11,
+    "tableCount": 1,
+    "buttons": [
+      "审核",
+      "反审核",
+      "搜 索",
+      "导出excel"
+    ],
+    "tableHeaders": [
+      [
+        "类型",
+        "来源单号",
+        "收/付款时间",
+        "收/付款人员",
+        "收/付款金额",
+        "收/付款银行",
+        "收/付款类型",
+        "收/付款帐号",
+        "备注",
+        "创建人员",
+        "审核人员",
+        "审核时间",
+        "状态"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "Cancel",
+        "label": "时间始\n    \n    时间止\n    \n\n\t 类型\n\t \n\t\t  全部\n\t\t  采购付款\n\t\t  零售收款\n\t\t  ",
+        "type": "button"
+      },
+      {
+        "name": "Cancels",
+        "label": "时间始\n    \n    时间止\n    \n\n\t 类型\n\t \n\t\t  全部\n\t\t  采购付款\n\t\t  零售收款\n\t\t  ",
+        "type": "button"
+      },
+      {
+        "name": "STR_DATE",
+        "label": "时间始\n    \n    时间止\n    \n\n\t 类型\n\t \n\t\t  全部\n\t\t  采购付款\n\t\t  零售收款\n\t\t  ",
+        "type": "text"
+      },
+      {
+        "name": "END_DATE",
+        "label": "时间始\n    \n    时间止\n    \n\n\t 类型\n\t \n\t\t  全部\n\t\t  采购付款\n\t\t  零售收款\n\t\t  ",
+        "type": "text"
+      },
+      {
+        "name": "SOURCETYPE",
+        "label": "时间始\n    \n    时间止\n    \n\n\t 类型\n\t \n\t\t  全部\n\t\t  采购付款\n\t\t  零售收款\n\t\t  ",
+        "type": "select-one"
+      },
+      {
+        "name": "BILLMODEL",
+        "label": "时间始\n    \n    时间止\n    \n\n\t 类型\n\t \n\t\t  全部\n\t\t  采购付款\n\t\t  零售收款\n\t\t  ",
+        "type": "select-one"
+      },
+      {
+        "name": "SSTATE",
+        "label": "时间始\n    \n    时间止\n    \n\n\t 类型\n\t \n\t\t  全部\n\t\t  采购付款\n\t\t  零售收款\n\t\t  ",
+        "type": "select-one"
+      },
+      {
+        "name": "Action",
+        "label": "时间始\n    \n    时间止\n    \n\n\t 类型\n\t \n\t\t  全部\n\t\t  采购付款\n\t\t  零售收款\n\t\t  ",
+        "type": "hidden"
+      },
+      {
+        "name": "Submit",
+        "label": "时间始\n    \n    时间止\n    \n\n\t 类型\n\t \n\t\t  全部\n\t\t  采购付款\n\t\t  零售收款\n\t\t  ",
+        "type": "submit"
+      },
+      {
+        "name": "out_excel",
+        "label": "时间始\n    \n    时间止\n    \n\n\t 类型\n\t \n\t\t  全部\n\t\t  采购付款\n\t\t  零售收款\n\t\t  ",
+        "type": "button"
+      },
+      {
+        "name": "chkall",
+        "label": "",
+        "type": "checkbox"
+      }
+    ],
+    "bodyPreview": "  时间始  时间止  类型 \n全部\n采购付款\n零售收款\n批发收款\n 收/付款类型 \n全部\n现金\n腾讯直播间销售\n银行\n支付宝\n刷卡\n微信\n优惠\n二维码（陆民生）\n刷卡（兴业陆静）\n货款抵\n赠品\n抵金支付\n库存\n交通银行（陆静）\n秒到\n微店\n有赞微商城\n刷卡机二维码（兴业陆静）\n微信报名小程序\n小吴"
+  },
+  {
+    "group": "07_财务管理",
+    "name": "应付管理",
+    "url": "http://203.0.113.1/liuy/web/Pay_Index.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 2,
+    "tableCount": 1,
+    "buttons": [
+      "搜 索"
+    ],
+    "tableHeaders": [
+      [
+        "供应商名称",
+        "应付金额",
+        "已付金额",
+        "操作"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "VENDORID",
+        "label": "供应商名称\n\t \n\t\t  请选择\n          ?（can）辉AMITAQUEENAsiASI ABIRA亿帝珠宝",
+        "type": "select-one"
+      },
+      {
+        "name": "Submit",
+        "label": "供应商名称\n\t \n\t\t  请选择\n          ?（can）辉AMITAQUEENAsiASI ABIRA亿帝珠宝",
+        "type": "submit"
+      }
+    ],
+    "bodyPreview": "供应商名称 \n请选择\n?（can）辉\nAMIT\nAQUEEN\nAsi\nASI ABIR\nA亿帝珠宝\nBeauty Gems\nBenson\nBOB\nBRIGHT GEMSTONE\nBUONO DI CONSEGNA\nCeylon\nCOCO\nDaiwa Jewelry\nDe Exclusive grou"
+  },
+  {
+    "group": "07_财务管理",
+    "name": "已收统计",
+    "url": "http://203.0.113.1/liuy/web/Receive_Group.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 3,
+    "tableCount": 2,
+    "buttons": [
+      "搜 索"
+    ],
+    "tableHeaders": [
+      [
+        "收款时间始 \n\t\n\t收款时间止"
+      ],
+      [
+        "收款方式",
+        "收款金额"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "DATE_STR",
+        "label": "收款时间始 \n\t\n\t收款时间止",
+        "type": "text"
+      },
+      {
+        "name": "DATE_END",
+        "label": "收款时间始 \n\t\n\t收款时间止",
+        "type": "text"
+      },
+      {
+        "name": "Submit",
+        "label": "收款时间始 \n\t\n\t收款时间止",
+        "type": "submit"
+      }
+    ],
+    "bodyPreview": "收款时间始  收款时间止  \n收款方式\t收款金额\n合计\t"
+  },
+  {
+    "group": "08_统计报表",
+    "name": "事务出库报表",
+    "url": "http://203.0.113.1/liuy/web/Report_Sendout.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 17,
+    "tableCount": 1,
+    "buttons": [
+      "搜 索",
+      "导出excel"
+    ],
+    "tableHeaders": [
+      [
+        "序",
+        "出库单号",
+        "出库时间",
+        "出库人员",
+        "接单人员",
+        "定制人员",
+        "联系电话",
+        "客户",
+        "下单日期",
+        "定金",
+        "出库类型",
+        "出库客商",
+        "大类",
+        "小类",
+        "尺寸",
+        "饰品编码",
+        "饰品名称",
+        "国内证书号",
+        "国际证书号",
+        "标签价",
+        "总成本",
+        "镶嵌费",
+        "主石价",
+        "主石名称",
+        "备注",
+        "主石数量",
+        "主石重量",
+        "主石重量单位",
+        "主石镶石费单价",
+        "主石镶石费",
+        "主石成本",
+        "主石尺寸",
+        "主石颜色",
+        "主石形状",
+        "主石品质",
+        "主石产地",
+        "主石供应商",
+        "镶嵌金属材料"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "BIG_NO",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "select-one"
+      },
+      {
+        "name": "SMA_NO",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "select-one"
+      },
+      {
+        "name": "VENDOR_ID",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "select-one"
+      },
+      {
+        "name": "ORNANO",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "ORNANAME",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "STYLENO",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "ALLWEIGHT",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "INIVDATESTR",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "INIVDATEEND",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "POSMONEYSTR",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "POSMONEYEND",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "LENDUSER",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "select-one"
+      },
+      {
+        "name": "LENDDATESTR",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "LENDDATEEND",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "BILLNO",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "out_find",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "button"
+      },
+      {
+        "name": "out_excel",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "button"
+      }
+    ],
+    "bodyPreview": "大类 \n请选择\n珍珠\n钻石\n其它宝石\n琥珀\n翡翠\n配件\n足金\n改款镶嵌\n木制品\n赠送\n活动\n时尚珠宝\n大牌\n卡梅奥（Cameo)\n非洲翠\n和田玉\n 小类 \n请选择\n耳坠+吊坠\n耳环+手链\n戒指+胸针+吊坠\n吊坠+珍珠扣\n耳坠+吊坠+戒指\n项链\n吊坠\n耳环\n裸石\n戒指\n手链手镯\n胸针\n配件\n车挂、包挂"
+  },
+  {
+    "group": "08_统计报表",
+    "name": "销售明细报表",
+    "url": "http://203.0.113.1/liuy/web/Report_Salelist.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 17,
+    "tableCount": 1,
+    "buttons": [
+      "搜 索",
+      "导 出"
+    ],
+    "tableHeaders": [
+      [
+        "序",
+        "销售日期",
+        "销售单号",
+        "客户手机",
+        "客户编码",
+        "客户名称",
+        "类型",
+        "饰品编码",
+        "饰品名称",
+        "图片",
+        "大类",
+        "小类",
+        "尺寸",
+        "主石价格",
+        "镶嵌费",
+        "销售价格",
+        "总成本",
+        "成品成本",
+        "证书费/保险费等",
+        "主石名称",
+        "主石数量",
+        "主石重量",
+        "重量单位",
+        "主石尺寸",
+        "主石颜色",
+        "主石形状",
+        "主石品质",
+        "主石产地",
+        "主石供应商",
+        "镶嵌厂",
+        "镶嵌金属材料",
+        "金重",
+        "金价",
+        "金损耗",
+        "金值",
+        "副石1名称",
+        "副石1重量",
+        "副石1单价",
+        "副石1数量",
+        "镶石费单价1",
+        "副石1总成本",
+        "副石2名称",
+        "副石2重量",
+        "副石2单价",
+        "副石2数量",
+        "镶石费单价2",
+        "副石2总成本",
+        "副石3名称",
+        "副石3重量",
+        "副石3单价",
+        "副石3数量",
+        "镶石费单价3",
+        "副石3总成本",
+        "副石4名称",
+        "副石4重量",
+        "副石4单价",
+        "副石4数量",
+        "镶石费单价4",
+        "副石4总成本",
+        "工费",
+        "起版费",
+        "其它",
+        "镶嵌/成品成本",
+        "外配副石成本",
+        "外配副石供应商",
+        "主石成本",
+        "其它总成本",
+        "国内证书号",
+        "国际证书号",
+        "备注"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "BIG_NO",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "select-one"
+      },
+      {
+        "name": "SMA_NO",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "select-one"
+      },
+      {
+        "name": "Datestr",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "Dateend",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "VENDOR_ID",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "select-one"
+      },
+      {
+        "name": "LSTATE",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "select-one"
+      },
+      {
+        "name": "LFLAG",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "select-one"
+      },
+      {
+        "name": "SALEFLAG",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "select-one"
+      },
+      {
+        "name": "CASHMODEL",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "select-one"
+      },
+      {
+        "name": "ORNANO",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "ORNANAME",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "BILLNO",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "WEIGHT_STR",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "WEIGHT_END",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "CUSTNAME",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "out_find",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "button"
+      },
+      {
+        "name": "out_excel",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "button"
+      }
+    ],
+    "bodyPreview": "大类 \n请选择\n珍珠\n钻石\n其它宝石\n琥珀\n翡翠\n配件\n足金\n改款镶嵌\n木制品\n赠送\n活动\n时尚珠宝\n大牌\n卡梅奥（Cameo)\n非洲翠\n和田玉\n 小类 \n请选择\n耳坠+吊坠\n耳环+手链\n戒指+胸针+吊坠\n吊坠+珍珠扣\n耳坠+吊坠+戒指\n项链\n吊坠\n耳环\n裸石\n戒指\n手链手镯\n胸针\n配件\n车挂、包挂"
+  },
+  {
+    "group": "08_统计报表",
+    "name": "在库明细报表",
+    "url": "http://203.0.113.1/liuy/web/Report_Stocklist.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 14,
+    "tableCount": 1,
+    "buttons": [
+      "搜 索",
+      "导 出"
+    ],
+    "tableHeaders": [
+      [
+        "序",
+        "入库日期",
+        "饰品编码",
+        "饰品名称",
+        "图片",
+        "大类",
+        "小类",
+        "尺寸",
+        "主石价格",
+        "镶嵌费",
+        "销售价格",
+        "总成本",
+        "证书费/保险费等",
+        "主石名称",
+        "主石数量",
+        "主石重量",
+        "重量单位",
+        "主石尺寸",
+        "主石颜色",
+        "主石形状",
+        "主石品质",
+        "主石产地",
+        "主石供应商",
+        "镶嵌厂",
+        "镶嵌金属材料",
+        "金重",
+        "金价",
+        "金损耗",
+        "金值",
+        "副石1名称",
+        "副石1重量",
+        "副石1单价",
+        "副石1数量",
+        "镶石费单价1",
+        "副石1总成本",
+        "副石2名称",
+        "副石2重量",
+        "副石2单价",
+        "副石2数量",
+        "镶石费单价2",
+        "副石2总成本",
+        "副石3名称",
+        "副石3重量",
+        "副石3单价",
+        "副石3数量",
+        "镶石费单价3",
+        "副石3总成本",
+        "副石4名称",
+        "副石4重量",
+        "副石4单价",
+        "副石4数量",
+        "镶石费单价4",
+        "副石4总成本",
+        "工费",
+        "起版费",
+        "其它",
+        "镶嵌/成品成本",
+        "外配副石成本",
+        "外配副石供应商",
+        "主石成本",
+        "其它总成本",
+        "国内证书号",
+        "国际证书号",
+        "备注",
+        "操作类型",
+        "操作单号"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "ISSTOCK",
+        "label": "是否借货\n\t\t  请选择\n          是\n\t\t  否\n          \n\n\t  大类 \n\t\t  请选择\n  ",
+        "type": "select-one"
+      },
+      {
+        "name": "BIG_NO",
+        "label": "是否借货\n\t\t  请选择\n          是\n\t\t  否\n          \n\n\t  大类 \n\t\t  请选择\n  ",
+        "type": "select-one"
+      },
+      {
+        "name": "SMA_NO",
+        "label": "是否借货\n\t\t  请选择\n          是\n\t\t  否\n          \n\n\t  大类 \n\t\t  请选择\n  ",
+        "type": "select-one"
+      },
+      {
+        "name": "VENDOR_ID",
+        "label": "是否借货\n\t\t  请选择\n          是\n\t\t  否\n          \n\n\t  大类 \n\t\t  请选择\n  ",
+        "type": "select-one"
+      },
+      {
+        "name": "ORNANO",
+        "label": "是否借货\n\t\t  请选择\n          是\n\t\t  否\n          \n\n\t  大类 \n\t\t  请选择\n  ",
+        "type": "text"
+      },
+      {
+        "name": "ORNANAME",
+        "label": "是否借货\n\t\t  请选择\n          是\n\t\t  否\n          \n\n\t  大类 \n\t\t  请选择\n  ",
+        "type": "text"
+      },
+      {
+        "name": "LSTATE",
+        "label": "是否借货\n\t\t  请选择\n          是\n\t\t  否\n          \n\n\t  大类 \n\t\t  请选择\n  ",
+        "type": "select-one"
+      },
+      {
+        "name": "ALLWEIGHT",
+        "label": "是否借货\n\t\t  请选择\n          是\n\t\t  否\n          \n\n\t  大类 \n\t\t  请选择\n  ",
+        "type": "text"
+      },
+      {
+        "name": "INIVDATESTR",
+        "label": "是否借货\n\t\t  请选择\n          是\n\t\t  否\n          \n\n\t  大类 \n\t\t  请选择\n  ",
+        "type": "text"
+      },
+      {
+        "name": "INIVDATEEND",
+        "label": "是否借货\n\t\t  请选择\n          是\n\t\t  否\n          \n\n\t  大类 \n\t\t  请选择\n  ",
+        "type": "text"
+      },
+      {
+        "name": "POSMONEYSTR",
+        "label": "是否借货\n\t\t  请选择\n          是\n\t\t  否\n          \n\n\t  大类 \n\t\t  请选择\n  ",
+        "type": "text"
+      },
+      {
+        "name": "POSMONEYEND",
+        "label": "是否借货\n\t\t  请选择\n          是\n\t\t  否\n          \n\n\t  大类 \n\t\t  请选择\n  ",
+        "type": "text"
+      },
+      {
+        "name": "out_find",
+        "label": "是否借货\n\t\t  请选择\n          是\n\t\t  否\n          \n\n\t  大类 \n\t\t  请选择\n  ",
+        "type": "button"
+      },
+      {
+        "name": "out_excel",
+        "label": "是否借货\n\t\t  请选择\n          是\n\t\t  否\n          \n\n\t  大类 \n\t\t  请选择\n  ",
+        "type": "button"
+      }
+    ],
+    "bodyPreview": "库 存 明 细 报 表\n是否借货\n请选择\n是\n否\n 大类 \n请选择\n珍珠\n钻石\n其它宝石\n琥珀\n翡翠\n配件\n足金\n改款镶嵌\n木制品\n赠送\n活动\n时尚珠宝\n大牌\n卡梅奥（Cameo)\n非洲翠\n和田玉\n 小类 \n请选择\n耳坠+吊坠\n耳环+手链\n戒指+胸针+吊坠\n吊坠+珍珠扣\n耳坠+吊坠+戒指\n项链\n吊坠"
+  },
+  {
+    "group": "08_统计报表",
+    "name": "月销售统计报表",
+    "url": "http://203.0.113.1/liuy/web/Report_SaleMaoli.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 5,
+    "tableCount": 1,
+    "buttons": [
+      "搜 索",
+      "导出excel"
+    ],
+    "tableHeaders": [
+      [
+        "序",
+        "年月",
+        "销售额",
+        "毛利",
+        "毛利率",
+        "月销售增长率",
+        "时间进度",
+        "预估月销售额",
+        "预估月毛利",
+        "发料销售额",
+        "改款销售额"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "BIG_NO",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "select-one"
+      },
+      {
+        "name": "Datestr",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "Dateend",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "text"
+      },
+      {
+        "name": "out_find",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "button"
+      },
+      {
+        "name": "out_excel",
+        "label": "大类 \n\t\t  请选择\n          \t\t珍珠\n\t\t\t\t钻石\n\t\t\t\t其它宝石\n\t\t\t\t琥珀\n\t\t\t\t翡翠\n\t\t\t",
+        "type": "button"
+      }
+    ],
+    "bodyPreview": "月 销 售 统 计 报 表\n大类 \n请选择\n珍珠\n钻石\n其它宝石\n琥珀\n翡翠\n配件\n足金\n改款镶嵌\n木制品\n赠送\n活动\n时尚珠宝\n大牌\n卡梅奥（Cameo)\n非洲翠\n和田玉\n 时间始 止  \n序\t年月\t销售额\t毛利\t毛利率\t月销售增长率\t时间进度\t预估月销售额\t预估月毛利\t发料销售额\t改款销售额\n合"
+  },
+  {
+    "group": "08_统计报表",
+    "name": "销售分类统计报表",
+    "url": "http://203.0.113.1/liuy/web/Report_Salesum.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 6,
+    "tableCount": 1,
+    "buttons": [
+      "搜 索",
+      "导出excel"
+    ],
+    "tableHeaders": [
+      [
+        "序号",
+        "大类",
+        "销售件数",
+        "销售金额",
+        "各类销售额占比%",
+        "毛利",
+        "各类毛利占比%",
+        "单件平均销售额"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "Datestr",
+        "label": "时间始\n\t止\n客户类型\n\t\n\t\t  请选择\n\t\t  零售客\n\t\t  同行\n\t\t  BNI\n\t\t  贵人圈\n\t\t  视频号",
+        "type": "text"
+      },
+      {
+        "name": "Dateend",
+        "label": "时间始\n\t止\n客户类型\n\t\n\t\t  请选择\n\t\t  零售客\n\t\t  同行\n\t\t  BNI\n\t\t  贵人圈\n\t\t  视频号",
+        "type": "text"
+      },
+      {
+        "name": "VENDOR_ID",
+        "label": "时间始\n\t止\n客户类型\n\t\n\t\t  请选择\n\t\t  零售客\n\t\t  同行\n\t\t  BNI\n\t\t  贵人圈\n\t\t  视频号",
+        "type": "select-one"
+      },
+      {
+        "name": "BIG_NO",
+        "label": "时间始\n\t止\n客户类型\n\t\n\t\t  请选择\n\t\t  零售客\n\t\t  同行\n\t\t  BNI\n\t\t  贵人圈\n\t\t  视频号",
+        "type": "select-one"
+      },
+      {
+        "name": "out_find",
+        "label": "时间始\n\t止\n客户类型\n\t\n\t\t  请选择\n\t\t  零售客\n\t\t  同行\n\t\t  BNI\n\t\t  贵人圈\n\t\t  视频号",
+        "type": "button"
+      },
+      {
+        "name": "out_excel",
+        "label": "时间始\n\t止\n客户类型\n\t\n\t\t  请选择\n\t\t  零售客\n\t\t  同行\n\t\t  BNI\n\t\t  贵人圈\n\t\t  视频号",
+        "type": "button"
+      }
+    ],
+    "bodyPreview": "销 售 分 类 统 计 报 表\n时间始 止 客户类型 \n请选择\n零售客\n同行\nBNI\n贵人圈\n视频号\n 大类 \n请选择\n珍珠\n钻石\n其它宝石\n琥珀\n翡翠\n配件\n足金\n改款镶嵌\n木制品\n赠送\n活动\n时尚珠宝\n大牌\n卡梅奥（Cameo)\n非洲翠\n和田玉\n  \n序号\t大类\t销售件数\t销售金额\t各类销售额占"
+  },
+  {
+    "group": "08_统计报表",
+    "name": "会员管理表",
+    "url": "http://203.0.113.1/liuy/web/Report_SaleRule.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 11,
+    "tableCount": 0,
+    "buttons": [
+      "搜 索",
+      "导出excel"
+    ],
+    "tableHeaders": [],
+    "fields": [
+      {
+        "name": "Datestr",
+        "label": "销售时间始\n\t止\n  \n   会员分类\n  \n\t       请选择\n\t         \t 个人\n\t\t\t\t 同行\n\t\t",
+        "type": "text"
+      },
+      {
+        "name": "Dateend",
+        "label": "销售时间始\n\t止\n  \n   会员分类\n  \n\t       请选择\n\t         \t 个人\n\t\t\t\t 同行\n\t\t",
+        "type": "text"
+      },
+      {
+        "name": "VENDORMODEL",
+        "label": "销售时间始\n\t止\n  \n   会员分类\n  \n\t       请选择\n\t         \t 个人\n\t\t\t\t 同行\n\t\t",
+        "type": "select-one"
+      },
+      {
+        "name": "VENDORNO",
+        "label": "销售时间始\n\t止\n  \n   会员分类\n  \n\t       请选择\n\t         \t 个人\n\t\t\t\t 同行\n\t\t",
+        "type": "text"
+      },
+      {
+        "name": "VENDORNAME",
+        "label": "销售时间始\n\t止\n  \n   会员分类\n  \n\t       请选择\n\t         \t 个人\n\t\t\t\t 同行\n\t\t",
+        "type": "text"
+      },
+      {
+        "name": "TJNAME",
+        "label": "销售时间始\n\t止\n  \n   会员分类\n  \n\t       请选择\n\t         \t 个人\n\t\t\t\t 同行\n\t\t",
+        "type": "text"
+      },
+      {
+        "name": "VENDORTELS",
+        "label": "销售时间始\n\t止\n  \n   会员分类\n  \n\t       请选择\n\t         \t 个人\n\t\t\t\t 同行\n\t\t",
+        "type": "text"
+      },
+      {
+        "name": "VENDORLEVEL",
+        "label": "销售时间始\n\t止\n  \n   会员分类\n  \n\t       请选择\n\t         \t 个人\n\t\t\t\t 同行\n\t\t",
+        "type": "select-one"
+      },
+      {
+        "name": "SORTS",
+        "label": "销售时间始\n\t止\n  \n   会员分类\n  \n\t       请选择\n\t         \t 个人\n\t\t\t\t 同行\n\t\t",
+        "type": "select-one"
+      },
+      {
+        "name": "out_find",
+        "label": "销售时间始\n\t止\n  \n   会员分类\n  \n\t       请选择\n\t         \t 个人\n\t\t\t\t 同行\n\t\t",
+        "type": "button"
+      },
+      {
+        "name": "out_excel",
+        "label": "销售时间始\n\t止\n  \n   会员分类\n  \n\t       请选择\n\t         \t 个人\n\t\t\t\t 同行\n\t\t",
+        "type": "button"
+      }
+    ],
+    "bodyPreview": "客 户 累 计 消 费 统 计 报 表\n销售时间始 止 会员分类 \n请选择\n个人\n同行\nBNI\n贵人圈\n 会员编码 会员名称 推荐人姓名 手机号码 会员等级\n请选择\n钻石会员\n宝石会员\nVVVIP\nVVIP\nVIP\n天使会员\n 排序 \n请选择\n客商编码\n合计金额\n推荐人名称\n推荐成交人数\n推荐成交首"
+  },
+  {
+    "group": "08_统计报表",
+    "name": "流转记录",
+    "url": "http://203.0.113.1/liuy/web/Report_OrnaLog.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 2,
+    "tableCount": 2,
+    "buttons": [
+      "搜 索"
+    ],
+    "tableHeaders": [
+      [
+        "饰品编码或GIA证书号"
+      ],
+      [
+        "序",
+        "组织",
+        "饰品编码",
+        "单据类型",
+        "单据编号",
+        "流转日期",
+        "操作人",
+        "方向",
+        "粒数",
+        "重量",
+        "金额"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "Ornano",
+        "label": "饰品编码或GIA证书号",
+        "type": "text"
+      },
+      {
+        "name": "out_find",
+        "label": "饰品编码或GIA证书号",
+        "type": "button"
+      }
+    ],
+    "bodyPreview": "饰 品 流 转 记 录\n饰品编码或GIA证书号 \n序\t组织\t饰品编码\t单据类型\t单据编号\t流转日期\t操作人\t方向\t粒数\t重量\t金额"
+  },
+  {
+    "group": "08_统计报表",
+    "name": "销售礼品报表",
+    "url": "http://203.0.113.1/liuy/web/Report_SaleLp.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 7,
+    "tableCount": 1,
+    "buttons": [
+      "搜 索",
+      "导 出"
+    ],
+    "tableHeaders": [
+      [
+        "序",
+        "销售单号",
+        "销售日期",
+        "客户名称",
+        "礼品内容",
+        "饰品名称"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "BILLNO",
+        "label": "单号\n    \n\n\t销售日期始\n\t销售日期止\n\n\n\n  \t客户姓名\n    \t\n  \t礼品内容",
+        "type": "text"
+      },
+      {
+        "name": "Datestr",
+        "label": "单号\n    \n\n\t销售日期始\n\t销售日期止\n\n\n\n  \t客户姓名\n    \t\n  \t礼品内容",
+        "type": "text"
+      },
+      {
+        "name": "Dateend",
+        "label": "单号\n    \n\n\t销售日期始\n\t销售日期止\n\n\n\n  \t客户姓名\n    \t\n  \t礼品内容",
+        "type": "text"
+      },
+      {
+        "name": "CUSTNAME",
+        "label": "单号\n    \n\n\t销售日期始\n\t销售日期止\n\n\n\n  \t客户姓名\n    \t\n  \t礼品内容",
+        "type": "text"
+      },
+      {
+        "name": "LPNAME",
+        "label": "单号\n    \n\n\t销售日期始\n\t销售日期止\n\n\n\n  \t客户姓名\n    \t\n  \t礼品内容",
+        "type": "text"
+      },
+      {
+        "name": "out_find",
+        "label": "单号\n    \n\n\t销售日期始\n\t销售日期止\n\n\n\n  \t客户姓名\n    \t\n  \t礼品内容",
+        "type": "button"
+      },
+      {
+        "name": "out_excel",
+        "label": "单号\n    \n\n\t销售日期始\n\t销售日期止\n\n\n\n  \t客户姓名\n    \t\n  \t礼品内容",
+        "type": "button"
+      }
+    ],
+    "bodyPreview": "单号  销售日期始 销售日期止 客户姓名  礼品内容   \n序\t销售单号\t销售日期\t客户名称\t礼品内容\t饰品名称\n1\tM20260408001\t2026-04-08\t赖晶\t青金石手串、马到成功\t荷露南洋金珍珠项链\n2\tM20250729003\t2025-07-25\t风中曦舞\t胸针\t翡翠手链（镶嵌）\n"
+  },
+  {
+    "group": "09_其他",
+    "name": "首页-发货列表",
+    "url": "http://203.0.113.1/liuy/web/admin_start.php",
+    "title": "我的桌面",
+    "fieldCount": 0,
+    "tableCount": 1,
+    "buttons": [],
+    "tableHeaders": [
+      [
+        "销售单号",
+        "销售时间",
+        "销售人员",
+        "客户姓名",
+        "预计发货时间",
+        "备注",
+        "件数",
+        "销售金额",
+        "收款金额",
+        "状态"
+      ]
+    ],
+    "fields": [],
+    "bodyPreview": "2 天 内 即 将 发 货 列 表\n销售单号\t销售时间\t销售人员\t客户姓名\t预计发货时间\t备注\t件数\t销售金额\t收款金额\t状态"
+  },
+  {
+    "group": "09_其他",
+    "name": "切换组织",
+    "url": "http://203.0.113.1/liuy/web/Change_ORG.php",
+    "title": "示例珠宝公司ERP系统",
+    "fieldCount": 5,
+    "tableCount": 1,
+    "buttons": [],
+    "tableHeaders": [
+      [
+        "当前组织：",
+        "*"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "NOW_ORG",
+        "label": "当前组织：",
+        "type": "text"
+      },
+      {
+        "name": "NEW_ORG",
+        "label": "切换组织：",
+        "type": "select-one"
+      },
+      {
+        "name": "do",
+        "label": "",
+        "type": "hidden"
+      },
+      {
+        "name": "ID",
+        "label": "",
+        "type": "hidden"
+      },
+      {
+        "name": "Action",
+        "label": "",
+        "type": "hidden"
+      }
+    ],
+    "bodyPreview": "切 换 组 织\n当前组织：\t *\n切换组织：\t\n请选择\n*\n"
+  },
+  {
+    "group": "09_其他",
+    "name": "修改密码",
+    "url": "http://203.0.113.1/liuy/web/modifypassword.php",
+    "title": "管理后台",
+    "fieldCount": 8,
+    "tableCount": 1,
+    "buttons": [
+      " 修改密码 "
+    ],
+    "tableHeaders": [
+      [
+        "原密码：",
+        "*"
+      ]
+    ],
+    "fields": [
+      {
+        "name": "Passwordd",
+        "label": "原密码：",
+        "type": "hidden"
+      },
+      {
+        "name": "Password",
+        "label": "原密码：",
+        "type": "password"
+      },
+      {
+        "name": "Passworda",
+        "label": "新密码：",
+        "type": "password"
+      },
+      {
+        "name": "Passwordb",
+        "label": "请重输：",
+        "type": "password"
+      },
+      {
+        "name": "do",
+        "label": "",
+        "type": "hidden"
+      },
+      {
+        "name": "ID",
+        "label": "",
+        "type": "hidden"
+      },
+      {
+        "name": "Action",
+        "label": "",
+        "type": "hidden"
+      },
+      {
+        "name": "Submit",
+        "label": "",
+        "type": "submit"
+      }
+    ],
+    "bodyPreview": "密 码 修 改\n原密码：\t *\n新密码：\t *\n请重输：\t *\n"
+  }
+]
