@@ -137,6 +137,66 @@ const configs: ConfigSeed[] = [
     type: 'number',
     sort_order: 6,
   },
+  {
+    key: 'sms_enabled',
+    value: 'false',
+    group_name: 'system',
+    label: '短信功能启用',
+    type: 'boolean',
+    sort_order: 7,
+  },
+
+  // WeChat group
+  {
+    key: 'wechat_app_id',
+    value: '',
+    group_name: 'wechat',
+    label: '微信小程序 AppID',
+    type: 'text',
+    sort_order: 1,
+  },
+  {
+    key: 'wechat_app_secret',
+    value: '',
+    group_name: 'wechat',
+    label: '微信小程序 AppSecret',
+    type: 'text',
+    sort_order: 2,
+  },
+  {
+    key: 'wechat_mch_id',
+    value: '',
+    group_name: 'wechat',
+    label: '微信支付商户号',
+    type: 'text',
+    sort_order: 3,
+  },
+  {
+    key: 'wechat_mch_key',
+    value: '',
+    group_name: 'wechat',
+    label: '微信支付 API 密钥',
+    type: 'text',
+    sort_order: 4,
+  },
+  {
+    key: 'wechat_notify_url',
+    value: '',
+    group_name: 'wechat',
+    label: '微信支付回调 URL',
+    type: 'text',
+    sort_order: 5,
+  },
+
+  // Business group additions
+  {
+    key: 'points_expire_months',
+    value: '24',
+    group_name: 'business',
+    label: '积分过期月数',
+    type: 'number',
+    sort_order: 5,
+  },
 ];
 
 export async function seedConfigs(queryRunner: QueryRunner): Promise<void> {
