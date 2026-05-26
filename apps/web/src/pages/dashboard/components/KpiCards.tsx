@@ -13,33 +13,33 @@ interface KpiCardsProps {
 }
 
 export default function KpiCards({ data }: KpiCardsProps) {
+  const kpi = data.kpi;
+
   const cards = [
     {
       title: '今日销售额',
-      value: `¥${data.todaySales.amount.toLocaleString()}`,
-      change: data.todaySales.changePercent,
+      value: `¥${kpi.todaySales.toLocaleString()}`,
+      change: kpi.monthSalesGrowth,
       icon: <ShoppingCartOutlined style={{ fontSize: 28, color: '#1890ff' }} />,
     },
-      {
-        title: '本月销售额',
-        value: `¥${data.monthSales.amount.toLocaleString()}`,
-        target: data.monthSales.target,
-        hasTarget: true,
-        icon: <DollarOutlined style={{ fontSize: 28, color: '#52c41a' }} />,
-      },
+    {
+      title: '本月销售额',
+      value: `¥${kpi.monthSales.toLocaleString()}`,
+      icon: <DollarOutlined style={{ fontSize: 28, color: '#52c41a' }} />,
+    },
     {
       title: '库存总量',
-      value: data.inventoryTotal.toLocaleString(),
+      value: kpi.inventoryTotal.toLocaleString(),
       icon: <DatabaseOutlined style={{ fontSize: 28, color: '#722ed1' }} />,
     },
     {
       title: '应收账款',
-      value: `¥${data.receivableAmount.toLocaleString()}`,
+      value: `¥${kpi.receivableAmount.toLocaleString()}`,
       icon: <CreditCardOutlined style={{ fontSize: 28, color: '#fa8c16' }} />,
     },
     {
       title: '待处理订单',
-      value: data.pendingOrders.toLocaleString(),
+      value: kpi.pendingOrders.toLocaleString(),
       icon: <FileTextOutlined style={{ fontSize: 28, color: '#eb2f96' }} />,
     },
   ];
@@ -58,19 +58,7 @@ export default function KpiCards({ data }: KpiCardsProps) {
                     <span style={{ color: card.change >= 0 ? '#52c41a' : '#ff4d4f' }}>
                       {card.change >= 0 ? '↑' : '↓'} {Math.abs(card.change).toFixed(1)}%
                     </span>
-                    <span style={{ color: '#8c8c8c', marginLeft: 4 }}>vs 昨日</span>
-                  </div>
-                )}
-                {card.hasTarget && card.target > 0 && (
-                  <div style={{ marginTop: 8 }}>
-                    <Progress
-                      percent={Math.min(Math.round((data.monthSales.amount / card.target) * 100), 100)}
-                      size="small"
-                      strokeColor="#52c41a"
-                    />
-                    <div style={{ fontSize: 11, color: '#8c8c8c', marginTop: 2 }}>
-                      目标 ¥{card.target.toLocaleString()}
-                    </div>
+                    <span style={{ color: '#8c8c8c', marginLeft: 4 }}>vs 去年同期</span>
                   </div>
                 )}
               </div>

@@ -10,18 +10,23 @@ export default function TopRanking({ topProducts, topSellers }: TopRankingProps)
   const productColumns = [
     {
       title: '排名',
-      dataIndex: 'rank',
       width: 60,
-      render: (rank: number) => (
-        <Tag color={rank <= 3 ? ['gold', 'silver', '#cd7f32'][rank - 1] : 'default'}>
-          {rank}
+      render: (_: unknown, __: unknown, index: number) => (
+        <Tag color={index < 3 ? ['gold', 'silver', '#cd7f32'][index] : 'default'}>
+          {index + 1}
         </Tag>
       ),
     },
-    { title: '产品', dataIndex: 'name', ellipsis: true },
+    {
+      title: '产品',
+      dataIndex: 'name',
+      ellipsis: true,
+      render: (name: string, record: DashboardOverview['topProducts'][0]) =>
+        name || record.materialCode,
+    },
     {
       title: '销量',
-      dataIndex: 'sales',
+      dataIndex: 'saleCount',
       width: 100,
       align: 'right' as const,
       render: (val: number) => val.toLocaleString(),
@@ -31,21 +36,20 @@ export default function TopRanking({ topProducts, topSellers }: TopRankingProps)
   const sellerColumns = [
     {
       title: '排名',
-      dataIndex: 'rank',
       width: 60,
-      render: (rank: number) => (
-        <Tag color={rank <= 3 ? ['gold', 'silver', '#cd7f32'][rank - 1] : 'default'}>
-          {rank}
+      render: (_: unknown, __: unknown, index: number) => (
+        <Tag color={index < 3 ? ['gold', 'silver', '#cd7f32'][index] : 'default'}>
+          {index + 1}
         </Tag>
       ),
     },
-    { title: '员工', dataIndex: 'name', ellipsis: true },
+    { title: '员工', dataIndex: 'operatorName', ellipsis: true },
     {
-      title: '销售额',
-      dataIndex: 'amount',
+      title: '操作次数',
+      dataIndex: 'saleCount',
       width: 120,
       align: 'right' as const,
-      render: (val: number) => `¥${val.toLocaleString()}`,
+      render: (val: number) => val.toLocaleString(),
     },
   ];
 
@@ -56,7 +60,7 @@ export default function TopRanking({ topProducts, topSellers }: TopRankingProps)
           <Table
             columns={productColumns}
             dataSource={topProducts}
-            rowKey="rank"
+            rowKey="materialId"
             pagination={false}
             size="small"
             showHeader={false}
@@ -68,7 +72,7 @@ export default function TopRanking({ topProducts, topSellers }: TopRankingProps)
           <Table
             columns={sellerColumns}
             dataSource={topSellers}
-            rowKey="rank"
+            rowKey="operatorId"
             pagination={false}
             size="small"
             showHeader={false}

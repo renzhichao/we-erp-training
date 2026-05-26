@@ -11,16 +11,20 @@ import type { DashboardOverview } from '@/services/dashboard.service';
 import { getDashboardOverview } from '@/services/dashboard.service';
 
 const EMPTY_DATA: DashboardOverview = {
-  todaySales: { amount: 0, changePercent: 0 },
-  monthSales: { amount: 0, target: 0 },
-  inventoryTotal: 0,
-  receivableAmount: 0,
-  pendingOrders: 0,
+  kpi: {
+    todaySales: 0,
+    monthSales: 0,
+    monthSalesGrowth: 0,
+    inventoryTotal: 0,
+    inventoryCost: 0,
+    receivableAmount: 0,
+    pendingOrders: 0,
+  },
   salesTrend: [],
   categoryDistribution: [],
   topProducts: [],
   topSellers: [],
-  alerts: [],
+  alerts: { lowStock: [], overdueLent: [] },
   recentActivities: [],
 };
 
