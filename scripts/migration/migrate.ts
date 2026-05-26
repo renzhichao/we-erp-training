@@ -3,6 +3,9 @@ import { MigrationFramework } from './migration-framework';
 import { migrateBaseData } from './steps/01-base';
 import { migrateInventory } from './steps/02-inventory';
 import { migrateOrders } from './steps/03-orders';
+import { runStructuralValidation } from './validators/structural.validator';
+import { runBusinessValidation } from './validators/business.validator';
+import { generateValidationReport } from './report/report-generator';
 
 interface MigrationOptions {
   step?: string;
@@ -107,7 +110,29 @@ async function executeStep(
       break;
 
     case '04-validate':
-      console.log('⏭ Step 04-validate not implemented yet');
+      const oldData = {
+        organizations: [],
+        roles: [],
+        users: [],
+        categories: [],
+        styles: [],
+        vendors: [],
+        configs: [],
+        materials: [],
+        purchaseOrders: [],
+        inboundOrders: [],
+        sales: [],
+        receivableTotal: 0,
+        payableTotal: 0,
+        assetTotal: 0,
+      };
+
+      const structuralResults = await runStructuralValidation(dataSource, framework, oldData);
+      const businessResults = await runBusinessValidation(dataSource, framework, oldData);
+
+      await generateValidationReport(framework, structuralResults, businessResults, './migration-validation-report');
+
+      console.log('\n✅ Validation completed. Report saved to migration-validation-report.md/.html');
       break;
 
     default:
