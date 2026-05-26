@@ -107,9 +107,11 @@ export default function BasicLayout() {
 
   const allMenuItems = useMemo(() => extractMenuItems(routeConfig), []);
 
+  const isSuperAdmin = user?.roles?.some((r: { code: string }) => r.code === 'super_admin');
+
   const menuItems = useMemo(
-    () => filterMenuByPermission(allMenuItems, permissions),
-    [allMenuItems, permissions],
+    () => isSuperAdmin ? allMenuItems : filterMenuByPermission(allMenuItems, permissions),
+    [allMenuItems, permissions, isSuperAdmin],
   );
 
   const currentPath = location.pathname === '/' ? '/dashboard' : location.pathname;
@@ -125,7 +127,12 @@ export default function BasicLayout() {
     [allMenuItems, currentPath],
   );
 
-  const handleMenuClick = ({ key }: { key: string }) => {
+  const handleMenuClick = ({ key, keyPath }: { key: string; keyPath: string[] }) => {
+    // Don't navigate if this is a parent menu item (has children and keyPath has more than 1 item)
+    const menuItem = allMenuItems.find(item => item.key === key);
+    if (menuItem?.children && keyPath.length > 1) {
+      return; // Let the menu expand/collapse instead of navigating
+    }
     navigate(key);
     if (isMobile) {
       setMobileMenuOpen(false);

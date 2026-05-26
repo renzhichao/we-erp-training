@@ -63,12 +63,15 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   },
 
   hasPermission: (code: string) => {
-    return get().permissions.includes(code);
+    const { user, permissions } = get();
+    if (user?.roles?.some((r: { code: string }) => r.code === 'super_admin')) return true;
+    return permissions.includes(code);
   },
 
   hasAnyPermission: (codes: string[]) => {
     if (codes.length === 0) return true;
-    const { permissions } = get();
+    const { user, permissions } = get();
+    if (user?.roles?.some((r: { code: string }) => r.code === 'super_admin')) return true;
     return codes.some((code) => permissions.includes(code));
   },
 }));
