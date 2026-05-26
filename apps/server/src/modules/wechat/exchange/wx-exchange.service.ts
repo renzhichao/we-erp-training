@@ -40,7 +40,7 @@ export class WxExchangeService {
       throw new NotFoundException('客户不存在');
     }
 
-    const materialIds = [...new Set(dto.materialIds)];
+    const materialIds = Array.from(new Set(dto.materialIds));
     const materials = await this.materialRepo.findBy({ id: In(materialIds) });
     if (materials.length !== materialIds.length) {
       throw new BadRequestException('部分饰品不存在');

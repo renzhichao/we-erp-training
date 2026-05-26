@@ -6,6 +6,7 @@ import { PointEventEntity } from './entities/point-event.entity';
 import { SaleItemEntity } from './entities/sale-item.entity';
 import { SalePaymentEntity } from './entities/sale-payment.entity';
 import { SaleEntity } from './entities/sale.entity';
+import { SaleController } from './sale.controller';
 import { SaleService } from './sale.service';
 
 @Module({
@@ -20,6 +21,7 @@ import { SaleService } from './sale.service';
       VendorEntity,
     ]),
   ],
+  controllers: [SaleController],
   providers: [SaleService],
   exports: [SaleService],
 })

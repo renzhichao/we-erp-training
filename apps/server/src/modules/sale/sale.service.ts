@@ -359,6 +359,13 @@ export class SaleService {
     }
   }
 
+  async getPayments(saleId: string) {
+    return this.paymentRepo.find({
+      where: { saleId },
+      order: { createdAt: 'DESC' },
+    });
+  }
+
   async addPayment(id: string, dto: AddPaymentDto) {
     const entity = await this.findOneOrFail(id);
 
