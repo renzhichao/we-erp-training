@@ -198,6 +198,9 @@ export class WxExchangeService {
     if (exchange.status === 'CANCELLED') {
       throw new BadRequestException('兑换已取消');
     }
+    if (exchange.approvedAt) {
+      throw new BadRequestException('已完成的兑换无法取消');
+    }
     if (exchange.status !== 'COMPLETED') {
       throw new BadRequestException(`当前状态 ${exchange.status} 不可取消`);
     }

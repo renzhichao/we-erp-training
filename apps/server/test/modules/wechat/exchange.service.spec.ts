@@ -246,7 +246,8 @@ describe('WxExchangeService', () => {
         remark: '测试兑换',
       };
 
-      vendorRepo.findOne.mockResolvedValue(mockVendor);
+      const richVendor = { ...mockVendor, pointsBalance: 2000 };
+      vendorRepo.findOne.mockResolvedValue(richVendor);
       materialRepo.findBy.mockResolvedValue([mockMaterial, mockMaterial2]);
       exchangeRepo.create.mockReturnValue(mockExchange);
       exchangeRepo.findOne.mockResolvedValue({
@@ -256,7 +257,7 @@ describe('WxExchangeService', () => {
         items: [],
       });
       dataSource.query.mockResolvedValue([]);
-      mockQb.getOne.mockResolvedValue(mockVendor);
+      mockQb.getOne.mockResolvedValue(richVendor);
 
       const result = await service.createExchange('vendor-1', dto, 'user-1');
 
@@ -389,11 +390,13 @@ describe('WxExchangeService', () => {
         status: 'CANCELLED',
         cancelReason: '测试取消',
       });
+      mockQb.getOne.mockResolvedValue(mockVendor);
 
       const result = await service.cancelExchange('exch-1', '测试取消', 'user-1');
 
       expect(result.status).toBe('CANCELLED');
-      expect(exchangeRepo.save).toHaveBeenCalled();
+      expect(queryRunner.startTransaction).toHaveBeenCalled();
+      expect(queryRunner.commitTransaction).toHaveBeenCalled();
     });
 
     it('should throw NotFoundException when exchange not found', async () => {
@@ -428,6 +431,7 @@ describe('WxExchangeService', () => {
       };
 
       exchangeRepo.findOne.mockResolvedValue(mockCompletedExchange);
+      mockQb.getOne.mockResolvedValue(mockVendor);
 
       await expect(
         service.cancelExchange('exch-1', '测试取消'),
