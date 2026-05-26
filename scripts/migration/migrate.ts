@@ -6,6 +6,7 @@ import { migrateOrders } from './steps/03-orders';
 import { runStructuralValidation } from './validators/structural.validator';
 import { runBusinessValidation } from './validators/business.validator';
 import { generateValidationReport } from './report/report-generator';
+import { runPreCutoverChecklist } from './checklist/pre-cutover';
 
 interface MigrationOptions {
   step?: string;
