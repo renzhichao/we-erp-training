@@ -29,5 +29,11 @@
     "node": ">=20.0.0",
     "pnpm": ">=9.0.0"
   },
-  "packageManager": "pnpm@9.15.4"
+  "packageManager": "pnpm@9.15.4",
+  "dependencies": {
+    "bcrypt": "^5.1.1"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["bcrypt", "sharp", "esbuild", "unrs-resolver", "@swc/core"]
+  }
 }
