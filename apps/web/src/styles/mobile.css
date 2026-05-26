@@ -1,0 +1,392 @@
+/* Mobile Deep Optimization Styles */
+/* Task 3.5: Mobile端深度优化 */
+
+/* Safe area handling for notched screens */
+:root {
+  --safe-area-inset-top: env(safe-area-inset-top, 0px);
+  --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-inset-left: env(safe-area-inset-left, 0px);
+  --safe-area-inset-right: env(safe-area-inset-right, 0px);
+}
+
+/* Mobile responsive breakpoints */
+@media (max-width: 768px) {
+  /* Larger touch targets (minimum 44x44px) */
+  .ant-btn,
+  .ant-input,
+  .ant-select,
+  .ant-picker {
+    min-height: 44px !important;
+    font-size: 16px !important;
+  }
+
+  /* Step navigation at bottom */
+  .mobile-step-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 12px 16px;
+    padding-bottom: calc(12px + var(--safe-area-inset-bottom));
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .mobile-step-nav .ant-btn {
+    flex: 1;
+    height: 48px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  /* Full-screen scanning interface */
+  .mobile-scan-fullscreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: black;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile-scan-fullscreen .scan-camera {
+    flex: 1;
+    position: relative;
+  }
+
+  .mobile-scan-fullscreen .scan-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 280px;
+    height: 280px;
+    border: 2px solid #1890ff;
+    border-radius: 8px;
+    box-shadow: 0 0 0 1000px rgba(0, 0, 0, 0.7);
+  }
+
+  .mobile-scan-fullscreen .scan-corner {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-color: #52c41a;
+    border-style: solid;
+  }
+
+  .mobile-scan-fullscreen .scan-corner.tl {
+    top: -2px;
+    left: -2px;
+    border-width: 4px 0 0 4px;
+    border-radius: 4px 0 0 0;
+  }
+
+  .mobile-scan-fullscreen .scan-corner.tr {
+    top: -2px;
+    right: -2px;
+    border-width: 4px 4px 0 0;
+    border-radius: 0 4px 0 0;
+  }
+
+  .mobile-scan-fullscreen .scan-corner.bl {
+    bottom: -2px;
+    left: -2px;
+    border-width: 0 0 4px 4px;
+    border-radius: 0 0 0 4px;
+  }
+
+  .mobile-scan-fullscreen .scan-corner.br {
+    bottom: -2px;
+    right: -2px;
+    border-width: 0 4px 4px 0;
+    border-radius: 0 0 4px 0;
+  }
+
+  /* Scan controls */
+  .mobile-scan-controls {
+    background: white;
+    padding: 16px;
+    padding-top: calc(16px + var(--safe-area-inset-bottom));
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .mobile-scan-controls button {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Swipe gesture support */
+  .swipeable-list-item {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .swipeable-list-item .swipe-actions {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    z-index: 1;
+  }
+
+  .swipeable-list-item .swipe-actions .action-btn {
+    width: 80px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .swipeable-list-item .swipe-actions .action-btn.reject {
+    background: #ff4d4f;
+  }
+
+  .swipeable-list-item .swipe-actions .action-btn.approve {
+    background: #52c41a;
+  }
+
+  /* Card-based approval list */
+  .mobile-approval-card {
+    background: white;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  }
+
+  .mobile-approval-card .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .mobile-approval-card .card-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: #262626;
+  }
+
+  .mobile-approval-card .card-amount {
+    font-size: 18px;
+    font-weight: 600;
+    color: #ff4d4f;
+  }
+
+  .mobile-approval-card .card-body {
+    font-size: 14px;
+    color: #595959;
+    line-height: 1.6;
+  }
+
+  /* Multi-step form for inbound */
+  .mobile-step-form {
+    padding: 16px;
+    padding-bottom: 80px;
+  }
+
+  .mobile-step-form .step-indicator {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    padding: 0 8px;
+  }
+
+  .mobile-step-form .step-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .mobile-step-form .step-number {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #f0f0f0;
+    color: #8c8c8c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .mobile-step-form .step-item.active .step-number {
+    background: #1890ff;
+    color: white;
+  }
+
+  .mobile-step-form .step-item.completed .step-number {
+    background: #52c41a;
+    color: white;
+  }
+
+  .mobile-step-form .step-label {
+    font-size: 12px;
+    color: #8c8c8c;
+  }
+
+  .mobile-step-form .step-item.active .step-label,
+  .mobile-step-form .step-item.completed .step-label {
+    color: #262626;
+    font-weight: 500;
+  }
+
+  /* Stocktaking progress */
+  .mobile-stocktaking-progress {
+    padding: 16px;
+    background: linear-gradient(135deg, #1890ff 0%, #096dd9 100%);
+    color: white;
+  }
+
+  .mobile-stocktaking-progress .progress-title {
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+
+  .mobile-stocktaking-progress .progress-bar-container {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+
+  .mobile-stocktaking-progress .progress-bar {
+    height: 100%;
+    background: #52c41a;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+  }
+
+  .mobile-stocktaking-progress .progress-stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+  }
+
+  /* Difference highlighting */
+  .mobile-diff-highlight {
+    padding: 12px 16px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+
+  .mobile-diff-highlight.diff-positive {
+    background: #f6ffed;
+    border: 1px solid #b7eb8f;
+    color: #389e0d;
+  }
+
+  .mobile-diff-highlight.diff-negative {
+    background: #fff2f0;
+    border: 1px solid #ffccc7;
+    color: #cf1322;
+  }
+
+  .mobile-diff-highlight.diff-zero {
+    background: #fafafa;
+    border: 1px solid #d9d9d9;
+    color: #8c8c8c;
+  }
+
+  /* One-tap approval confirmation */
+  .mobile-approval-modal {
+    padding: 24px;
+  }
+
+  .mobile-approval-modal .modal-title {
+    font-size: 18px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .mobile-approval-modal .modal-content {
+    font-size: 14px;
+    color: #595959;
+    text-align: center;
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+
+  .mobile-approval-modal .modal-actions {
+    display: flex;
+    gap: 12px;
+  }
+
+  .mobile-approval-modal .modal-actions button {
+    flex: 1;
+    height: 48px;
+    font-size: 16px;
+  }
+
+  /* Offline indicator */
+  .offline-indicator {
+    position: fixed;
+    top: calc(var(--safe-area-inset-top) + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ff4d4f;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    z-index: 10000;
+    display: none;
+  }
+
+  .offline-indicator.show {
+    display: block;
+  }
+
+  /* Adjusted form layouts */
+  .ant-form-item {
+    margin-bottom: 20px !important;
+  }
+
+  .ant-form-item-label > label {
+    height: auto !important;
+    padding-bottom: 4px !important;
+  }
+
+  /* Table scrollable on mobile */
+  .ant-table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ant-table {
+    min-width: 600px;
+  }
+}
+
+/* Tablet styles */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .ant-btn,
+  .ant-input,
+  .ant-select,
+  .ant-picker {
+    min-height: 40px !important;
+  }
+}
