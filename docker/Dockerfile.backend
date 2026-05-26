@@ -1,0 +1,20 @@
+# Backend Dockerfile - NestJS (development mode)
+FROM node:20-alpine
+
+RUN apk add --no-cache python3 make g++
+RUN npm install -g pnpm@9
+
+WORKDIR /app
+
+# Copy workspace root files
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
+
+# Copy ALL workspace packages for proper resolution
+COPY packages/shared/ ./packages/shared/
+COPY apps/server/ ./apps/server/
+
+RUN pnpm install --frozen-lockfile
+
+EXPOSE 3000
+
+CMD ["pnpm", "--filter", "@we-erp/server", "run", "dev"]
