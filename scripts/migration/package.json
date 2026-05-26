@@ -1,0 +1,16 @@
+{
+  "name": "migration-scripts",
+  "version": "1.0.0",
+  "description": "Data migration scripts for WE-ERP",
+  "type": "module",
+  "scripts": {
+    "migrate": "tsx migrate.ts",
+    "migrate:full": "tsx migrate.ts --full",
+    "migrate:step": "tsx migrate.ts --step",
+    "migrate:resume": "tsx migrate.ts --resume"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "tsx": "^4.7.0"
+  }
+}
