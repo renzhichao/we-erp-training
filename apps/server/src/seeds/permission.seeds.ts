@@ -150,8 +150,9 @@ export async function seedPermissions(
   for (let i = 0; i < permissions.length; i++) {
     const perm = permissions[i];
     await queryRunner.query(
-      `INSERT INTO "permissions" ("code", "name", "module", "type", "sort_order", "status")
-       VALUES ($1, $2, $3, $4, $5, 'active')`,
+      `INSERT INTO "permissions" ("code", "name", "module", "type", "sort_order")
+       VALUES ($1, $2, $3, $4, $5)
+       ON CONFLICT ("code") DO NOTHING`,
       [perm.code, perm.name, perm.module, perm.type, i + 1],
     );
   }

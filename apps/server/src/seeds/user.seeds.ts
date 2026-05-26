@@ -6,7 +6,9 @@ export async function seedUsers(queryRunner: QueryRunner): Promise<void> {
 
   const userResult = await queryRunner.query(
     `INSERT INTO "users" ("username", "password", "real_name", "status")
-     VALUES ($1, $2, $3, 'active') RETURNING "id"`,
+     VALUES ($1, $2, $3, 'active')
+     ON CONFLICT ("username") DO UPDATE SET "password" = EXCLUDED."password"
+     RETURNING "id"`,
     ['admin', passwordHash, '系统管理员'],
   );
   const userId = userResult[0].id;
@@ -19,7 +21,8 @@ export async function seedUsers(queryRunner: QueryRunner): Promise<void> {
 
   if (roleResult.length > 0) {
     await queryRunner.query(
-      `INSERT INTO "user_roles" ("user_id", "role_id") VALUES ($1, $2)`,
+      `INSERT INTO "user_roles" ("user_id", "role_id") VALUES ($1, $2)
+       ON CONFLICT DO NOTHING`,
       [userId, roleResult[0].id],
     );
   }

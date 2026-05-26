@@ -48,7 +48,7 @@ async function runSeeds(): Promise<void> {
       await seedConfigs(queryRunner);
 
       console.log('6. Seeding labels...');
-      await seedLabels(dataSource);
+      await seedLabels(queryRunner);
 
       await queryRunner.commitTransaction();
       console.log('\nAll seeds completed successfully!');

@@ -43,7 +43,8 @@ export async function seedRoles(queryRunner: QueryRunner): Promise<void> {
   for (const role of roles) {
     await queryRunner.query(
       `INSERT INTO "roles" ("name", "code", "description", "status")
-       VALUES ($1, $2, $3, 'active')`,
+       VALUES ($1, $2, $3, 'active')
+       ON CONFLICT ("code") DO NOTHING`,
       [role.name, role.code, role.description],
     );
   }

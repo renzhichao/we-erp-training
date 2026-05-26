@@ -158,7 +158,9 @@ export async function seedCategories(
 
     const parentResult = await queryRunner.query(
       `INSERT INTO "categories" ("name", "code", "level", "sort_order", "status")
-       VALUES ($1, $2, 1, $3, 'active') RETURNING "id"`,
+       VALUES ($1, $2, 1, $3, 'active')
+       ON CONFLICT ("code") DO UPDATE SET "name" = EXCLUDED."name"
+       RETURNING "id"`,
       [cat.name, cat.code, i + 1],
     );
     const parentId = parentResult[0].id;
@@ -167,7 +169,8 @@ export async function seedCategories(
       const child = cat.children[j];
       await queryRunner.query(
         `INSERT INTO "categories" ("name", "code", "parent_id", "level", "sort_order", "status")
-         VALUES ($1, $2, $3, 2, $4, 'active')`,
+         VALUES ($1, $2, $3, 2, $4, 'active')
+         ON CONFLICT ("code") DO NOTHING`,
         [child.name, child.code, parentId, j + 1],
       );
     }

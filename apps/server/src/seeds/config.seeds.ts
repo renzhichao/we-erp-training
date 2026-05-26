@@ -203,7 +203,8 @@ export async function seedConfigs(queryRunner: QueryRunner): Promise<void> {
   for (const cfg of configs) {
     await queryRunner.query(
       `INSERT INTO "configs" ("key", "value", "group_name", "label", "type", "options", "sort_order")
-       VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+       VALUES ($1, $2, $3, $4, $5, $6, $7)
+       ON CONFLICT ("key") DO NOTHING`,
       [
         cfg.key,
         cfg.value,
