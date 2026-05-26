@@ -84,7 +84,7 @@ export class PurchaseDashboardService {
   async getVendorRanking(startDate: Date, endDate: Date, limit: number = 10) {
     const rows = await this.purchaseOrderRepo
       .createQueryBuilder('po')
-      .select('po.vendorId', 'vendorId')
+      .select('po.vendorId', 'vendor_id')
       .addSelect('COUNT(po.id)', 'count')
       .addSelect('COALESCE(SUM(po.totalAmount), 0)', 'amount')
       .where('po.status = :status', { status: 'confirmed' })
@@ -94,14 +94,14 @@ export class PurchaseDashboardService {
       .limit(limit)
       .getRawMany();
 
-    const vendorIds = rows.map((r) => r.vendorId);
+    const vendorIds = rows.map((r) => r.vendor_id);
     const vendors = vendorIds.length > 0 ? await this.vendorRepo.find({ where: { id: In([...vendorIds]) } }) : [];
 
     const vendorMap = new Map(vendors.map((v) => [v.id, v.name]));
 
     return rows.map((r) => ({
-      vendorId: r.vendorId,
-      vendorName: vendorMap.get(r.vendorId) ?? '未知供应商',
+      vendorId: r.vendor_id,
+      vendorName: vendorMap.get(r.vendor_id) ?? '未知供应商',
       orderCount: Number(r.count),
       totalAmount: Number(r.amount),
     }));
@@ -111,27 +111,28 @@ export class PurchaseDashboardService {
     const rows = await this.purchaseOrderRepo
       .createQueryBuilder('po')
       .leftJoin('po.items', 'poi')
-      .leftJoin('poi.material', 'm')
-      .select('m.bigCateId', 'categoryId')
-      .addSelect('COUNT(DISTINCT po.id)', 'orderCount')
+      .leftJoin('poi.style', 's')
+      .leftJoin('s.category', 'c')
+      .select('s.categoryId', 'category_id')
+      .addSelect('COUNT(DISTINCT po.id)', 'order_count')
       .addSelect('COALESCE(SUM(poi.quantity), 0)', 'quantity')
       .addSelect('COALESCE(SUM(poi.quantity * poi.unitPrice), 0)', 'amount')
       .where('po.status = :status', { status: 'confirmed' })
       .andWhere('po.createdAt BETWEEN :start AND :end', { start: startDate, end: endDate })
-      .groupBy('m.bigCateId')
+      .groupBy('s.categoryId')
       .getRawMany();
 
-    const categoryIds = rows.map((r) => r.categoryId).filter(Boolean);
+    const categoryIds = rows.map((r) => r.category_id).filter(Boolean);
     const categories = categoryIds.length > 0 ? await this.categoryRepo.find({ where: { id: In([...categoryIds]) } }) : [];
 
     const categoryMap = new Map(categories.map((c) => [c.id, c.name]));
 
     return rows
-      .filter((r) => r.categoryId !== null)
+      .filter((r) => r.category_id !== null)
       .map((r) => ({
-        categoryId: r.categoryId,
-        categoryName: categoryMap.get(r.categoryId) ?? '未知类别',
-        orderCount: Number(r.orderCount),
+        categoryId: r.category_id,
+        categoryName: categoryMap.get(r.category_id) ?? '未知类别',
+        orderCount: Number(r.order_count),
         quantity: Number(r.quantity),
         totalAmount: Number(r.amount),
       }));

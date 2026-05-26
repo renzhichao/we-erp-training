@@ -33,6 +33,8 @@ export class DashboardService {
   ) {}
 
   async getOverview(): Promise<OverviewResponse> {
+    console.log('Dashboard: Starting getOverview...');
+
     const [
       kpi,
       salesTrend,
@@ -42,13 +44,13 @@ export class DashboardService {
       alerts,
       recentActivities,
     ] = await Promise.all([
-      this.getKpi(),
-      this.getSalesTrend(),
-      this.getCategoryDistribution(),
-      this.getTopProducts(),
-      this.getTopSellers(),
-      this.getAlerts(),
-      this.getRecentActivities(),
+      this.getKpi().catch(e => { console.error('getKpi failed:', e); throw e; }),
+      this.getSalesTrend().catch(e => { console.error('getSalesTrend failed:', e); throw e; }),
+      this.getCategoryDistribution().catch(e => { console.error('getCategoryDistribution failed:', e); throw e; }),
+      this.getTopProducts().catch(e => { console.error('getTopProducts failed:', e); throw e; }),
+      this.getTopSellers().catch(e => { console.error('getTopSellers failed:', e); throw e; }),
+      this.getAlerts().catch(e => { console.error('getAlerts failed:', e); throw e; }),
+      this.getRecentActivities().catch(e => { console.error('getRecentActivities failed:', e); throw e; }),
     ]);
 
     return {
@@ -184,22 +186,22 @@ export class DashboardService {
   private async getCategoryDistribution() {
     const rows = await this.materialRepo
       .createQueryBuilder('m')
-      .select('m.bigCateId', 'categoryId')
+      .select('m.bigCateId', 'category_id')
       .addSelect('COUNT(m.id)', 'count')
       .addSelect('COALESCE(SUM(m.costPrice), 0)', 'amount')
       .where('m.deletedAt IS NULL')
       .groupBy('m.bigCateId')
       .getRawMany();
 
-    const categoryIds = rows.map((r) => r.categoryId);
+    const categoryIds = rows.map((r) => r.category_id);
     const categories = categoryIds.length > 0
       ? await this.categoryRepo.findBy({ id: In(categoryIds) })
       : [];
     const categoryMap = new Map(categories.map((c) => [c.id, c.name]));
 
     return rows.map((r) => ({
-      categoryId: r.categoryId,
-      categoryName: categoryMap.get(r.categoryId) ?? '未知',
+      categoryId: r.category_id,
+      categoryName: categoryMap.get(r.category_id) ?? '未知',
       count: Number(r.count),
       amount: Number(r.amount),
     }));
@@ -208,46 +210,46 @@ export class DashboardService {
   private async getTopProducts() {
     const rows = await this.saleItemRepo
       .createQueryBuilder('si')
-      .select('si.materialId', 'materialId')
-      .addSelect('m.materialCode', 'materialCode')
+      .select('si.materialId', 'material_id')
+      .addSelect('m.materialCode', 'material_code')
       .addSelect('m.name', 'name')
-      .addSelect('COUNT(si.id)', 'saleCount')
+      .addSelect('COUNT(si.id)', 'sale_count')
       .innerJoin('si.sale', 's')
       .innerJoin('si.material', 'm')
       .where('s.status = :status', { status: 'confirmed' })
       .groupBy('si.materialId')
       .addGroupBy('m.materialCode')
       .addGroupBy('m.name')
-      .orderBy('saleCount', 'DESC')
+      .orderBy('sale_count', 'DESC')
       .limit(5)
       .getRawMany();
 
     return rows.map((r) => ({
-      materialId: r.materialId,
-      materialCode: r.materialCode,
+      materialId: r.material_id,
+      materialCode: r.material_code,
       name: r.name,
-      saleCount: Number(r.saleCount),
+      saleCount: Number(r.sale_count),
     }));
   }
 
   private async getTopSellers() {
     const rows = await this.stockLogRepo
       .createQueryBuilder('sl')
-      .select('sl.operatorId', 'operatorId')
-      .addSelect('u.realName', 'operatorName')
-      .addSelect('COUNT(sl.id)', 'saleCount')
+      .select('sl.operatorId', 'operator_id')
+      .addSelect('u.realName', 'operator_name')
+      .addSelect('COUNT(sl.id)', 'sale_count')
       .leftJoin(UserEntity, 'u', 'u.id = sl.operatorId')
       .where('sl.action = :action', { action: 'sale_out' })
       .groupBy('sl.operatorId')
       .addGroupBy('u.realName')
-      .orderBy('saleCount', 'DESC')
+      .orderBy('sale_count', 'DESC')
       .limit(5)
       .getRawMany();
 
     return rows.map((r) => ({
-      operatorId: r.operatorId,
-      operatorName: r.operatorName ?? '未知',
-      saleCount: Number(r.saleCount),
+      operatorId: r.operator_id,
+      operatorName: r.operator_name ?? '未知',
+      saleCount: Number(r.sale_count),
     }));
   }
 

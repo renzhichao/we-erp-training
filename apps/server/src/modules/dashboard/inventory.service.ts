@@ -93,7 +93,7 @@ export class InventoryDashboardService {
   async getCategoryStockDistribution() {
     const rows = await this.materialRepo
       .createQueryBuilder('m')
-      .select('m.bigCateId', 'categoryId')
+      .select('m.bigCateId', 'category_id')
       .addSelect('COUNT(m.id)', 'count')
       .addSelect('COALESCE(SUM(m.quantity), 0)', 'quantity')
       .addSelect('COALESCE(SUM(m.costPrice * m.quantity), 0)', 'value')
@@ -102,7 +102,7 @@ export class InventoryDashboardService {
       .groupBy('m.bigCateId')
       .getRawMany();
 
-    const categoryIds = rows.map((r) => r.categoryId).filter(Boolean);
+    const categoryIds = rows.map((r) => r.category_id).filter(Boolean);
     const categories = categoryIds.length > 0
       ? await this.categoryRepo.find({ where: { id: In([...categoryIds]) } })
       : [];
@@ -110,10 +110,10 @@ export class InventoryDashboardService {
     const categoryMap = new Map(categories.map((c) => [c.id, c.name]));
 
     return rows
-      .filter((r) => r.categoryId !== null)
+      .filter((r) => r.category_id !== null)
       .map((r) => ({
-        categoryId: r.categoryId,
-        categoryName: categoryMap.get(r.categoryId) ?? '未知类别',
+        categoryId: r.category_id,
+        categoryName: categoryMap.get(r.category_id) ?? '未知类别',
         count: Number(r.count),
         quantity: Number(r.quantity),
         value: Number(r.value),
@@ -168,13 +168,13 @@ export class InventoryDashboardService {
 
     const lastSaleDates = await this.stockLogRepo
       .createQueryBuilder('sl')
-      .select('sl.materialId', 'materialId')
+      .select('sl.materialId', 'material_id')
       .addSelect('MAX(sl.createdAt)', 'lastActivity')
       .where("sl.action = 'sale'")
       .groupBy('sl.materialId')
       .getRawMany();
 
-    const lastSaleMap = new Map(lastSaleDates.map((r) => [r.materialId, new Date(r.lastActivity)]));
+    const lastSaleMap = new Map(lastSaleDates.map((r) => [r.material_id, new Date(r.lastActivity)]));
 
     const materials = await this.materialRepo.find({
       where: {
@@ -209,7 +209,7 @@ export class InventoryDashboardService {
   async getWarehouseStockSummary() {
     const rows = await this.materialRepo
       .createQueryBuilder('m')
-      .select('m.warehouseId', 'warehouseId')
+      .select('m.warehouseId', 'warehouse_id')
       .addSelect('COUNT(m.id)', 'count')
       .addSelect('COALESCE(SUM(m.quantity), 0)', 'quantity')
       .addSelect('COALESCE(SUM(m.costPrice * m.quantity), 0)', 'value')
@@ -217,7 +217,7 @@ export class InventoryDashboardService {
       .groupBy('m.warehouseId')
       .getRawMany();
 
-    const warehouseIds = rows.map((r) => r.warehouseId);
+    const warehouseIds = rows.map((r) => r.warehouse_id);
     const warehouses = warehouseIds.length > 0
       ? await this.warehouseRepo.find({ where: { id: In([...warehouseIds]) } })
       : [];
@@ -225,8 +225,8 @@ export class InventoryDashboardService {
     const warehouseMap = new Map(warehouses.map((w) => [w.id, w.name]));
 
     return rows.map((r) => ({
-      warehouseId: r.warehouseId,
-      warehouseName: warehouseMap.get(r.warehouseId) ?? '未知',
+      warehouseId: r.warehouse_id,
+      warehouseName: warehouseMap.get(r.warehouse_id) ?? '未知',
       count: Number(r.count),
       quantity: Number(r.quantity),
       value: Number(r.value),

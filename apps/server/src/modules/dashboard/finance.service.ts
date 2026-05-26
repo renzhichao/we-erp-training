@@ -26,13 +26,13 @@ export class FinanceDashboardService {
     const [totalReceivable, totalPayable, totalIncome, totalExpense, netCashFlow] = await Promise.all([
       this.receivableRepo
         .createQueryBuilder('r')
-        .select('COALESCE(SUM(r.amount - r.paidAmount), 0)', 'total')
-        .where('r.status IN (:...statuses)', { statuses: ['unpaid', 'partial'] })
+        .select('COALESCE(SUM(r.totalAmount - r.receivedAmount), 0)', 'total')
+        .where('r.status IN (:...statuses)', { statuses: ['PENDING', 'PARTIAL'] })
         .getRawOne(),
       this.payableRepo
         .createQueryBuilder('p')
-        .select('COALESCE(SUM(p.amount - p.paidAmount), 0)', 'total')
-        .where('p.status IN (:...statuses)', { statuses: ['unpaid', 'partial'] })
+        .select('COALESCE(SUM(p.totalAmount - p.paidAmount), 0)', 'total')
+        .where('p.status IN (:...statuses)', { statuses: ['PENDING', 'PARTIAL'] })
         .getRawOne(),
       this.salePaymentRepo
         .createQueryBuilder('sp')
@@ -42,7 +42,7 @@ export class FinanceDashboardService {
       this.chargeRepo
         .createQueryBuilder('c')
         .select('COALESCE(SUM(c.amount), 0)', 'total')
-        .where('c.approved = true')
+        .where('c.status = :status', { status: 'APPROVED' })
         .andWhere('c.createdAt BETWEEN :start AND :end', { start: startDate, end: endDate })
         .getRawOne(),
       this.transactionRepo
@@ -80,7 +80,7 @@ export class FinanceDashboardService {
         .select("EXTRACT(YEAR FROM c.createdAt)", "year")
         .addSelect("EXTRACT(MONTH FROM c.createdAt)", "month")
         .addSelect('COALESCE(SUM(c.amount), 0)', 'amount')
-        .where('c.approved = true')
+        .where('c.status = :status', { status: 'APPROVED' })
         .andWhere('c.createdAt >= :start', { start: startDate })
         .groupBy("EXTRACT(YEAR FROM c.createdAt), EXTRACT(MONTH FROM c.createdAt)")
         .orderBy("EXTRACT(YEAR FROM c.createdAt), EXTRACT(MONTH FROM c.createdAt)", 'ASC')
@@ -135,13 +135,13 @@ export class FinanceDashboardService {
         const [count, amount] = await Promise.all([
           this.receivableRepo
             .createQueryBuilder('r')
-            .where('r.status IN (:...statuses)', { statuses: ['unpaid', 'partial'] })
+            .where('r.status IN (:...statuses)', { statuses: ['PENDING', 'PARTIAL'] })
             .andWhere('r.dueDate BETWEEN :minDate AND :maxDate', { minDate, maxDate })
             .getCount(),
           this.receivableRepo
             .createQueryBuilder('r')
             .select('COALESCE(SUM(r.totalAmount - r.receivedAmount), 0)', 'total')
-            .where('r.status IN (:...statuses)', { statuses: ['unpaid', 'partial'] })
+            .where('r.status IN (:...statuses)', { statuses: ['PENDING', 'PARTIAL'] })
             .andWhere('r.dueDate BETWEEN :minDate AND :maxDate', { minDate, maxDate })
             .getRawOne(),
         ]);
@@ -177,14 +177,14 @@ export class FinanceDashboardService {
           this.payableRepo
             .createQueryBuilder('p')
             .leftJoin('p.inboundOrder', 'io')
-            .where('p.status IN (:...statuses)', { statuses: ['unpaid', 'partial'] })
+            .where('p.status IN (:...statuses)', { statuses: ['PENDING', 'PARTIAL'] })
             .andWhere('p.dueDate BETWEEN :minDate AND :maxDate', { minDate, maxDate })
             .getCount(),
           this.payableRepo
             .createQueryBuilder('p')
             .leftJoin('p.inboundOrder', 'io')
             .select('COALESCE(SUM(p.totalAmount - p.paidAmount), 0)', 'total')
-            .where('p.status IN (:...statuses)', { statuses: ['unpaid', 'partial'] })
+            .where('p.status IN (:...statuses)', { statuses: ['PENDING', 'PARTIAL'] })
             .andWhere('p.dueDate BETWEEN :minDate AND :maxDate', { minDate, maxDate })
             .getRawOne(),
         ]);
@@ -234,7 +234,7 @@ export class FinanceDashboardService {
 
     const receivables = await this.receivableRepo.find({
       where: {
-        status: In(['unpaid', 'partial']),
+        status: In(['PENDING', 'PARTIAL']),
       },
     });
 
@@ -264,7 +264,7 @@ export class FinanceDashboardService {
 
     const payables = await this.payableRepo.find({
       where: {
-        status: In(['unpaid', 'partial']),
+        status: In(['PENDING', 'PARTIAL']),
       },
       relations: ['inboundOrder', 'vendor'],
     });

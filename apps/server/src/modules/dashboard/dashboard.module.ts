@@ -13,6 +13,7 @@ import { ReceivableEntity } from '../finance/receivable/entities/receivable.enti
 import { PayableEntity } from '../finance/payable/entities/payable.entity';
 import { TransactionEntity } from '../finance/transaction/entities/transaction.entity';
 import { ChargeEntity } from '../finance/charge/entities/charge.entity';
+import { UserEntity } from '../system/entities/user.entity';
 import { DashboardController } from './dashboard.controller';
 import { DashboardService } from './dashboard.service';
 import { PurchaseDashboardService } from './purchase.service';
@@ -36,6 +37,7 @@ import { FinanceDashboardService } from './finance.service';
       PayableEntity,
       TransactionEntity,
       ChargeEntity,
+      UserEntity,
     ]),
   ],
   controllers: [DashboardController],
