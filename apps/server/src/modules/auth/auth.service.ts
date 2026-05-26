@@ -20,6 +20,8 @@ export interface JwtPayload {
   sub: string;
   org: string | null;
   role: string;
+  openid?: string;
+  type?: string;
 }
 
 interface TokenPair {

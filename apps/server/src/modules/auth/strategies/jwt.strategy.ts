@@ -28,6 +28,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     userId: string;
     orgId: string | null;
     roleCode: string;
+    openid?: string;
   }> {
     // Check if access token is blacklisted (access tokens may not have jti,
     // but we still validate the payload)
@@ -47,6 +48,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       userId: payload.sub,
       orgId: payload.org,
       roleCode: payload.role,
+      openid: payload.openid,
     };
   }
 }

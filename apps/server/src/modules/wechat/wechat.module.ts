@@ -6,13 +6,16 @@ import { WechatController } from './wechat.controller';
 import { WechatService } from './wechat.service';
 import { WxExchangeModule } from './exchange/wx-exchange.module';
 import { WxPolicyModule } from './policy/wx-policy.module';
-import { MobileBindEntity } from './entities/mobile-bind.entity';
+import { MobileBindModule } from './mobile-bind/mobile-bind.module';
+import { CustomerModule } from './customer/customer.module';
 
 @Module({
   imports: [
-    TypeOrmModule.forFeature([ConfigEntity, MobileBindEntity]),
+    TypeOrmModule.forFeature([ConfigEntity]),
     WxExchangeModule,
     WxPolicyModule,
+    MobileBindModule,
+    CustomerModule,
   ],
   controllers: [WechatController],
   providers: [WechatService, WechatConfigService],
