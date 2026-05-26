@@ -16,6 +16,7 @@ import { FinanceModule } from './modules/finance/finance.module';
 import { OutboundModule } from './modules/outbound/outbound.module';
 import { ReportModule } from './modules/report/report.module';
 import { UploadModule } from './modules/upload/upload.module';
+import { WechatModule } from './modules/wechat/wechat.module';
 
 @Module({
   imports: [
@@ -42,6 +43,7 @@ import { UploadModule } from './modules/upload/upload.module';
     OutboundModule,
     ReportModule,
     UploadModule,
+    WechatModule,
   ],
   controllers: [],
   providers: [],
