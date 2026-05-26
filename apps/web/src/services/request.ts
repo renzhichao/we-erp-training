@@ -1,4 +1,5 @@
 import axios, { type AxiosError, type InternalAxiosRequestConfig } from 'axios';
+import { useAuthStore } from '../stores/authStore';
 
 const baseURL = import.meta.env.VITE_API_BASE_URL || '/api/v1';
 
@@ -31,7 +32,7 @@ function processQueue(error: unknown, token: string | null) {
 
 request.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
-    const token = (window as any).__auth_token;
+    const token = useAuthStore.getState().token;
     if (token && config.headers) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -75,9 +76,6 @@ request.interceptors.response.use(
         );
 
         const newToken = res.data.accessToken;
-        (window as any).__auth_token = newToken;
-
-        const { useAuthStore } = await import('../stores/authStore');
         useAuthStore.getState().setToken(newToken);
 
         processQueue(null, newToken);
@@ -88,9 +86,7 @@ request.interceptors.response.use(
         return request(originalRequest);
       } catch (refreshError) {
         processQueue(refreshError, null);
-        (window as any).__auth_token = null;
 
-        const { useAuthStore } = await import('../stores/authStore');
         useAuthStore.getState().logout();
 
         window.location.href = '/login';
