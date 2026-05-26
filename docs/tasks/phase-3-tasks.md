@@ -1382,15 +1382,15 @@ cd apps/miniprogram && npm run build:weapp
 
 ### 阶段 0: Phase 3 准备
 
-- [ ] 0.1 Phase 3 数据库迁移与微信配置 — 预估: 2h, HIGH, 中
-- [ ] 0.2 WeChat SDK 集成 — 预估: 2h, HIGH, 中
+- [x] 0.1 Phase 3 数据库迁移与微信配置 — 实际: 1h, 备注: 创建 migrations 021-023, 迁移文件 + config seeds
+- [x] 0.2 WeChat SDK 集成 — 实际: 1h, 备注: WechatModule 骨架 + OAuth 流程 + config 读取
 
 ### 阶段 1: 微信生态模块
 
-- [ ] 1.1 积分兑换后端 — 预估: 3h, HIGH, 中
-- [ ] 1.2 电子保单后端 — 预估: 3h, HIGH, 中
-- [ ] 1.3 手机绑定与会员管理 — 预估: 2h, MEDIUM, 中
-- [ ] 1.4 微信小程序前端 — 预估: 4h, HIGH, 中
+- [x] 1.1 积分兑换后端 — 实际: 1.5h, 备注: exchange 模块 + 积分过期 cron + 事务扣减
+- [x] 1.2 电子保单后端 — 实际: 1.5h, 备注: policy 模块 + 自动生成 + 验证页面
+- [x] 1.3 手机绑定与会员管理 — 实际: 1h, 备注: mobile-bind + customer 模块 + JWT 更新
+- [x] 1.4 微信小程序前端 — 实际: 4h, 备注: Taro 3 小程序 + 5个核心页面 + 状态管理
 - [ ] 1.5 微信模块测试 — 预估: 2h, MEDIUM, 低
 
 ### 阶段 2: 标签与高级分析
