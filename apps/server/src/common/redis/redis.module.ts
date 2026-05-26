@@ -15,12 +15,23 @@ export const REDIS_CLIENT = 'REDIS_CLIENT';
         const password = configService.get('REDIS_PASSWORD') as string | undefined;
         const db = configService.get('REDIS_DB', 0) as number;
 
-        return new Redis({
+        // 创建 Redis 实例，禁用自动重连
+        const redis = new Redis({
           host,
           port,
           ...(password ? { password } : {}),
           db,
+          enableReadyCheck: false,
+          maxRetriesPerRequest: null,
+          retryStrategy: () => null, // 禁用重连
         });
+
+        // 忽略连接错误
+        redis.on('error', (err) => {
+          console.log(`Redis connection error: ${err.message}`);
+        });
+
+        return redis;
       },
       inject: [ConfigService],
     },

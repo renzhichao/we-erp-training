@@ -21,9 +21,34 @@ import { Migration1700000000017 } from '../migrations/017-point-events';
 import { Migration1700000000019 } from '../migrations/019-finance-outbound';
 import { Migration1700000000020 } from '../migrations/020-finance-seeds';
 
+const migrations = [
+  Migration1700000000001,
+  Migration1700000000002,
+  Migration1700000000003,
+  Migration1700000000004,
+  Migration1700000000005,
+  Migration1700000000006,
+  Migration1700000000007,
+  Migration1700000000008,
+  Migration1700000000009,
+  Migration1700000000010,
+  Migration1700000000011,
+  Migration1700000000012,
+  Migration1700000000013,
+  Migration1700000000014,
+  Migration1700000000015,
+  Migration1700000000016,
+  Migration1700000000017,
+  Migration1700000000019,
+  Migration1700000000020,
+];
+
 export const getDatabaseConfig = (
   configService: ConfigService,
 ): TypeOrmModuleOptions => {
+  const entities = [__dirname + '/../modules/**/*.entity{.ts,.js}'];
+  const logging = configService.get<string>('DB_LOGGING', 'false') === 'true';
+
   return {
     type: 'postgres',
     host: configService.get<string>('DB_HOST', 'localhost'),
@@ -31,34 +56,14 @@ export const getDatabaseConfig = (
     username: configService.get<string>('DB_USERNAME', 'postgres'),
     password: configService.get<string>('DB_PASSWORD', 'postgres'),
     database: configService.get<string>('DB_DATABASE', 'we_erp'),
-    entities: [__dirname + '/../modules/**/*.entity{.ts,.js}'],
-    migrations: [
-      Migration1700000000001,
-      Migration1700000000002,
-      Migration1700000000003,
-      Migration1700000000004,
-      Migration1700000000005,
-      Migration1700000000006,
-      Migration1700000000007,
-      Migration1700000000008,
-      Migration1700000000009,
-      Migration1700000000010,
-      Migration1700000000011,
-      Migration1700000000012,
-      Migration1700000000013,
-      Migration1700000000014,
-      Migration1700000000015,
-      Migration1700000000016,
-      Migration1700000000017,
-      Migration1700000000019,
-      Migration1700000000020,
-    ],
-    synchronize: false,
-    logging: configService.get<string>('DB_LOGGING', 'false') === 'true',
+    entities,
+    migrations,
+    synchronize: true, // 临时启用同步进行初始化
+    logging,
   };
 };
 
-export const dataSourceOptions: DataSourceOptions = {
+const dataSourceOptions: DataSourceOptions = {
   type: 'postgres',
   host: process.env.DB_HOST || 'localhost',
   port: parseInt(process.env.DB_PORT || '5432', 10),
@@ -66,28 +71,8 @@ export const dataSourceOptions: DataSourceOptions = {
   password: process.env.DB_PASSWORD || 'postgres',
   database: process.env.DB_DATABASE || 'we_erp',
   entities: [__dirname + '/../modules/**/*.entity{.ts,.js}'],
-  migrations: [
-    Migration1700000000001,
-    Migration1700000000002,
-    Migration1700000000003,
-    Migration1700000000004,
-    Migration1700000000005,
-    Migration1700000000006,
-    Migration1700000000007,
-    Migration1700000000008,
-    Migration1700000000009,
-    Migration1700000000010,
-    Migration1700000000011,
-    Migration1700000000012,
-    Migration1700000000013,
-    Migration1700000000014,
-    Migration1700000000015,
-    Migration1700000000016,
-      Migration1700000000017,
-      Migration1700000000019,
-      Migration1700000000020,
-  ],
+  migrations,
   synchronize: false,
 };
 
-export default new DataSource(dataSourceOptions);
+export const dataSource = new DataSource(dataSourceOptions);

@@ -17,18 +17,22 @@ export class WechatConfigService implements OnModuleInit {
   }
 
   private async loadConfigs() {
-    const keys = [
-      'wechat_app_id',
-      'wechat_app_secret',
-      'wechat_mch_id',
-      'wechat_mch_key',
-      'wechat_pay_notify_url',
-    ];
-    const configs = await this.configRepo.find({
-      where: keys.map((key) => ({ key })),
-    });
-    for (const config of configs) {
-      this.cache.set(config.key, config.value ?? '');
+    try {
+      const keys = [
+        'wechat_app_id',
+        'wechat_app_secret',
+        'wechat_mch_id',
+        'wechat_mch_key',
+        'wechat_pay_notify_url',
+      ];
+      const configs = await this.configRepo.find({
+        where: keys.map((key) => ({ key })),
+      });
+      for (const config of configs) {
+        this.cache.set(config.key, config.value ?? '');
+      }
+    } catch (error) {
+      console.log('Wechat config load failed (table may not exist yet):', error instanceof Error ? error.message : String(error));
     }
   }
 
