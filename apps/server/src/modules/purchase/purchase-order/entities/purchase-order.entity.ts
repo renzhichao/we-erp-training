@@ -18,36 +18,36 @@ export class PurchaseOrderEntity {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column({ length: 20, unique: true })
+  @Column({ name: 'order_no', length: 20, unique: true })
   orderNo!: string;
 
-  @Column({ type: 'uuid' })
+  @Column({ name: 'vendor_id', type: 'uuid' })
   vendorId!: string;
 
   @ManyToOne(() => VendorEntity)
   @JoinColumn({ name: 'vendor_id' })
   vendor!: VendorEntity;
 
-  @Column({ type: 'uuid' })
+  @Column({ name: 'warehouse_id', type: 'uuid' })
   warehouseId!: string;
 
   @ManyToOne(() => WarehouseEntity)
   @JoinColumn({ name: 'warehouse_id' })
   warehouse!: WarehouseEntity;
 
-  @Column({ length: 20, default: 'draft' })
+  @Column({ name: 'status', length: 20, default: 'draft' })
   status!: string;
 
-  @Column({ type: 'numeric', precision: 12, scale: 2, default: 0 })
+  @Column({ name: 'total_amount', type: 'numeric', precision: 12, scale: 2, default: 0 })
   totalAmount!: number;
 
-  @Column({ length: 10, default: 'CNY' })
+  @Column({ name: 'currency', length: 10, default: 'CNY' })
   currency!: string;
 
-  @Column({ type: 'numeric', precision: 10, scale: 4, default: 1 })
+  @Column({ name: 'exchange_rate', type: 'numeric', precision: 10, scale: 4, default: 1 })
   exchangeRate!: number;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ name: 'remark', type: 'text', nullable: true })
   remark!: string;
 
   @OneToMany(() => PurchaseOrderItemEntity, (item) => item.order, {
@@ -55,12 +55,12 @@ export class PurchaseOrderEntity {
   })
   items!: PurchaseOrderItemEntity[];
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 
-  @UpdateDateColumn()
+  @UpdateDateColumn({ name: 'updated_at' })
   updatedAt!: Date;
 
-  @DeleteDateColumn()
+  @DeleteDateColumn({ name: 'deleted_at', nullable: true })
   deletedAt!: Date;
 }

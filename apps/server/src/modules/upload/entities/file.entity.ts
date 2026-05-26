@@ -11,33 +11,33 @@ export class FileEntity {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column({ length: 255 })
+  @Column({ name: 'filename', length: 255 })
   filename!: string;
 
-  @Column({ length: 255 })
+  @Column({ name: 'original_name', length: 255 })
   originalName!: string;
 
-  @Column({ length: 100 })
+  @Column({ name: 'mime_type', length: 100 })
   mimeType!: string;
 
-  @Column({ type: 'int' })
+  @Column({ name: 'size', type: 'int' })
   size!: number;
 
-  @Column({ length: 500 })
+  @Column({ name: 'path', length: 500 })
   path!: string;
 
-  @Column({ length: 500 })
+  @Column({ name: 'url', length: 500 })
   url!: string;
 
-  @Column({ length: 500, nullable: true })
+  @Column({ name: 'thumbnail_url', length: 500, nullable: true })
   thumbnailUrl?: string;
 
-  @Column({ length: 100 })
+  @Column({ name: 'bucket', length: 100 })
   bucket!: string;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 
-  @DeleteDateColumn()
+  @DeleteDateColumn({ name: 'deleted_at', nullable: true })
   deletedAt?: Date;
 }

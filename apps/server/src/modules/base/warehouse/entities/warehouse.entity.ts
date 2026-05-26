@@ -12,30 +12,30 @@ export class WarehouseEntity {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column({ length: 100 })
+  @Column({ name: 'name', length: 100 })
   name!: string;
 
-  @Column({ length: 50, unique: true })
+  @Column({ name: 'code', length: 50, unique: true })
   code!: string;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ name: 'address', type: 'text', nullable: true })
   address!: string;
 
-  @Column({ length: 50, nullable: true })
+  @Column({ name: 'manager', length: 50, nullable: true })
   manager!: string;
 
-  @Column({ length: 20, nullable: true })
+  @Column({ name: 'phone', length: 20, nullable: true })
   phone!: string;
 
-  @Column({ length: 20, default: 'active' })
+  @Column({ name: 'status', length: 20, default: 'active' })
   status!: string;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 
-  @UpdateDateColumn()
+  @UpdateDateColumn({ name: 'updated_at' })
   updatedAt!: Date;
 
-  @DeleteDateColumn()
+  @DeleteDateColumn({ name: 'deleted_at', nullable: true })
   deletedAt!: Date;
 }

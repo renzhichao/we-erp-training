@@ -15,13 +15,13 @@ export class CategoryEntity {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column({ length: 50 })
+  @Column({ name: 'name', length: 50 })
   name!: string;
 
-  @Column({ length: 50, unique: true })
+  @Column({ name: 'code', length: 50, unique: true })
   code!: string;
 
-  @Column({ type: 'uuid', nullable: true })
+  @Column({ name: 'parent_id', type: 'uuid', nullable: true })
   parentId!: string;
 
   @ManyToOne(() => CategoryEntity, { nullable: true })
@@ -31,21 +31,21 @@ export class CategoryEntity {
   @OneToMany(() => CategoryEntity, (category) => category.parent)
   children!: CategoryEntity[];
 
-  @Column({ default: 1 })
+  @Column({ name: 'level', default: 1 })
   level!: number;
 
-  @Column({ default: 0 })
+  @Column({ name: 'sort_order', default: 0 })
   sortOrder!: number;
 
-  @Column({ length: 20, default: 'active' })
+  @Column({ name: 'status', length: 20, default: 'active' })
   status!: string;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 
-  @UpdateDateColumn()
+  @UpdateDateColumn({ name: 'updated_at' })
   updatedAt!: Date;
 
-  @DeleteDateColumn()
+  @DeleteDateColumn({ name: 'deleted_at', nullable: true })
   deletedAt!: Date;
 }

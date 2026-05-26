@@ -11,16 +11,16 @@ export class MobileBindEntity {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column({ length: 100 })
+  @Column({ name: 'openid', length: 100 })
   openid!: string;
 
-  @Column({ length: 20 })
+  @Column({ name: 'phone', length: 20 })
   phone!: string;
 
   @Column({ name: 'vendor_id', type: 'uuid', nullable: true })
   vendorId!: string;
 
-  @Column({ length: 20, default: 'ACTIVE' })
+  @Column({ name: 'status', length: 20, default: 'ACTIVE' })
   status!: string;
 
   @Column({ name: 'bind_at', type: 'timestamp', default: () => 'NOW()' })
@@ -29,9 +29,9 @@ export class MobileBindEntity {
   @Column({ name: 'unbind_at', type: 'timestamp', nullable: true })
   unbindAt!: Date;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 
-  @UpdateDateColumn()
+  @UpdateDateColumn({ name: 'updated_at' })
   updatedAt!: Date;
 }

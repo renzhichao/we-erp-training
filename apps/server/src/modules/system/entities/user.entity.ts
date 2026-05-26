@@ -18,53 +18,53 @@ export class UserEntity {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column({ length: 50, unique: true })
+  @Column({ name: 'username', length: 50, unique: true })
   username!: string;
 
-  @Column({ length: 255 })
+  @Column({ name: 'password', length: 255 })
   password!: string;
 
-  @Column({ length: 50, nullable: true })
+  @Column({ name: 'real_name', length: 50, nullable: true })
   realName!: string;
 
-  @Column({ length: 20, nullable: true })
+  @Column({ name: 'phone', length: 20, nullable: true })
   phone!: string;
 
-  @Column({ length: 100, nullable: true })
+  @Column({ name: 'email', length: 100, nullable: true })
   email!: string;
 
-  @Column({ length: 500, nullable: true })
+  @Column({ name: 'avatar', length: 500, nullable: true })
   avatar!: string;
 
-  @Column({ type: 'uuid', nullable: true })
+  @Column({ name: 'org_id', type: 'uuid', nullable: true })
   orgId!: string;
 
   @ManyToOne(() => OrganizationEntity, { nullable: true })
   @JoinColumn({ name: 'org_id' })
   organization!: OrganizationEntity;
 
-  @Column({ length: 20, default: 'active' })
+  @Column({ name: 'status', length: 20, default: 'active' })
   status!: string;
 
-  @Column({ type: 'timestamp', nullable: true })
+  @Column({ name: 'last_login_at', type: 'timestamp', nullable: true })
   lastLoginAt!: Date;
 
-  @Column({ length: 50, nullable: true })
+  @Column({ name: 'last_login_ip', length: 50, nullable: true })
   lastLoginIp!: string;
 
-  @Column({ default: 0 })
+  @Column({ name: 'login_fail_count', default: 0 })
   loginFailCount!: number;
 
-  @Column({ type: 'timestamp', nullable: true })
+  @Column({ name: 'locked_until', type: 'timestamp', nullable: true })
   lockedUntil!: Date;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 
-  @UpdateDateColumn()
+  @UpdateDateColumn({ name: 'updated_at' })
   updatedAt!: Date;
 
-  @DeleteDateColumn()
+  @DeleteDateColumn({ name: 'deleted_at', nullable: true })
   deletedAt!: Date;
 
   @ManyToMany(() => RoleEntity)

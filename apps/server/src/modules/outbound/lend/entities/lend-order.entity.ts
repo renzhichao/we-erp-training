@@ -18,24 +18,24 @@ export class LendOrderEntity {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column({ length: 32, unique: true })
+  @Column({ name: 'lend_no', length: 32, unique: true })
   lendNo!: string;
 
-  @Column({ type: 'uuid' })
+  @Column({ name: 'vendor_id', type: 'uuid' })
   vendorId!: string;
 
   @ManyToOne(() => VendorEntity)
   @JoinColumn({ name: 'vendor_id' })
   vendor!: VendorEntity;
 
-  @Column({ type: 'uuid' })
+  @Column({ name: 'warehouse_id', type: 'uuid' })
   warehouseId!: string;
 
   @ManyToOne(() => WarehouseEntity)
   @JoinColumn({ name: 'warehouse_id' })
   warehouse!: WarehouseEntity;
 
-  @Column({ length: 20, default: 'DRAFT' })
+  @Column({ name: 'status', length: 20, default: 'DRAFT' })
   status!: string;
 
   @Column({ name: 'expected_return_date', type: 'date', nullable: true })
@@ -50,7 +50,7 @@ export class LendOrderEntity {
   @Column({ name: 'returned_quantity', type: 'int', default: 0 })
   returnedQuantity!: number;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ name: 'notes', type: 'text', nullable: true })
   notes?: string;
 
   @OneToMany(() => LendOrderItemEntity, (item) => item.order, {
@@ -58,12 +58,12 @@ export class LendOrderEntity {
   })
   items!: LendOrderItemEntity[];
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 
-  @UpdateDateColumn()
+  @UpdateDateColumn({ name: 'updated_at' })
   updatedAt!: Date;
 
-  @DeleteDateColumn()
+  @DeleteDateColumn({ name: 'deleted_at', nullable: true })
   deletedAt!: Date;
 }

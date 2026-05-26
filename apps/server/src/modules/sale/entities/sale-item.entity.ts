@@ -30,12 +30,12 @@ export class SaleItemEntity {
   @Column({ name: 'price', type: 'numeric', precision: 12, scale: 2 })
   salePrice!: number;
 
-  @Column({ type: 'numeric', precision: 5, scale: 2, default: 100 })
+  @Column({ name: 'discount', type: 'numeric', precision: 5, scale: 2, default: 100 })
   discount!: number;
 
   @Column({ name: 'actual_price', type: 'numeric', precision: 12, scale: 2 })
   actualPrice!: number;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ name: 'remark', type: 'text', nullable: true })
   remark!: string;
 }

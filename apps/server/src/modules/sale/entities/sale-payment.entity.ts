@@ -20,21 +20,21 @@ export class SalePaymentEntity {
   @JoinColumn({ name: 'sale_id' })
   sale!: SaleEntity;
 
-  @Column({ type: 'numeric', precision: 12, scale: 2 })
+  @Column({ name: 'amount', type: 'numeric', precision: 12, scale: 2 })
   amount!: number;
 
   @Column({ name: 'method', length: 20 })
   paymentMethod!: string;
 
-  @Column({ type: 'timestamp', nullable: true })
+  @Column({ name: 'payment_date', type: 'timestamp', nullable: true })
   paymentDate!: Date;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ name: 'remark', type: 'text', nullable: true })
   remark!: string;
 
   @Column({ name: 'created_by', type: 'uuid', nullable: true })
   createdBy!: string;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 }

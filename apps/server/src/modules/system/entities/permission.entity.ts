@@ -14,34 +14,34 @@ export class PermissionEntity {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column({ length: 100, unique: true })
+  @Column({ name: 'code', length: 100, unique: true })
   code!: string;
 
-  @Column({ length: 100 })
+  @Column({ name: 'name', length: 100 })
   name!: string;
 
-  @Column({ length: 50 })
+  @Column({ name: 'module', length: 50 })
   module!: string;
 
-  @Column({ length: 20 })
+  @Column({ name: 'type', length: 20 })
   type!: string;
 
-  @Column({ type: 'uuid', nullable: true })
+  @Column({ name: 'parent_id', type: 'uuid', nullable: true })
   parentId!: string;
 
   @ManyToOne(() => PermissionEntity, { nullable: true })
   @JoinColumn({ name: 'parent_id' })
   parent!: PermissionEntity;
 
-  @Column({ default: 0 })
+  @Column({ name: 'sort_order', default: 0 })
   sortOrder!: number;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 
-  @UpdateDateColumn()
+  @UpdateDateColumn({ name: 'updated_at' })
   updatedAt!: Date;
 
-  @DeleteDateColumn()
+  @DeleteDateColumn({ name: 'deleted_at', nullable: true })
   deletedAt!: Date;
 }

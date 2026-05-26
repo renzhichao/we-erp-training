@@ -33,10 +33,10 @@ export class WxExchangeEntity {
   @Column({ name: 'item_count', type: 'int', default: 0 })
   itemCount!: number;
 
-  @Column({ length: 20, default: 'PENDING' })
+  @Column({ name: 'status', length: 20, default: 'PENDING' })
   status!: string;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ name: 'remark', type: 'text', nullable: true })
   remark!: string;
 
   @Column({ name: 'created_by', type: 'uuid', nullable: true })
@@ -60,12 +60,12 @@ export class WxExchangeEntity {
   @OneToMany(() => WxExchangeItemEntity, (item) => item.exchange)
   items!: WxExchangeItemEntity[];
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 
-  @UpdateDateColumn()
+  @UpdateDateColumn({ name: 'updated_at' })
   updatedAt!: Date;
 
-  @DeleteDateColumn()
+  @DeleteDateColumn({ name: 'deleted_at', nullable: true })
   deletedAt!: Date;
 }

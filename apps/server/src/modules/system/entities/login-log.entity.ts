@@ -10,27 +10,27 @@ export class LoginLogEntity {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column({ type: 'uuid', nullable: true })
+  @Column({ name: 'user_id', type: 'uuid', nullable: true })
   userId!: string;
 
-  @Column({ length: 50, nullable: true })
+  @Column({ name: 'username', length: 50, nullable: true })
   username!: string;
 
-  @Column({ type: 'timestamp', default: () => 'NOW()' })
+  @Column({ name: 'login_time', type: 'timestamp', default: () => 'NOW()' })
   loginTime!: Date;
 
-  @Column({ length: 50, nullable: true })
+  @Column({ name: 'ip', length: 50, nullable: true })
   ip!: string;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ name: 'user_agent', type: 'text', nullable: true })
   userAgent!: string;
 
-  @Column({ length: 20 })
+  @Column({ name: 'status', length: 20 })
   status!: string;
 
-  @Column({ length: 200, nullable: true })
+  @Column({ name: 'fail_reason', length: 200, nullable: true })
   failReason!: string;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 }

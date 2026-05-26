@@ -26,12 +26,12 @@ export class WxExchangeItemEntity {
   @Column({ name: 'product_name', length: 200 })
   productName!: string;
 
-  @Column({ type: 'int' })
+  @Column({ name: 'points', type: 'int' })
   points!: number;
 
-  @Column({ type: 'int', default: 1 })
+  @Column({ name: 'quantity', type: 'int', default: 1 })
   quantity!: number;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 }

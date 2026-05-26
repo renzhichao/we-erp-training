@@ -13,10 +13,10 @@ export class PointEventEntity {
   @Column({ name: 'vendor_id', type: 'uuid' })
   vendorId!: string;
 
-  @Column({ length: 20 })
+  @Column({ name: 'type', length: 20 })
   type!: string;
 
-  @Column({ type: 'int' })
+  @Column({ name: 'points', type: 'int' })
   points!: number;
 
   @Column({ name: 'balance_after', type: 'int' })
@@ -28,12 +28,12 @@ export class PointEventEntity {
   @Column({ name: 'source_id', type: 'uuid', nullable: true })
   sourceId!: string;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ name: 'remark', type: 'text', nullable: true })
   remark!: string;
 
   @Column({ name: 'created_by', type: 'uuid', nullable: true })
   createdBy!: string;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 }

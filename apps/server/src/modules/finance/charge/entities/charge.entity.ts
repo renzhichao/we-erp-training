@@ -15,46 +15,46 @@ export class ChargeEntity {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column({ length: 32, unique: true })
+  @Column({ name: 'charge_no', length: 32, unique: true })
   chargeNo!: string;
 
-  @Column()
+  @Column({ name: 'vendor_id', type: 'uuid' })
   vendorId!: string;
 
   @ManyToOne(() => VendorEntity)
   @JoinColumn({ name: 'vendor_id' })
   vendor?: VendorEntity;
 
-  @Column({ length: 32 })
+  @Column({ name: 'type', length: 32 })
   type!: string;
 
-  @Column({ type: 'numeric', precision: 12, scale: 2 })
+  @Column({ name: 'amount', type: 'numeric', precision: 12, scale: 2 })
   amount!: number;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ name: 'description', type: 'text', nullable: true })
   description?: string;
 
-  @Column({ length: 20, default: 'DRAFT' })
+  @Column({ name: 'status', length: 20, default: 'DRAFT' })
   status!: string;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ name: 'reject_reason', type: 'text', nullable: true })
   rejectReason?: string;
 
-  @Column({ nullable: true })
+  @Column({ name: 'created_by', type: 'uuid', nullable: true })
   createdBy?: string;
 
-  @Column({ nullable: true })
+  @Column({ name: 'approved_by', type: 'uuid', nullable: true })
   approvedBy?: string;
 
-  @Column({ type: 'timestamp', nullable: true })
+  @Column({ name: 'approved_at', type: 'timestamp', nullable: true })
   approvedAt?: Date;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 
-  @UpdateDateColumn()
+  @UpdateDateColumn({ name: 'updated_at' })
   updatedAt!: Date;
 
-  @DeleteDateColumn()
+  @DeleteDateColumn({ name: 'deleted_at', nullable: true })
   deletedAt?: Date;
 }

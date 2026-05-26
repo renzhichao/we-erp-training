@@ -39,18 +39,18 @@ export class PayableEntity {
   @Column({ name: 'paid_amount', type: 'numeric', precision: 12, scale: 2, default: 0 })
   paidAmount!: number;
 
-  @Column({ length: 20, default: 'PENDING' })
+  @Column({ name: 'status', length: 20, default: 'PENDING' })
   status!: string;
 
   @Column({ name: 'due_date', type: 'date' })
   dueDate!: Date;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 
-  @UpdateDateColumn()
+  @UpdateDateColumn({ name: 'updated_at' })
   updatedAt!: Date;
 
-  @DeleteDateColumn()
+  @DeleteDateColumn({ name: 'deleted_at', nullable: true })
   deletedAt?: Date;
 }

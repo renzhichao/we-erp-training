@@ -15,35 +15,35 @@ export class StockCheckItemEntity {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column({ type: 'uuid' })
+  @Column({ name: 'stock_check_id', type: 'uuid' })
   stockCheckId!: string;
 
   @ManyToOne(() => StockCheckEntity, (check) => check.items)
   @JoinColumn({ name: 'stock_check_id' })
   stockCheck?: StockCheckEntity;
 
-  @Column({ type: 'uuid' })
+  @Column({ name: 'material_id', type: 'uuid' })
   materialId!: string;
 
   @ManyToOne(() => MaterialEntity)
   @JoinColumn({ name: 'material_id' })
   material?: MaterialEntity;
 
-  @Column({ type: 'int', default: 0 })
+  @Column({ name: 'system_quantity', type: 'int', default: 0 })
   systemQuantity!: number;
 
-  @Column({ type: 'int', default: 0 })
+  @Column({ name: 'actual_quantity', type: 'int', default: 0 })
   actualQuantity!: number;
 
-  @Column({ type: 'int', default: 0 })
+  @Column({ name: 'difference', type: 'int', default: 0 })
   difference!: number;
 
-  @Column({ length: 20, default: 'PENDING' })
+  @Column({ name: 'status', length: 20, default: 'PENDING' })
   status!: string;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 
-  @UpdateDateColumn()
+  @UpdateDateColumn({ name: 'updated_at' })
   updatedAt!: Date;
 }

@@ -17,52 +17,52 @@ export class StockCheckEntity {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column({ length: 32, unique: true })
+  @Column({ name: 'check_no', length: 32, unique: true })
   checkNo!: string;
 
-  @Column({ type: 'uuid' })
+  @Column({ name: 'warehouse_id', type: 'uuid' })
   warehouseId!: string;
 
   @ManyToOne(() => WarehouseEntity)
   @JoinColumn({ name: 'warehouse_id' })
   warehouse?: WarehouseEntity;
 
-  @Column({ length: 20, default: 'DRAFT' })
+  @Column({ name: 'status', length: 20, default: 'DRAFT' })
   status!: string;
 
-  @Column({ type: 'int', default: 0 })
+  @Column({ name: 'total_items', type: 'int', default: 0 })
   totalItems!: number;
 
-  @Column({ type: 'int', default: 0 })
+  @Column({ name: 'checked_items', type: 'int', default: 0 })
   checkedItems!: number;
 
-  @Column({ type: 'int', default: 0 })
+  @Column({ name: 'match_count', type: 'int', default: 0 })
   matchCount!: number;
 
-  @Column({ type: 'int', default: 0 })
+  @Column({ name: 'excess_count', type: 'int', default: 0 })
   excessCount!: number;
 
-  @Column({ type: 'int', default: 0 })
+  @Column({ name: 'shortage_count', type: 'int', default: 0 })
   shortageCount!: number;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ name: 'notes', type: 'text', nullable: true })
   notes?: string;
 
-  @Column({ type: 'timestamp', nullable: true })
+  @Column({ name: 'started_at', type: 'timestamp', nullable: true })
   startedAt?: Date;
 
-  @Column({ type: 'timestamp', nullable: true })
+  @Column({ name: 'completed_at', type: 'timestamp', nullable: true })
   completedAt?: Date;
 
   @OneToMany(() => StockCheckItemEntity, (item) => item.stockCheck, { cascade: true })
   items?: StockCheckItemEntity[];
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 
-  @UpdateDateColumn()
+  @UpdateDateColumn({ name: 'updated_at' })
   updatedAt!: Date;
 
-  @DeleteDateColumn()
+  @DeleteDateColumn({ name: 'deleted_at', nullable: true })
   deletedAt?: Date;
 }

@@ -15,41 +15,41 @@ export class PurchaseOrderItemEntity {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column({ type: 'uuid' })
+  @Column({ name: 'order_id', type: 'uuid' })
   orderId!: string;
 
   @ManyToOne(() => PurchaseOrderEntity, (order) => order.items)
   @JoinColumn({ name: 'order_id' })
   order!: PurchaseOrderEntity;
 
-  @Column({ type: 'uuid' })
+  @Column({ name: 'style_id', type: 'uuid' })
   styleId!: string;
 
   @ManyToOne(() => StyleEntity)
   @JoinColumn({ name: 'style_id' })
   style!: StyleEntity;
 
-  @Column({ type: 'int' })
+  @Column({ name: 'quantity', type: 'int' })
   quantity!: number;
 
-  @Column({ type: 'numeric', precision: 12, scale: 2 })
+  @Column({ name: 'unit_price', type: 'numeric', precision: 12, scale: 2 })
   unitPrice!: number;
 
-  @Column({ type: 'numeric', precision: 12, scale: 2 })
+  @Column({ name: 'subtotal', type: 'numeric', precision: 12, scale: 2 })
   subtotal!: number;
 
-  @Column({ type: 'int', default: 0 })
+  @Column({ name: 'inbound_quantity', type: 'int', default: 0 })
   inboundQuantity!: number;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ name: 'remark', type: 'text', nullable: true })
   remark!: string;
 
-  @Column({ type: 'int', default: 0 })
+  @Column({ name: 'sort_order', type: 'int', default: 0 })
   sortOrder!: number;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 
-  @UpdateDateColumn()
+  @UpdateDateColumn({ name: 'updated_at' })
   updatedAt!: Date;
 }

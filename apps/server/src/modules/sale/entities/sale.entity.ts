@@ -19,24 +19,24 @@ export class SaleEntity {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column({ length: 20, unique: true })
+  @Column({ name: 'sale_no', length: 20, unique: true })
   saleNo!: string;
 
   @Column({ name: 'vendor_id', type: 'uuid' })
   customerId!: string;
 
-  @ManyToOne(() => VendorEntity)
+  @ManyToOne(() => VendorEntity, { createForeignKeyConstraints: false })
   @JoinColumn({ name: 'vendor_id' })
   customer!: VendorEntity;
 
-  @Column({ type: 'uuid' })
+  @Column({ name: 'warehouse_id', type: 'uuid' })
   warehouseId!: string;
 
-  @ManyToOne(() => WarehouseEntity)
+  @ManyToOne(() => WarehouseEntity, { createForeignKeyConstraints: false })
   @JoinColumn({ name: 'warehouse_id' })
   warehouse!: WarehouseEntity;
 
-  @Column({ length: 20, default: 'draft' })
+  @Column({ name: 'status', length: 20, default: 'draft' })
   status!: string;
 
   @Column({ name: 'payment_status', length: 20, default: 'unpaid' })
@@ -54,13 +54,13 @@ export class SaleEntity {
   @Column({ name: 'points_earned', type: 'int', default: 0 })
   pointsEarned!: number;
 
-  @Column({ length: 10, default: 'CNY' })
+  @Column({ name: 'currency', length: 10, default: 'CNY' })
   currency!: string;
 
   @Column({ name: 'exchange_rate', type: 'numeric', precision: 10, scale: 4, default: 1 })
   exchangeRate!: number;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ name: 'remark', type: 'text', nullable: true })
   remark!: string;
 
   @OneToMany(() => SaleItemEntity, (item) => item.sale, { cascade: true })
@@ -69,12 +69,12 @@ export class SaleEntity {
   @OneToMany(() => SalePaymentEntity, (payment) => payment.sale, { cascade: true })
   payments!: SalePaymentEntity[];
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 
-  @UpdateDateColumn()
+  @UpdateDateColumn({ name: 'updated_at' })
   updatedAt!: Date;
 
-  @DeleteDateColumn()
+  @DeleteDateColumn({ name: 'deleted_at', nullable: true })
   deletedAt!: Date;
 }

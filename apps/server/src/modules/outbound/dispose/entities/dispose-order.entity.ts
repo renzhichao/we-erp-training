@@ -14,22 +14,22 @@ export class DisposeOrderEntity {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column({ length: 32, unique: true })
+  @Column({ name: 'dispose_no', length: 32, unique: true })
   disposeNo!: string;
 
-  @Column({ type: 'uuid' })
+  @Column({ name: 'warehouse_id', type: 'uuid' })
   warehouseId!: string;
 
-  @Column({ length: 20 })
+  @Column({ name: 'dispose_type', length: 20 })
   disposeType!: string;
 
-  @Column({ length: 20, default: 'DRAFT' })
+  @Column({ name: 'status', length: 20, default: 'DRAFT' })
   status!: string;
 
-  @Column({ type: 'numeric', precision: 12, scale: 2, nullable: true })
+  @Column({ name: 'total_amount', type: 'numeric', precision: 12, scale: 2, nullable: true })
   totalAmount?: number;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ name: 'notes', type: 'text', nullable: true })
   notes?: string;
 
   @OneToMany(() => DisposeOrderItemEntity, (item) => item.disposeOrder, {
@@ -37,12 +37,12 @@ export class DisposeOrderEntity {
   })
   items!: DisposeOrderItemEntity[];
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 
-  @UpdateDateColumn()
+  @UpdateDateColumn({ name: 'updated_at' })
   updatedAt!: Date;
 
-  @DeleteDateColumn()
+  @DeleteDateColumn({ name: 'deleted_at', nullable: true })
   deletedAt!: Date;
 }

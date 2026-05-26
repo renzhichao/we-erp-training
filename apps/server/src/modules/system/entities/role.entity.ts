@@ -15,25 +15,25 @@ export class RoleEntity {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column({ length: 50 })
+  @Column({ name: 'name', length: 50 })
   name!: string;
 
-  @Column({ length: 50, unique: true })
+  @Column({ name: 'code', length: 50, unique: true })
   code!: string;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ name: 'description', type: 'text', nullable: true })
   description!: string;
 
-  @Column({ length: 20, default: 'active' })
+  @Column({ name: 'status', length: 20, default: 'active' })
   status!: string;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 
-  @UpdateDateColumn()
+  @UpdateDateColumn({ name: 'updated_at' })
   updatedAt!: Date;
 
-  @DeleteDateColumn()
+  @DeleteDateColumn({ name: 'deleted_at', nullable: true })
   deletedAt!: Date;
 
   @ManyToMany(() => PermissionEntity)

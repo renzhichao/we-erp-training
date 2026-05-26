@@ -14,34 +14,34 @@ export class OrganizationEntity {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column({ length: 100 })
+  @Column({ name: 'name', length: 100 })
   name!: string;
 
-  @Column({ length: 50, unique: true })
+  @Column({ name: 'code', length: 50, unique: true })
   code!: string;
 
-  @Column({ type: 'uuid', nullable: true })
+  @Column({ name: 'parent_id', type: 'uuid', nullable: true })
   parentId!: string;
 
   @ManyToOne(() => OrganizationEntity, { nullable: true })
   @JoinColumn({ name: 'parent_id' })
   parent!: OrganizationEntity;
 
-  @Column({ length: 20, default: 'department' })
+  @Column({ name: 'type', length: 20, default: 'department' })
   type!: string;
 
-  @Column({ length: 20, default: 'active' })
+  @Column({ name: 'status', length: 20, default: 'active' })
   status!: string;
 
-  @Column({ default: 0 })
+  @Column({ name: 'sort_order', default: 0 })
   sortOrder!: number;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 
-  @UpdateDateColumn()
+  @UpdateDateColumn({ name: 'updated_at' })
   updatedAt!: Date;
 
-  @DeleteDateColumn()
+  @DeleteDateColumn({ name: 'deleted_at', nullable: true })
   deletedAt!: Date;
 }

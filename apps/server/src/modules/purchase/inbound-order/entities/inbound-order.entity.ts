@@ -18,49 +18,49 @@ export class InboundOrderEntity {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column({ length: 20, unique: true })
+  @Column({ name: 'order_no', length: 20, unique: true })
   orderNo!: string;
 
-  @Column({ type: 'uuid' })
+  @Column({ name: 'vendor_id', type: 'uuid' })
   vendorId!: string;
 
   @ManyToOne(() => VendorEntity)
   @JoinColumn({ name: 'vendor_id' })
   vendor!: VendorEntity;
 
-  @Column({ type: 'uuid', nullable: true })
+  @Column({ name: 'purchase_order_id', type: 'uuid', nullable: true })
   purchaseOrderId?: string;
 
   @ManyToOne(() => PurchaseOrderEntity, { nullable: true })
   @JoinColumn({ name: 'purchase_order_id' })
   purchaseOrder?: PurchaseOrderEntity;
 
-  @Column({ type: 'uuid' })
+  @Column({ name: 'warehouse_id', type: 'uuid' })
   warehouseId!: string;
 
   @ManyToOne(() => WarehouseEntity)
   @JoinColumn({ name: 'warehouse_id' })
   warehouse!: WarehouseEntity;
 
-  @Column({ length: 20, default: 'draft' })
+  @Column({ name: 'status', length: 20, default: 'draft' })
   status!: string;
 
-  @Column({ length: 20, default: 'purchase' })
+  @Column({ name: 'inbound_type', length: 20, default: 'purchase' })
   inboundType!: string;
 
-  @Column({ type: 'int', default: 0 })
+  @Column({ name: 'total_quantity', type: 'int', default: 0 })
   totalQuantity!: number;
 
-  @Column({ type: 'numeric', precision: 14, scale: 2, default: 0 })
+  @Column({ name: 'total_amount', type: 'numeric', precision: 14, scale: 2, default: 0 })
   totalAmount!: number;
 
-  @Column({ length: 10, default: 'CNY' })
+  @Column({ name: 'currency', length: 10, default: 'CNY' })
   currency!: string;
 
-  @Column({ type: 'numeric', precision: 10, scale: 4, default: 1 })
+  @Column({ name: 'exchange_rate', type: 'numeric', precision: 10, scale: 4, default: 1 })
   exchangeRate!: number;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ name: 'remark', type: 'text', nullable: true })
   remark?: string;
 
   @OneToMany(
@@ -70,13 +70,13 @@ export class InboundOrderEntity {
   )
   items!: InboundOrderItemEntity[];
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 
-  @UpdateDateColumn()
+  @UpdateDateColumn({ name: 'updated_at' })
   updatedAt!: Date;
 
-  @DeleteDateColumn()
+  @DeleteDateColumn({ name: 'deleted_at', nullable: true })
   deletedAt!: Date;
 }
 
@@ -85,55 +85,55 @@ export class InboundOrderItemEntity {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column({ type: 'uuid' })
+  @Column({ name: 'order_id', type: 'uuid' })
   orderId!: string;
 
   @ManyToOne(() => InboundOrderEntity, (order) => order.items)
   @JoinColumn({ name: 'order_id' })
   order!: InboundOrderEntity;
 
-  @Column({ type: 'uuid', nullable: true })
+  @Column({ name: 'purchase_order_item_id', type: 'uuid', nullable: true })
   purchaseOrderItemId?: string;
 
-  @Column({ type: 'uuid', nullable: true })
+  @Column({ name: 'material_id', type: 'uuid', nullable: true })
   materialId?: string;
 
-  @Column({ type: 'uuid', nullable: true })
+  @Column({ name: 'style_id', type: 'uuid', nullable: true })
   styleId?: string;
 
-  @Column({ type: 'uuid', nullable: true })
+  @Column({ name: 'big_cate_id', type: 'uuid', nullable: true })
   bigCateId?: string;
 
-  @Column({ type: 'uuid', nullable: true })
+  @Column({ name: 'small_cate_id', type: 'uuid', nullable: true })
   smallCateId?: string;
 
-  @Column({ type: 'int', default: 1 })
+  @Column({ name: 'quantity', type: 'int', default: 1 })
   quantity!: number;
 
-  @Column({ type: 'numeric', precision: 12, scale: 3, nullable: true })
+  @Column({ name: 'weight', type: 'numeric', precision: 12, scale: 3, nullable: true })
   weight?: number;
 
-  @Column({ type: 'numeric', precision: 14, scale: 2 })
+  @Column({ name: 'cost_price', type: 'numeric', precision: 14, scale: 2 })
   costPrice!: number;
 
-  @Column({ type: 'numeric', precision: 14, scale: 2 })
+  @Column({ name: 'subtotal', type: 'numeric', precision: 14, scale: 2 })
   subtotal!: number;
 
-  @Column({ length: 50, nullable: true })
+  @Column({ name: 'cert_no', length: 50, nullable: true })
   certNo?: string;
 
-  @Column({ type: 'jsonb', nullable: true })
+  @Column({ name: 'attributes', type: 'jsonb', nullable: true })
   attributes?: Record<string, any>;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ name: 'remark', type: 'text', nullable: true })
   remark?: string;
 
-  @Column({ type: 'int', default: 0 })
+  @Column({ name: 'sort_order', type: 'int', default: 0 })
   sortOrder!: number;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 
-  @UpdateDateColumn()
+  @UpdateDateColumn({ name: 'updated_at' })
   updatedAt!: Date;
 }

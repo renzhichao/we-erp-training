@@ -11,7 +11,7 @@ export class WxPolicyEntity {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column({ length: 32 })
+  @Column({ name: 'policy_no', length: 32 })
   policyNo!: string;
 
   @Column({ name: 'sale_order_id', type: 'uuid', nullable: true })
@@ -32,7 +32,7 @@ export class WxPolicyEntity {
   @Column({ name: 'category_name', length: 100, nullable: true })
   categoryName!: string;
 
-  @Column({ type: 'numeric', precision: 12, scale: 4, nullable: true })
+  @Column({ name: 'weight', type: 'numeric', precision: 12, scale: 4, nullable: true })
   weight!: number;
 
   @Column({ name: 'sale_price', type: 'numeric', precision: 12, scale: 2, nullable: true })
@@ -56,7 +56,7 @@ export class WxPolicyEntity {
   @Column({ name: 'verify_url', type: 'text', nullable: true })
   verifyUrl!: string;
 
-  @Column({ length: 20, default: 'ACTIVE' })
+  @Column({ name: 'status', length: 20, default: 'ACTIVE' })
   status!: string;
 
   @Column({ name: 'void_reason', type: 'text', nullable: true })
@@ -68,9 +68,9 @@ export class WxPolicyEntity {
   @Column({ name: 'voided_at', type: 'timestamp', nullable: true })
   voidedAt?: Date;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 
-  @UpdateDateColumn()
+  @UpdateDateColumn({ name: 'updated_at' })
   updatedAt!: Date;
 }

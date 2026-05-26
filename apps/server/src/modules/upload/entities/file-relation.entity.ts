@@ -13,22 +13,22 @@ export class FileRelationEntity {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column({ type: 'uuid' })
+  @Column({ name: 'file_id', type: 'uuid' })
   fileId!: string;
 
   @ManyToOne(() => FileEntity)
   @JoinColumn({ name: 'file_id' })
   file!: FileEntity;
 
-  @Column({ length: 50 })
+  @Column({ name: 'entity_type', length: 50 })
   entityType!: string;
 
-  @Column({ type: 'uuid' })
+  @Column({ name: 'entity_id', type: 'uuid' })
   entityId!: string;
 
-  @Column({ type: 'int', default: 0 })
+  @Column({ name: 'sort_order', type: 'int', default: 0 })
   sortOrder!: number;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 }

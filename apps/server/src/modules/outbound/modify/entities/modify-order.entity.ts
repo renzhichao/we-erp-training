@@ -12,30 +12,30 @@ export class ModifyOrderEntity {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column({ length: 32, unique: true })
+  @Column({ name: 'modify_no', length: 32, unique: true })
   modifyNo!: string;
 
-  @Column({ type: 'uuid' })
+  @Column({ name: 'original_material_id', type: 'uuid' })
   originalMaterialId!: string;
 
-  @Column({ type: 'uuid', nullable: true })
+  @Column({ name: 'new_material_id', type: 'uuid', nullable: true })
   newMaterialId?: string;
 
-  @Column({ length: 20, default: 'DRAFT' })
+  @Column({ name: 'status', length: 20, default: 'DRAFT' })
   status!: string;
 
-  @Column({ type: 'numeric', precision: 12, scale: 2, nullable: true })
+  @Column({ name: 'cost', type: 'numeric', precision: 12, scale: 2, nullable: true })
   cost?: number;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ name: 'notes', type: 'text', nullable: true })
   notes?: string;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 
-  @UpdateDateColumn()
+  @UpdateDateColumn({ name: 'updated_at' })
   updatedAt!: Date;
 
-  @DeleteDateColumn()
+  @DeleteDateColumn({ name: 'deleted_at', nullable: true })
   deletedAt!: Date;
 }

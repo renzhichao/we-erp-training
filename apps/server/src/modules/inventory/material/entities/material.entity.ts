@@ -19,86 +19,86 @@ export class MaterialEntity {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column({ length: 30, unique: true })
+  @Column({ name: 'material_code', length: 30, unique: true })
   materialCode!: string;
 
-  @Column({ length: 50, nullable: true })
+  @Column({ name: 'barcode', length: 50, nullable: true })
   barcode?: string;
 
-  @Column({ length: 100, nullable: true })
+  @Column({ name: 'name', length: 100, nullable: true })
   name?: string;
 
-  @Column({ type: 'uuid' })
+  @Column({ name: 'big_cate_id', type: 'uuid' })
   bigCateId!: string;
 
-  @ManyToOne(() => CategoryEntity)
+  @ManyToOne(() => CategoryEntity, { createForeignKeyConstraints: false })
   @JoinColumn({ name: 'big_cate_id' })
   bigCate!: CategoryEntity;
 
-  @Column({ type: 'uuid' })
+  @Column({ name: 'small_cate_id', type: 'uuid' })
   smallCateId!: string;
 
-  @ManyToOne(() => CategoryEntity)
+  @ManyToOne(() => CategoryEntity, { createForeignKeyConstraints: false })
   @JoinColumn({ name: 'small_cate_id' })
   smallCate!: CategoryEntity;
 
-  @Column({ type: 'uuid', nullable: true })
+  @Column({ name: 'style_id', type: 'uuid', nullable: true })
   styleId?: string;
 
-  @ManyToOne(() => StyleEntity, { nullable: true })
+  @ManyToOne(() => StyleEntity, { nullable: true, createForeignKeyConstraints: false })
   @JoinColumn({ name: 'style_id' })
   style?: StyleEntity;
 
-  @Column({ type: 'uuid' })
+  @Column({ name: 'warehouse_id', type: 'uuid' })
   warehouseId!: string;
 
-  @ManyToOne(() => WarehouseEntity)
+  @ManyToOne(() => WarehouseEntity, { createForeignKeyConstraints: false })
   @JoinColumn({ name: 'warehouse_id' })
   warehouse!: WarehouseEntity;
 
-  @Column({ type: 'int', default: 1 })
+  @Column({ name: 'quantity', type: 'int', default: 1 })
   quantity!: number;
 
-  @Column({ type: 'numeric', precision: 12, scale: 3, nullable: true })
+  @Column({ name: 'weight', type: 'numeric', precision: 12, scale: 3, nullable: true })
   weight?: number;
 
-  @Column({ type: 'numeric', precision: 12, scale: 3, nullable: true })
+  @Column({ name: 'gold_weight', type: 'numeric', precision: 12, scale: 3, nullable: true })
   goldWeight?: number;
 
-  @Column({ type: 'numeric', precision: 12, scale: 3, nullable: true })
+  @Column({ name: 'stone_weight', type: 'numeric', precision: 12, scale: 3, nullable: true })
   stoneWeight?: number;
 
-  @Column({ type: 'numeric', precision: 14, scale: 2, nullable: true })
+  @Column({ name: 'cost_price', type: 'numeric', precision: 14, scale: 2, nullable: true })
   costPrice?: number;
 
-  @Column({ type: 'numeric', precision: 14, scale: 2, nullable: true })
+  @Column({ name: 'sale_price', type: 'numeric', precision: 14, scale: 2, nullable: true })
   salePrice?: number;
 
-  @Column({ type: 'numeric', precision: 14, scale: 2, nullable: true })
+  @Column({ name: 'tag_price', type: 'numeric', precision: 14, scale: 2, nullable: true })
   tagPrice?: number;
 
-  @Column({ length: 50, nullable: true })
+  @Column({ name: 'cert_no', length: 50, nullable: true })
   certNo?: string;
 
-  @Column({ length: 50, nullable: true })
+  @Column({ name: 'material', length: 50, nullable: true })
   material?: string;
 
-  @Column({ length: 50, nullable: true })
+  @Column({ name: 'location', length: 50, nullable: true })
   location?: string;
 
-  @Column({ length: 20, default: 'in_stock' })
+  @Column({ name: 'status', length: 20, default: 'in_stock' })
   status!: string;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ name: 'image_url', type: 'text', nullable: true })
   imageUrl?: string;
 
-  @Column({ type: 'jsonb', nullable: true })
+  @Column({ name: 'attributes', type: 'jsonb', nullable: true })
   attributes?: Record<string, any>;
 
-  @Column({ type: 'uuid', nullable: true })
+  @Column({ name: 'supplier_id', type: 'uuid', nullable: true })
   supplierId?: string;
 
-  @Column({ type: 'timestamp', nullable: true })
+  @Column({ name: 'purchase_date', type: 'timestamp', nullable: true })
   purchaseDate?: Date;
 
   @VersionColumn()
@@ -110,13 +110,13 @@ export class MaterialEntity {
   )
   stockLogs!: StockLogEntity[];
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 
-  @UpdateDateColumn()
+  @UpdateDateColumn({ name: 'updated_at' })
   updatedAt!: Date;
 
-  @DeleteDateColumn()
+  @DeleteDateColumn({ name: 'deleted_at', nullable: true })
   deletedAt!: Date;
 }
 
@@ -125,49 +125,49 @@ export class StockLogEntity {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column({ type: 'uuid' })
+  @Column({ name: 'material_id', type: 'uuid' })
   materialId!: string;
 
   @ManyToOne(() => MaterialEntity, (material) => material.stockLogs)
   @JoinColumn({ name: 'material_id' })
   material!: MaterialEntity;
 
-  @Column({ length: 30 })
+  @Column({ name: 'action', length: 30 })
   action!: string;
 
-  @Column({ type: 'int', default: 0 })
+  @Column({ name: 'quantity', type: 'int', default: 0 })
   quantity!: number;
 
-  @Column({ type: 'int', nullable: true })
+  @Column({ name: 'quantity_before', type: 'int', nullable: true })
   quantityBefore?: number;
 
-  @Column({ type: 'int', nullable: true })
+  @Column({ name: 'quantity_after', type: 'int', nullable: true })
   quantityAfter?: number;
 
-  @Column({ length: 20, nullable: true })
+  @Column({ name: 'before_status', length: 20, nullable: true })
   beforeStatus?: string;
 
-  @Column({ length: 20, nullable: true })
+  @Column({ name: 'after_status', length: 20, nullable: true })
   afterStatus?: string;
 
-  @Column({ type: 'uuid', nullable: true })
+  @Column({ name: 'warehouse_before', type: 'uuid', nullable: true })
   warehouseBefore?: string;
 
-  @Column({ type: 'uuid', nullable: true })
+  @Column({ name: 'warehouse_after', type: 'uuid', nullable: true })
   warehouseAfter?: string;
 
-  @Column({ type: 'numeric', precision: 14, scale: 2, nullable: true })
+  @Column({ name: 'price_before', type: 'numeric', precision: 14, scale: 2, nullable: true })
   priceBefore?: number;
 
-  @Column({ type: 'numeric', precision: 14, scale: 2, nullable: true })
+  @Column({ name: 'price_after', type: 'numeric', precision: 14, scale: 2, nullable: true })
   priceAfter?: number;
 
-  @Column({ type: 'uuid', nullable: true })
+  @Column({ name: 'operator_id', type: 'uuid', nullable: true })
   operatorId?: string;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ name: 'remark', type: 'text', nullable: true })
   remark?: string;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 }

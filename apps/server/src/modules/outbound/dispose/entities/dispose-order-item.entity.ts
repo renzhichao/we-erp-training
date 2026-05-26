@@ -13,25 +13,25 @@ export class DisposeOrderItemEntity {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column({ type: 'uuid' })
+  @Column({ name: 'dispose_order_id', type: 'uuid' })
   disposeOrderId!: string;
 
   @ManyToOne(() => DisposeOrderEntity, (order) => order.items)
   @JoinColumn({ name: 'dispose_order_id' })
   disposeOrder!: DisposeOrderEntity;
 
-  @Column({ type: 'uuid' })
+  @Column({ name: 'material_id', type: 'uuid' })
   materialId!: string;
 
-  @Column({ type: 'int' })
+  @Column({ name: 'quantity', type: 'int' })
   quantity!: number;
 
-  @Column({ type: 'numeric', precision: 12, scale: 2, nullable: true })
+  @Column({ name: 'unit_price', type: 'numeric', precision: 12, scale: 2, nullable: true })
   unitPrice?: number;
 
-  @Column({ type: 'numeric', precision: 12, scale: 2, nullable: true })
+  @Column({ name: 'total_price', type: 'numeric', precision: 12, scale: 2, nullable: true })
   totalPrice?: number;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 }

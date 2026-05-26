@@ -11,36 +11,36 @@ export class ConfigEntity {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column({ length: 100, unique: true })
+  @Column({ name: 'key', length: 100, unique: true })
   key!: string;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ name: 'value', type: 'text', nullable: true })
   value!: string;
 
-  @Column({ length: 50, nullable: true })
+  @Column({ name: 'group_name', length: 50, nullable: true })
   groupName!: string;
 
-  @Column({ length: 100, nullable: true })
+  @Column({ name: 'label', length: 100, nullable: true })
   label!: string;
 
-  @Column({ length: 20, nullable: true })
+  @Column({ name: 'type', length: 20, nullable: true })
   type!: string;
 
-  @Column({ type: 'jsonb', nullable: true })
+  @Column({ name: 'options', type: 'jsonb', nullable: true })
   options!: Record<string, any>;
 
-  @Column({ default: 0 })
+  @Column({ name: 'sort_order', default: 0 })
   sortOrder!: number;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ name: 'remark', type: 'text', nullable: true })
   remark!: string;
 
-  @Column({ length: 20, default: 'active' })
+  @Column({ name: 'status', length: 20, default: 'active' })
   status!: string;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 
-  @UpdateDateColumn()
+  @UpdateDateColumn({ name: 'updated_at' })
   updatedAt!: Date;
 }

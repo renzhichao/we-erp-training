@@ -16,13 +16,13 @@ export class TransactionEntity {
   @Column({ name: 'transaction_no', length: 32, unique: true })
   transactionNo!: string;
 
-  @Column({ length: 20 })
+  @Column({ name: 'type', length: 20 })
   type!: string;
 
-  @Column({ type: 'numeric', precision: 12, scale: 2 })
+  @Column({ name: 'amount', type: 'numeric', precision: 12, scale: 2 })
   amount!: number;
 
-  @Column({ length: 10 })
+  @Column({ name: 'direction', length: 10 })
   direction!: string;
 
   @Column({ name: 'vendor_id', type: 'uuid', nullable: true })
@@ -38,12 +38,12 @@ export class TransactionEntity {
   @Column({ name: 'related_id', type: 'uuid', nullable: true })
   relatedId?: string;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ name: 'description', type: 'text', nullable: true })
   description?: string;
 
   @Column({ name: 'transaction_date', type: 'timestamp', default: () => 'NOW()' })
   transactionDate!: Date;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 }

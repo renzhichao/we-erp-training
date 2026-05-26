@@ -5,15 +5,15 @@ export class WxConfigEntity {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column({ length: 100, unique: true })
+  @Column({ name: 'key', length: 100, unique: true })
   key!: string;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ name: 'value', type: 'text', nullable: true })
   value!: string;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 
-  @UpdateDateColumn()
+  @UpdateDateColumn({ name: 'updated_at' })
   updatedAt!: Date;
 }

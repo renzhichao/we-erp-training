@@ -15,34 +15,34 @@ export class StyleEntity {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column({ length: 100 })
+  @Column({ name: 'name', length: 100 })
   name!: string;
 
-  @Column({ length: 50, unique: true })
+  @Column({ name: 'code', length: 50, unique: true })
   code!: string;
 
-  @Column({ type: 'uuid', nullable: true })
+  @Column({ name: 'category_id', type: 'uuid', nullable: true })
   categoryId!: string;
 
   @ManyToOne(() => CategoryEntity, { nullable: true })
   @JoinColumn({ name: 'category_id' })
   category!: CategoryEntity;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ name: 'description', type: 'text', nullable: true })
   description!: string;
 
-  @Column({ type: 'jsonb', nullable: true })
+  @Column({ name: 'attributes', type: 'jsonb', nullable: true })
   attributes!: Record<string, unknown>;
 
-  @Column({ length: 20, default: 'active' })
+  @Column({ name: 'status', length: 20, default: 'active' })
   status!: string;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 
-  @UpdateDateColumn()
+  @UpdateDateColumn({ name: 'updated_at' })
   updatedAt!: Date;
 
-  @DeleteDateColumn()
+  @DeleteDateColumn({ name: 'deleted_at', nullable: true })
   deletedAt!: Date;
 }

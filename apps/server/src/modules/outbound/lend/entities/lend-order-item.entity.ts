@@ -28,7 +28,7 @@ export class LendOrderItemEntity {
   @JoinColumn({ name: 'material_id' })
   material!: MaterialEntity;
 
-  @Column({ type: 'int' })
+  @Column({ name: 'quantity', type: 'int' })
   quantity!: number;
 
   @Column({ name: 'returned_quantity', type: 'int', default: 0 })
@@ -40,6 +40,6 @@ export class LendOrderItemEntity {
   @Column({ name: 'sale_order_id', type: 'uuid', nullable: true })
   saleOrderId?: string;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'created_at' })
   createdAt!: Date;
 }
