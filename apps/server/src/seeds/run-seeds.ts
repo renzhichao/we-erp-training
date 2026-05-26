@@ -5,6 +5,7 @@ import { seedConfigs } from './config.seeds';
 import { seedPermissions } from './permission.seeds';
 import { seedRoles } from './role.seeds';
 import { seedUsers } from './user.seeds';
+import { seedLabels } from './label.seeds';
 
 config({ path: ['.env.local', '.env'] });
 
@@ -45,6 +46,9 @@ async function runSeeds(): Promise<void> {
 
       console.log('5. Seeding configs...');
       await seedConfigs(queryRunner);
+
+      console.log('6. Seeding labels...');
+      await seedLabels(dataSource);
 
       await queryRunner.commitTransaction();
       console.log('\nAll seeds completed successfully!');
