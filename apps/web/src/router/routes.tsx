@@ -54,7 +54,7 @@ import ReportStockSummary from '../pages/report/stock-summary';
 import ReportFlowRecords from '../pages/report/flow-records';
 import ReportReceivablesAnalysis from '../pages/report/receivables-analysis';
 import ReportCashFlow from '../pages/report/cash-flow';
-import type { RouteMeta } from '../types/auth';
+import { Navigate, Outlet } from 'react-router-dom';
 
 export interface RouteConfig {
   path?: string;
@@ -101,6 +101,7 @@ const routeList: RouteConfig[] = [
       },
       {
         path: 'purchase',
+        element: <Navigate to="/purchase/orders" replace />,
         meta: { title: '采购管理', icon: <ShoppingCartOutlined /> },
         children: [
           {
@@ -117,6 +118,7 @@ const routeList: RouteConfig[] = [
       },
       {
         path: 'inventory',
+        element: <Navigate to="/inventory/materials" replace />,
         meta: { title: '库存管理', icon: <DatabaseOutlined /> },
         children: [
           {
@@ -133,6 +135,7 @@ const routeList: RouteConfig[] = [
       },
       {
         path: 'sale',
+        element: <Navigate to="/sale/orders" replace />,
         meta: { title: '销售管理', icon: <DollarOutlined /> },
         children: [
           {
@@ -144,6 +147,7 @@ const routeList: RouteConfig[] = [
       },
       {
         path: 'finance',
+        element: <Navigate to="/finance/charges" replace />,
         meta: { title: '财务管理', icon: <BankOutlined /> },
         children: [
           {
@@ -170,6 +174,7 @@ const routeList: RouteConfig[] = [
       },
       {
         path: 'outbound',
+        element: <Navigate to="/outbound/lend" replace />,
         meta: { title: '出库管理', icon: <ExportOutlined /> },
         children: [
           {
@@ -191,6 +196,7 @@ const routeList: RouteConfig[] = [
       },
       {
         path: 'report',
+        element: <Navigate to="/report/sales-detail" replace />,
         meta: { title: '统计报表', icon: <BarChartOutlined /> },
         children: [
           {
@@ -237,6 +243,7 @@ const routeList: RouteConfig[] = [
       },
       {
         path: 'base',
+        element: <Outlet />,
         meta: { title: '基础设置', icon: <AppstoreOutlined /> },
         children: [
           {
@@ -268,6 +275,7 @@ const routeList: RouteConfig[] = [
       },
       {
         path: 'system',
+        element: <Outlet />,
         meta: { title: '系统管理', icon: <SettingOutlined /> },
         children: [
           {
