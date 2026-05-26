@@ -1,0 +1,52 @@
+.exchange {
+  height: 100vh;
+
+  &__header {
+    padding: var(--spacing-lg) var(--spacing-base) var(--spacing-sm);
+  }
+
+  &__title {
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: var(--spacing-xs) var(--spacing-base);
+    padding: var(--spacing-base);
+    background: var(--color-bg-card);
+    border-radius: var(--radius-base);
+  }
+
+  &__item-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  &__item-name {
+    font-size: var(--font-size-base);
+    color: var(--color-text-primary);
+    margin-bottom: 4rpx;
+  }
+
+  &__item-points {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-tertiary);
+  }
+
+  &__btn {
+    width: 140rpx;
+    height: 60rpx;
+    line-height: 60rpx;
+    text-align: center;
+    background-color: var(--color-primary);
+    color: #fff;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-sm);
+    padding: 0;
+    margin-left: var(--spacing-base);
+  }
+}

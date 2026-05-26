@@ -1,0 +1,57 @@
+.login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: var(--color-bg-card);
+
+  &__loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__spinner {
+    width: 80rpx;
+    height: 80rpx;
+    border: 6rpx solid var(--color-border);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  &__text {
+    margin-top: var(--spacing-lg);
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+  }
+
+  &__retry {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__error {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  &__btn {
+    width: 400rpx;
+    height: 88rpx;
+    line-height: 88rpx;
+    text-align: center;
+    background-color: var(--color-primary);
+    color: #fff;
+    border-radius: var(--radius-base);
+    font-size: var(--font-size-lg);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

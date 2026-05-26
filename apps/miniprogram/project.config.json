@@ -1,0 +1,11 @@
+{
+  "miniprogramRoot": "./",
+  "projectname": "we-erp-miniprogram",
+  "appid": "touristappid",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "postcss": true,
+    "minified": true
+  }
+}

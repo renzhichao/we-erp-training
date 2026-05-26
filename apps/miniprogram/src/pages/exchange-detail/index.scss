@@ -1,0 +1,80 @@
+.exchange-detail {
+  padding: var(--spacing-base);
+
+  &__card {
+    background: var(--color-bg-card);
+    border-radius: var(--radius-base);
+    padding: var(--spacing-base);
+    margin-bottom: var(--spacing-sm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__label {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+  }
+
+  &__value {
+    font-size: var(--font-size-base);
+    color: var(--color-text-primary);
+  }
+
+  &__status {
+    font-size: var(--font-size-base);
+    color: var(--color-primary);
+    font-weight: 500;
+  }
+
+  &__points {
+    font-size: var(--font-size-lg);
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  &__section {
+    background: var(--color-bg-card);
+    border-radius: var(--radius-base);
+    padding: var(--spacing-base);
+    margin-top: var(--spacing-sm);
+  }
+
+  &__section-title {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+    display: block;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    padding: var(--spacing-sm) 0;
+    border-top: 1rpx solid var(--color-border);
+  }
+
+  &__item-name {
+    flex: 1;
+    font-size: var(--font-size-base);
+  }
+
+  &__item-qty {
+    margin: 0 var(--spacing-base);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-tertiary);
+  }
+
+  &__item-points {
+    font-size: var(--font-size-base);
+    color: var(--color-primary);
+  }
+
+  &__empty {
+    display: flex;
+    justify-content: center;
+    padding: var(--spacing-xl);
+    color: var(--color-text-tertiary);
+    font-size: var(--font-size-base);
+  }
+}

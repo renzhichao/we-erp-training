@@ -1,0 +1,26 @@
+{
+  "name": "miniprogram",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:weapp": "taro build --type weapp",
+    "dev:weapp": "taro build --type weapp --watch"
+  },
+  "dependencies": {
+    "@tarojs/components": "3.6.x",
+    "@tarojs/runtime": "3.6.x",
+    "@tarojs/taro": "3.6.x",
+    "@tarojs/react": "3.6.x",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "zustand": "^4.x"
+  },
+  "devDependencies": {
+    "@tarojs/cli": "3.6.x",
+    "@tarojs/mini-runner": "3.6.x",
+    "@tarojs/webpack-runner": "3.6.x",
+    "@types/react": "^18.2.x",
+    "typescript": "^5.x",
+    "sass": "^1.x"
+  }
+}

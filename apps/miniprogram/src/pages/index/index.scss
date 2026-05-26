@@ -1,0 +1,135 @@
+.index {
+  height: 100vh;
+
+  &__header {
+    padding: var(--spacing-lg) var(--spacing-base) 0;
+  }
+
+  &__greeting {
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
+
+  &__points-card {
+    margin: var(--spacing-base);
+    padding: var(--spacing-lg);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    border-radius: var(--radius-lg);
+    color: #fff;
+  }
+
+  &__points-label {
+    font-size: var(--font-size-sm);
+    opacity: 0.9;
+  }
+
+  &__points-value {
+    display: flex;
+    align-items: baseline;
+    margin-top: var(--spacing-sm);
+  }
+
+  &__points-number {
+    font-size: 80rpx;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  &__points-unit {
+    font-size: var(--font-size-lg);
+    margin-left: var(--spacing-xs);
+    opacity: 0.9;
+  }
+
+  &__actions {
+    display: flex;
+    margin: var(--spacing-base);
+    background: var(--color-bg-card);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg) 0;
+  }
+
+  &__action-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__action-icon {
+    font-size: 48rpx;
+    margin-bottom: var(--spacing-xs);
+  }
+
+  &__action-text {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+  }
+
+  &__section {
+    margin: 0 var(--spacing-base) var(--spacing-base);
+    background: var(--color-bg-card);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-base);
+  }
+
+  &__section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  &__section-title {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+  }
+
+  &__section-more {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-tertiary);
+  }
+
+  &__order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-sm) 0;
+    border-top: 1rpx solid var(--color-border);
+  }
+
+  &__order-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__order-no {
+    font-size: var(--font-size-base);
+    color: var(--color-text-primary);
+  }
+
+  &__order-date {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-tertiary);
+    margin-top: 4rpx;
+  }
+
+  &__order-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  &__order-amount {
+    font-size: var(--font-size-base);
+    color: var(--color-primary);
+    font-weight: 500;
+  }
+
+  &__order-status {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-tertiary);
+    margin-top: 4rpx;
+  }
+}
