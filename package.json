@@ -1,27 +1,33 @@
 {
   "name": "we-erp",
   "version": "1.0.0",
-  "description": "ERP 系统重构项目。",
-  "main": "index.js",
-  "directories": {
-    "doc": "docs"
-  },
+  "private": true,
+  "description": "Jewelry industry ERP system rebuild",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "pnpm --filter=server dev & pnpm --filter=web dev",
+    "dev:server": "pnpm --filter=server dev",
+    "dev:web": "pnpm --filter=web dev",
+    "build": "pnpm --filter=server build && pnpm --filter=web build",
+    "build:server": "pnpm --filter=server build",
+    "build:web": "pnpm --filter=web build",
+    "lint": "eslint . --ext .ts,.tsx",
+    "lint:fix": "eslint . --ext .ts,.tsx --fix",
+    "format": "prettier --write \"**/*.{ts,tsx,json,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,json,md}\"",
+    "typecheck": "pnpm -r --parallel run typecheck"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/renzhichao/we-ERP.git"
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "eslint": "^8.57.1",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-import": "^2.29.1",
+    "prettier": "^3.3.3",
+    "typescript": "^5.5.4"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/renzhichao/we-ERP/issues"
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
   },
-  "homepage": "https://github.com/renzhichao/we-ERP#readme",
-  "dependencies": {
-    "playwright": "^1.60.0"
-  }
+  "packageManager": "pnpm@9.15.4"
 }

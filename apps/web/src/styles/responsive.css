@@ -1,0 +1,118 @@
+/* Mobile-first responsive styles */
+
+@media (max-width: 767px) {
+  .responsive-content {
+    margin: 12px !important;
+    padding: 12px !important;
+  }
+
+  .responsive-header {
+    padding: 0 12px !important;
+  }
+
+  .responsive-filter-bar {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .responsive-filter-bar .ant-select,
+  .responsive-filter-bar .ant-input-search {
+    width: 100% !important;
+  }
+
+  .responsive-table-card .ant-card-body {
+    padding: 8px;
+  }
+
+  .responsive-table-card .ant-table {
+    font-size: 12px;
+  }
+
+  .responsive-form-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .responsive-modal {
+    max-width: 100vw !important;
+    margin: 0 !important;
+    top: 0 !important;
+  }
+
+  .responsive-modal .ant-modal-content {
+    min-height: 100vh;
+    border-radius: 0;
+  }
+
+  .responsive-extra-buttons .ant-btn {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+
+  .responsive-steps .ant-steps-item-title {
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .responsive-content {
+    margin: 16px !important;
+    padding: 16px !important;
+  }
+
+  .responsive-filter-bar {
+    gap: 8px;
+  }
+
+  .responsive-form-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (min-width: 992px) {
+  .responsive-content {
+    margin: 24px;
+    padding: 24px;
+  }
+
+  .responsive-form-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1200px;
+  }
+}
+
+/* Shared utilities */
+.text-right {
+  text-align: right;
+}
+
+.font-semibold {
+  font-weight: 600;
+}
+
+.hide-on-mobile {
+  display: initial;
+}
+
+.show-on-mobile {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .hide-on-mobile {
+    display: none !important;
+  }
+
+  .show-on-mobile {
+    display: initial !important;
+  }
+
+  .responsive-table-card .ant-table-thead > tr > th,
+  .responsive-table-card .ant-table-tbody > tr > td {
+    padding: 6px 8px !important;
+  }
+}

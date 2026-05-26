@@ -1,0 +1,640 @@
+{
+  "title": "示例珠宝公司ERP系统",
+  "bodyText": "   航 源 珠 宝 ERP 系 统\t\n\t销售报表\t  \t\t关闭标签\t  \t\t切换组织\t  \t\t修改密码\t  \t\t查看帮助\t  \t\t退出\t  \n\n今天日期： 2026-05-24                                           \n\t\n操作员： 崔总     当前组织:  \n\t\nCopyRight 2016 All Right Reserved @HY QQ:9224428\n \n系统菜单\n \n系统管理\n角色管理\n权限管理\n用户管理\n日志管理\n \n基础设置\n \n采购管理\n \n出库管理\n \n库存管理\n \n财务管理\n \n统计报表\n首页\n ",
+  "links": [
+    {
+      "text": "销售报表",
+      "href": "",
+      "onclick": "LoadH52()"
+    },
+    {
+      "text": "关闭标签",
+      "href": "",
+      "onclick": "closeTab()"
+    },
+    {
+      "text": "切换组织",
+      "href": "",
+      "onclick": "addTab('2','切换组织','../web/Change_ORG.php')"
+    },
+    {
+      "text": "修改密码",
+      "href": "",
+      "onclick": "addTab('4','修改密码','../web/modifypassword.php')"
+    },
+    {
+      "text": "查看帮助",
+      "href": "",
+      "onclick": "help()"
+    },
+    {
+      "text": "退出",
+      "href": "",
+      "onclick": "exits(37)"
+    },
+    {
+      "text": "角色管理",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "权限管理",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "用户管理",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "日志管理",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "图片上传",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "分类维护",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "款式维护",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "客商维护",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "配置管理",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "标签管理",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "采购单",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "入库单",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "销售开单",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "事务发料单",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "借出归还单",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "客户需求单",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "饰品改款单",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "处置单",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "兑换记录",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "兑换管理",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "电子保单",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "绑定手机",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "库存维护",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "库存明细",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "盘点单",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "费用输入",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "费用审核",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "费用查询",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "应收管理",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "费用报表",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "收付列表",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "应付管理",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "已收统计",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "事务出库报表",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "销售明细报表",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "在库明细报表",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "月销售统计报表",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "销售分类统计报表",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "会员管理表",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "流转记录",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "销售礼品报表",
+      "href": "#",
+      "onclick": ""
+    },
+    {
+      "text": "首页",
+      "href": "#",
+      "onclick": "return false;"
+    }
+  ],
+  "allElements": [
+    {
+      "tag": "A",
+      "text": "销售报表",
+      "href": "",
+      "onclick": "LoadH52()",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "关闭标签",
+      "href": "",
+      "onclick": "closeTab()",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "切换组织",
+      "href": "",
+      "onclick": "addTab('2','切换组织','../web/Change_ORG.php')",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "修改密码",
+      "href": "",
+      "onclick": "addTab('4','修改密码','../web/modifypassword.php')",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "查看帮助",
+      "href": "",
+      "onclick": "help()",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "退出",
+      "href": "",
+      "onclick": "exits(37)",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "角色管理",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "权限管理",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "用户管理",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "日志管理",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "图片上传",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "分类维护",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "款式维护",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "客商维护",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "配置管理",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "标签管理",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "采购单",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "入库单",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "销售开单",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "事务发料单",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "借出归还单",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "客户需求单",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "饰品改款单",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "处置单",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "兑换记录",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "兑换管理",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "电子保单",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "绑定手机",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "库存维护",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "库存明细",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "盘点单",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "费用输入",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "费用审核",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "费用查询",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "应收管理",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "费用报表",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "收付列表",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "应付管理",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "已收统计",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "事务出库报表",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "销售明细报表",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "在库明细报表",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "月销售统计报表",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "销售分类统计报表",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "会员管理表",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "流转记录",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "销售礼品报表",
+      "href": "#",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "",
+      "href": "",
+      "onclick": "return false;",
+      "name": "",
+      "id": ""
+    },
+    {
+      "tag": "A",
+      "text": "首页",
+      "href": "#",
+      "onclick": "return false;",
+      "name": "",
+      "id": ""
+    }
+  ]
+}

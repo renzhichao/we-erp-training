@@ -1,0 +1,21 @@
+{
+  "title": "我的桌面",
+  "bodyText": "2 天 内 即 将 发 货 列 表\n销售单号\t销售时间\t销售人员\t客户姓名\t预计发货时间\t备注\t件数\t销售金额\t收款金额\t状态",
+  "links": [
+    {
+      "text": "2 天 内 即 将 发 货 列 表",
+      "href": "admin_start.php",
+      "onclick": ""
+    }
+  ],
+  "allElements": [
+    {
+      "tag": "A",
+      "text": "2 天 内 即 将 发 货 列 表",
+      "href": "admin_start.php",
+      "onclick": "",
+      "name": "",
+      "id": ""
+    }
+  ]
+}
