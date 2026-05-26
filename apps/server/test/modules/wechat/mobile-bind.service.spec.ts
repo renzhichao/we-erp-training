@@ -74,24 +74,23 @@ describe('MobileBindService', () => {
   describe('sendSmsCode', () => {
     it('should send SMS code successfully', async () => {
       const dto: SendSmsDto = { phone: '13800000000' };
-      const expectedCode = '123456';
 
       redis.get.mockResolvedValue(null);
       redis.set.mockResolvedValue('OK');
       configRepo.findOne.mockResolvedValue({ value: 'true' });
-
-      jest.spyOn(Math, 'floor').mockReturnValue(1);
-      jest.spyOn(Math, 'random').mockReturnValue(0.123456);
 
       const result = await service.sendSmsCode(dto);
 
       expect(result.message).toBe('验证码已发送');
       expect(redis.set).toHaveBeenCalledWith(
         'sms:code:13800000000',
-        expect.stringMatching(/^\d{6}$/),
+        expect.any(String),
         'EX',
         300,
       );
+      expect(redis.set).toHaveBeenCalledTimes(1);
+      const storedCode = redis.set.mock.calls[0][1];
+      expect(storedCode).toMatch(/^\d{6}$/);
     });
 
     it('should throw BadRequestException when code sent too recently', async () => {
@@ -143,12 +142,10 @@ describe('MobileBindService', () => {
 
       await service.sendSmsCode(dto);
 
-      expect(redis.set).toHaveBeenCalledWith(
-        expect.any(String),
-        expect.stringMatching(/^\d{6}$/),
-        'EX',
-        300,
-      );
+      const code = redis.set.mock.calls[0][1];
+      expect(code).toMatch(/^\d{6}$/);
+      expect(parseInt(code)).toBeGreaterThanOrEqual(100000);
+      expect(parseInt(code)).toBeLessThanOrEqual(999999);
     });
   });
 
@@ -236,9 +233,7 @@ describe('MobileBindService', () => {
       const dto: BindPhoneDto = { phone: '13800000000', code: '123456' };
 
       redis.get.mockResolvedValue('123456');
-      bindRepo.findOne
-        .mockResolvedValueOnce(mockBind)
-        .mockResolvedValue(null);
+      bindRepo.findOne.mockResolvedValue(mockBind);
 
       await expect(service.bindPhone('openid-1', dto)).rejects.toThrow(
         ConflictException,
@@ -250,11 +245,19 @@ describe('MobileBindService', () => {
 
     it('should throw ConflictException when openid already bound', async () => {
       const dto: BindPhoneDto = { phone: '13800000000', code: '123456' };
+      const mockBindWithDiffPhone = { ...mockBind, phone: '13800000000', openid: 'openid-1' };
 
       redis.get.mockResolvedValue('123456');
       bindRepo.findOne
-        .mockResolvedValueOnce(null)
-        .mockResolvedValueOnce(mockBind);
+        .mockImplementation((options: any) => {
+          if (options.where.phone === '13800000000' && options.where.openid === 'openid-1') {
+            return Promise.resolve(null);
+          }
+          if (options.where.openid === 'openid-1') {
+            return Promise.resolve(mockBindWithDiffPhone);
+          }
+          return Promise.resolve(null);
+        });
 
       await expect(service.bindPhone('openid-1', dto)).rejects.toThrow(
         ConflictException,

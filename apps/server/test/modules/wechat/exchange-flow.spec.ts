@@ -161,6 +161,7 @@ describe('Exchange Flow Integration Test (earn → redeem → expire)', () => {
         ...mockExchange,
         items: [],
       });
+      dataSource.query.mockResolvedValue([]);
       mockQb.getOne.mockResolvedValue(mockVendor);
 
       const dto: CreateExchangeDto = {
@@ -210,6 +211,7 @@ describe('Exchange Flow Integration Test (earn → redeem → expire)', () => {
         ...mockExchange,
         items: [],
       });
+      dataSource.query.mockResolvedValue([]);
       mockQb.getOne.mockResolvedValue(mockVendor);
 
       const dto: CreateExchangeDto = {
@@ -256,6 +258,7 @@ describe('Exchange Flow Integration Test (earn → redeem → expire)', () => {
         ...mockExchange,
         items: [],
       });
+      dataSource.query.mockResolvedValue([]);
       mockQb.getOne.mockResolvedValue(mockVendor);
       pointEventRepo.createQueryBuilder.mockReturnValue(mockQueryBuilder as any);
 

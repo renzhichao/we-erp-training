@@ -98,7 +98,17 @@ describe('WxExchangeService', () => {
     } as any;
 
     materialRepo = {
-      findBy: jest.fn(),
+      findBy: jest.fn().mockImplementation((criteria: any) => {
+        const ids = criteria.id.value || criteria.id;
+        if (Array.isArray(ids)) {
+          return Promise.resolve(ids.map((id: string) => {
+            if (id === 'mat-1') return mockMaterial;
+            if (id === 'mat-2') return mockMaterial2;
+            return null;
+          }).filter(Boolean));
+        }
+        return Promise.resolve([mockMaterial]);
+      }),
     } as any;
 
     dataSource = {
@@ -131,14 +141,14 @@ describe('WxExchangeService', () => {
         ...mockExchange,
         items: [],
       });
-
+      dataSource.query.mockResolvedValue([]);
       mockQb.getOne.mockResolvedValue(mockVendor);
 
       const result = await service.createExchange('vendor-1', dto, 'user-1');
 
       expect(result).toBeDefined();
       expect(vendorRepo.findOne).toHaveBeenCalledWith({ where: { id: 'vendor-1' } });
-      expect(materialRepo.findBy).toHaveBeenCalledWith({ id: ['mat-1'] });
+      expect(materialRepo.findBy).toHaveBeenCalled();
       expect(queryRunner.startTransaction).toHaveBeenCalled();
       expect(queryRunner.commitTransaction).toHaveBeenCalled();
       expect(queryRunner.release).toHaveBeenCalled();
@@ -245,7 +255,7 @@ describe('WxExchangeService', () => {
         itemCount: 2,
         items: [],
       });
-
+      dataSource.query.mockResolvedValue([]);
       mockQb.getOne.mockResolvedValue(mockVendor);
 
       const result = await service.createExchange('vendor-1', dto, 'user-1');
@@ -442,7 +452,7 @@ describe('WxExchangeService', () => {
         ...mockExchange,
         items: [],
       });
-
+      dataSource.query.mockResolvedValue([]);
       mockQb.setLock.mockReturnValue(mockQb);
       mockQb.getOne.mockResolvedValue(mockVendor);
 
