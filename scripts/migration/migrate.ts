@@ -1,6 +1,8 @@
 import { DataSource } from 'typeorm';
 import { MigrationFramework } from './migration-framework';
 import { migrateBaseData } from './steps/01-base';
+import { migrateInventory } from './steps/02-inventory';
+import { migrateOrders } from './steps/03-orders';
 
 interface MigrationOptions {
   step?: string;
@@ -89,11 +91,19 @@ async function executeStep(
       break;
 
     case '02-inventory':
-      console.log('⏭ Step 02-inventory not implemented yet');
+      const inventoryData = {
+        materials: [],
+      };
+      await migrateInventory(dataSource, framework, inventoryData);
       break;
 
     case '03-orders':
-      console.log('⏭ Step 03-orders not implemented yet');
+      const orderData = {
+        purchaseOrders: [],
+        inboundOrders: [],
+        sales: [],
+      };
+      await migrateOrders(dataSource, framework, orderData);
       break;
 
     case '04-validate':
