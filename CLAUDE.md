@@ -9,104 +9,90 @@ Jewelry industry ERP system (珠宝行业 ERP 系统重构) — a rebuild of a 2
 ## Development Commands
 
 ```bash
-# Install dependencies (requires Node >=20, pnpm >=9)
+# Install (requires Node >=20, pnpm >=9)
 pnpm install
 
-# Run both server and web in parallel
-pnpm dev
-
-# Run individually
-pnpm dev:server          # NestJS on :3000 with --watch
+# Dev servers (both at once, or individually)
+pnpm dev                 # server (:3000) + web (:5173) in parallel
+pnpm dev:server          # NestJS --watch on :3000
 pnpm dev:web             # Vite on :5173, proxies /api → :3000
 
 # Build
-pnpm build               # builds both
-pnpm build:server        # nest build
-pnpm build:web           # tsc + vite build
+pnpm build               # both
+pnpm build:server        # nest build → dist/
+pnpm build:web           # tsc -b && vite build
 
-# Type checking
-pnpm typecheck           # runs tsc --noEmit in all packages
-
-# Linting & formatting
+# Quality
+pnpm typecheck           # tsc --noEmit in all workspace packages
 pnpm lint                # eslint . --ext .ts,.tsx
-pnpm lint:fix            # eslint with --fix
+pnpm lint:fix            # eslint --fix
 pnpm format              # prettier --write
 pnpm format:check        # prettier --check
 
-# Database migrations (run from apps/server/)
-cd apps/server
-pnpm migration:run       # run pending migrations
-pnpm migration:revert    # revert last migration
-pnpm migration:create src/migrations/MigrationName  # create new migration
-pnpm seed:run            # run seed scripts
-
 # Tests (run from apps/server/)
 cd apps/server
-pnpm test                # jest (unit + spec files in src/)
+pnpm test                # jest — matches *.spec.ts in src/ and test/
 pnpm test:watch          # jest --watch
-pnpm test:cov            # jest --coverage
-# E2E tests live in test/e2e/, regression in test/regression/
+pnpm test:cov            # jest --coverage (excludes *.module.ts, main.ts)
 
-# Docker (local infrastructure)
-docker-compose -f docker/docker-compose.dev.yml up   # PostgreSQL, Redis, MinIO
+# Database (run from apps/server/)
+cd apps/server
+pnpm migration:run                                # run pending migrations
+pnpm migration:revert                              # revert last migration
+pnpm migration:create src/migrations/MigrationName # create new (numbered 001-xxx)
+
+# Infrastructure
+docker-compose -f docker/docker-compose.dev.yml up  # PostgreSQL 16, Redis, MinIO
 ```
 
 ## Architecture
 
-pnpm workspace monorepo with three apps:
+pnpm workspace monorepo (`apps/*`, `packages/*`):
 
-- **`apps/server/`** — NestJS 10 backend (CommonJS, decorators). Path alias `@/*` → `src/*`.
-- **`apps/web/`** — React 18 + Vite + Ant Design 5 frontend. Path alias `@/*` → `src/*`.
-- **`apps/miniprogram/`** — Taro WeChat mini-program (Phase 3).
-- **`packages/shared/`** — Shared TypeScript types (`@we-erp/shared`).
+- **`apps/server/`** — NestJS 10 backend. CommonJS, decorators, path alias `@/*` → `src/*`.
+- **`apps/web/``** — React 18 + Vite + Ant Design 5. ESM, path alias `@/*` → `src/*`.
+- **`apps/miniprogram/`** — Taro WeChat mini-program (Phase 3, not yet active).
+- **`packages/shared/`** — `@we-erp/shared` (currently empty, wired for future shared types).
 
 ### Backend (`apps/server/src/`)
 
+Modules: `auth`, `system`, `base`, `purchase`, `inventory`, `sale`, `outbound`, `finance`, `report`, `dashboard`, `upload`, `wechat`. Each module is self-contained with its own controller/service/dto/entities.
+
+**Key conventions:**
+- **Entities**: TypeORM + PostgreSQL 16. UUIDs, soft deletes, auto timestamps. Auto-loaded from `modules/**/*.entity{.ts,.js}`. 25 migrations numbered `001-xxx.ts`.
+- **DTOs**: `class-validator` decorators (`@IsString()`, `@IsUUID('4')`, etc.) in per-module `dto/` directories.
+- **Auth**: JWT access (15m) + refresh (7d). Passport-jwt with Redis token blacklist. RBAC: user → roles → permissions.
+- **Guards**: `JwtAuthGuard` (auth), `PermissionsGuard` (authorization). `@Public()` skips auth, `@RequirePermissions('code')` declares required perms.
+- **Custom decorators**: `@CurrentUser()` extracts user from AsyncLocalStorage-based request context.
+- **Response format**: `TransformInterceptor` wraps all responses as `{ code, message, data }`. Paginated responses auto-extract page/pageSize.
+- **Events**: `@nestjs/event-emitter` for domain events. Redis (ioredis) for caching/permissions. BullMQ for queues.
+- **Config**: `config/database.config.ts`, `config/data-source.ts` (TypeORM CLI). Env vars via `@nestjs/config`.
+
+**File naming**: kebab-case files, PascalCase classes. Module structure:
 ```
-modules/
-  auth/          # JWT login/logout/refresh (passport-jwt)
-  system/        # Users, roles, permissions, organizations, audit logs
-  base/          # Categories, styles, vendors, warehouses, configs
-  purchase/      # Purchase orders, inbound
-  inventory/     # Materials (饰品), stock checks
-  sale/          # Sales orders, point events
-  outbound/      # Lend, modify, dispose operations
-  finance/       # Charges, receivables, payables, transactions
-  report/        # Business reports
-  dashboard/     # Dashboard statistics
-  upload/        # File upload (S3/MinIO via @aws-sdk)
-  wechat/        # WeChat integration
-config/          # database.config.ts, data-source.ts, wechat.config.ts
-common/          # Guards, filters, interceptors, decorators, redis, events
-migrations/      # 24 TypeORM migrations (numbered 001-xxx.ts)
+modules/{name}/
+  {name}.module.ts
+  {feature}/{feature}.controller.ts
+  {feature}/{feature}.service.ts
+  {feature}/dto/
+  entities/
 ```
 
-**Database**: TypeORM + PostgreSQL 16. Entities auto-loaded from `modules/**/*.entity{.ts,.js}`. UUIDs, soft deletes, JSONB fields. Migrations run via TypeORM CLI against `src/config/data-source.ts`.
-
-**Auth flow**: JWT access token (15m) + refresh token (7d). `bcrypt` password hashing. RBAC: user → roles → permissions. Guards check permission codes.
-
-**Other infrastructure**: Redis (ioredis) for caching/sessions, BullMQ for queues, MinIO/S3 for file storage, EventEmitter for domain events.
+**Permission codes**: `module:action:resource` pattern (e.g., `purchase:order:view`). Cached in Redis per user. Super admin role bypasses all checks.
 
 ### Frontend (`apps/web/src/`)
 
-```
-pages/           # One directory per backend module (login, dashboard, purchase, sale, etc.)
-layouts/         # BasicLayout with sidebar navigation
-router/          # React Router 6, route guards with permission checking
-services/        # axios instance (request.ts) with auto token refresh + queue
-stores/          # Zustand stores (authStore manages token + permissions)
-components/      # Shared UI components
-hooks/           # Custom hooks
-types/           # TypeScript type definitions
-```
-
-**Auth state**: Zustand `authStore` holds token, user profile, permission codes. `hasPermission(code)` / `hasAnyPermission(codes[])` for UI gating. Token refresh uses a request queue to avoid duplicate refresh calls.
-
-**API proxy**: Vite dev server proxies `/api` → `http://localhost:3000`. API prefix is `/api/v1`.
+**Key conventions:**
+- **Router**: React Router 6 via `createBrowserRouter`. Routes in `router/routes.tsx` with `meta.permission` for route-level gating. `AuthGuard` handles auth checks and profile loading.
+- **State**: Zustand stores. `stores/authStore.ts` manages tokens, user profile, permissions (`hasPermission(code)`, `hasAnyPermission(codes[])`). Super admin bypasses all permission checks.
+- **API layer**: `services/request.ts` configures Axios with auto token refresh and request queue. Domain service files export plain functions (e.g., `export function login(...)`).
+- **Layout**: `layouts/BasicLayout` with collapsible sidebar, dynamic menu, breadcrumbs, responsive mobile drawer.
+- **Pages**: One directory per module. List/CRUD pages use Ant Design Table + Modal forms with permission-based action buttons.
+- **API prefix**: Vite dev proxy sends `/api` → `:3000`. API prefix is `/api/v1`.
 
 ### Environment
 
-Copy `.env.example` to `.env` (or `.env.local` for local overrides). Key variables: `DATABASE_*`, `REDIS_*`, `JWT_SECRET`, `S3_*`, `BACKEND_PORT`, `API_PREFIX`.
+Copy `.env.example` to `.env`. Key vars: `DB_*`, `REDIS_*`, `JWT_SECRET`, `S3_*`, `PORT` (default 3000), `VITE_API_BASE_URL`.
 
 ### Key Domain Concepts
 

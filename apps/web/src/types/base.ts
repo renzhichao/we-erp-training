@@ -47,10 +47,12 @@ export interface Config {
   groupName: string;
   type: string;
   label: string;
-  description?: string;
   options?: Record<string, any>;
   sortOrder: number;
+  remark?: string;
+  status: string;
   createdAt: string;
+  updatedAt: string;
 }
 
 export interface Warehouse {

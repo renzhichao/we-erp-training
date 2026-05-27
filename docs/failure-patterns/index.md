@@ -1,7 +1,7 @@
 # Failure Patterns - WE-ERP
 
 **更新日期**: 2026-05-27
-**基于**: 2026-05-26 ~ 05-27 修复记录
+**基于**: 2026-05-26 ~ 05-27 修复记录（FP-08 更新于 2026-05-27）
 
 本文档记录开发过程中遇到的典型故障模式，帮助识别和避免同类问题。
 
@@ -270,3 +270,48 @@ async loadConfigs() {
 | seed 执行报错 | ON CONFLICT 处理? | FP-05 |
 | Token 刷新 401 | window 全局变量? | FP-06 |
 | 启动报表不存在 | OnModuleInit try/catch? | FP-07 |
+| 配置页全部为空 | seed 与前端 group_name 一致? | FP-08 |
+
+---
+
+## FP-08: Seed 数据与前端枚举值不匹配
+
+**严重度**: 高（核心功能完全不可用）
+**触发场景**: Seed 数据中分组名/枚举值与前端硬编码的 key 不一致时
+
+### 表现
+
+系统配置页面所有 tab 显示"暂无配置项"，API 返回空数组。数据库有数据但前端查不到。
+
+### 根因
+
+Seed 脚本中的 `group_name` 使用简短命名（`company`、`business`、`finance`、`system`），前端 tabs 使用语义化命名（`company_info`、`business_rules`、`finance_settings`、`system_params`）。前后端各自定义了分组名，没有任何共享常量或校验机制，导致 API `GET /configs/group/:groupName` 查不到匹配数据。
+
+```typescript
+// Seed (后端): group_name = 'company'
+{ key: 'company_name', value: '示例珠宝公司', group_name: 'company', ... }
+
+// Frontend: 查询 group = 'company_info'
+const CONFIG_GROUPS = [
+  { key: 'company_info', label: '公司信息' },  // 与 seed 不匹配!
+  ...
+];
+// API 调用: GET /configs/group/company_info → 空数组
+```
+
+此外前端 select 类型配置项的 options 渲染也有 bug——seed 存储为 `{ choices: [{label, value}] }` 但前端用 `Object.entries()` 遍历，导致下拉框无法正确渲染。
+
+### 修复记录
+
+- Seed `group_name` 全部对齐前端 tab key
+- 补充 `print_templates` 和 `label_settings` 两个分组的 seed 数据
+- 新增 migration `026` 更新数据库中已有数据的 group_name
+- 重写配置页面，增加 Table + Drawer CRUD 能力
+- 修复 select 类型从 `options.choices` 读取选项
+
+### 预防
+
+1. **规则**: 前后端共享的枚举值/常量必须定义在 `packages/shared` 中，禁止各自硬编码
+2. **规则**: Seed 数据的分组名、枚举值等 key 必须与前端使用完全一致的字符串
+3. **检测**: 在 seed 脚本中添加校验，确认所有 group_name 与前端 CONFIG_GROUPS 有对应关系
+4. **测试**: 运行 seed 后立即调用 API 验证每个分组都能返回数据
