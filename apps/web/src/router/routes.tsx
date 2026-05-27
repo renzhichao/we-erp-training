@@ -101,9 +101,13 @@ const routeList: RouteConfig[] = [
       },
       {
         path: 'purchase',
-        element: <Navigate to="/purchase/orders" replace />,
+        element: <Outlet />,
         meta: { title: '采购管理', icon: <ShoppingCartOutlined /> },
         children: [
+          {
+            index: true,
+            element: <Navigate to="/purchase/orders" replace />,
+          },
           {
             path: 'orders',
             element: <PurchaseOrderListPage />,
@@ -118,9 +122,13 @@ const routeList: RouteConfig[] = [
       },
       {
         path: 'inventory',
-        element: <Navigate to="/inventory/materials" replace />,
+        element: <Outlet />,
         meta: { title: '库存管理', icon: <DatabaseOutlined /> },
         children: [
+          {
+            index: true,
+            element: <Navigate to="/inventory/materials" replace />,
+          },
           {
             path: 'materials',
             element: <MaterialListPage />,
@@ -135,9 +143,13 @@ const routeList: RouteConfig[] = [
       },
       {
         path: 'sale',
-        element: <Navigate to="/sale/orders" replace />,
+        element: <Outlet />,
         meta: { title: '销售管理', icon: <DollarOutlined /> },
         children: [
+          {
+            index: true,
+            element: <Navigate to="/sale/orders" replace />,
+          },
           {
             path: 'orders',
             element: <SaleOrderListPage />,
@@ -147,9 +159,13 @@ const routeList: RouteConfig[] = [
       },
       {
         path: 'finance',
-        element: <Navigate to="/finance/charges" replace />,
+        element: <Outlet />,
         meta: { title: '财务管理', icon: <BankOutlined /> },
         children: [
+          {
+            index: true,
+            element: <Navigate to="/finance/charges" replace />,
+          },
           {
             path: 'charges',
             element: <FinanceCharges />,
@@ -174,9 +190,13 @@ const routeList: RouteConfig[] = [
       },
       {
         path: 'outbound',
-        element: <Navigate to="/outbound/lend" replace />,
+        element: <Outlet />,
         meta: { title: '出库管理', icon: <ExportOutlined /> },
         children: [
+          {
+            index: true,
+            element: <Navigate to="/outbound/lend" replace />,
+          },
           {
             path: 'lend',
             element: <OutboundLend />,
@@ -196,9 +216,13 @@ const routeList: RouteConfig[] = [
       },
       {
         path: 'report',
-        element: <Navigate to="/report/sales-detail" replace />,
+        element: <Outlet />,
         meta: { title: '统计报表', icon: <BarChartOutlined /> },
         children: [
+          {
+            index: true,
+            element: <Navigate to="/report/sales-detail" replace />,
+          },
           {
             path: 'sales-detail',
             element: <ReportSalesDetail />,
