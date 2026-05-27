@@ -20,6 +20,12 @@ import { Migration1700000000016 } from '../migrations/016-sales';
 import { Migration1700000000017 } from '../migrations/017-point-events';
 import { Migration1700000000019 } from '../migrations/019-finance-outbound';
 import { Migration1700000000020 } from '../migrations/020-finance-seeds';
+import { Migration1700000000021 } from '../migrations/021-labels';
+import { Migration1700000000022 } from '../migrations/022-wechat';
+import { Migration1700000000023 } from '../migrations/023-wechat-config-seeds';
+import { Migration1700000000024 } from '../migrations/024-migration-framework';
+import { FixColumnNaming025 } from '../migrations/025-fix-column-naming';
+import { FixConfigGroupNames026 } from '../migrations/026-fix-config-group-names';
 
 const migrations = [
   Migration1700000000001,
@@ -41,6 +47,12 @@ const migrations = [
   Migration1700000000017,
   Migration1700000000019,
   Migration1700000000020,
+  Migration1700000000021,
+  Migration1700000000022,
+  Migration1700000000023,
+  Migration1700000000024,
+  FixColumnNaming025,
+  FixConfigGroupNames026,
 ];
 
 export const getDatabaseConfig = (
