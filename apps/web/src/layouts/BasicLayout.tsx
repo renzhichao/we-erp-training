@@ -35,7 +35,7 @@ function extractMenuItems(routeList: RouteConfig[], parentPath = ''): MenuItem[]
       ? route.path
       : parentPath
         ? `${parentPath}/${route.path}`
-        : route.path;
+        : `/${route.path}`;
 
     if (route.children && route.children.some((c) => !c.meta?.hideInMenu)) {
       const childItems = extractMenuItems(route.children, fullPath);
