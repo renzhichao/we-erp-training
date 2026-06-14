@@ -1,0 +1,23 @@
+# WeChat Crawler POC - Python Dependencies
+# Install: pip install -r requirements.txt
+
+# Core UI Automation
+uiautomation2==0.3.3  # Windows UI automation
+
+# Image Processing (optional, for fallback)
+Pillow==10.0.0
+opencv-python==4.8.0.76
+
+# OCR (optional, for text extraction)
+# easyocr==1.7.0  # Uncomment if needed
+# pytesseract==0.3.10  # Uncomment if needed
+
+# HTTP Requests
+requests==2.31.0
+
+# Utilities
+python-dotenv==1.0.0
+colorama==0.4.6  # Colored console output
+
+# Progress bars
+tqdm==4.66.1
