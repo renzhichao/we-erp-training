@@ -199,7 +199,7 @@ export class AuthService {
     // Verify user still exists and is active
     const user = await this.userRepo.findOne({
       where: { id: decoded.sub, status: 'active' },
-      relations: ['roles'],
+      relations: ['roles', 'roles.permissions'],
     });
     if (!user) {
       throw new UnauthorizedException({
@@ -216,6 +216,9 @@ export class AuthService {
       role: primaryRole?.code ?? '',
     };
     const accessToken = this.generateAccessToken(payload);
+
+    // 写入权限缓存（避免 access token 15m 过期后 guard 读到空缓存导致 40302）
+    await this.loadUserPermissions(user.id);
 
     return { accessToken };
   }
