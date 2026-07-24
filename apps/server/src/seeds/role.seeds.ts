@@ -51,3 +51,61 @@ export async function seedRoles(queryRunner: QueryRunner): Promise<void> {
 
   console.log(`  Seeded ${roles.length} roles`);
 }
+
+export async function seedRolePermissions(queryRunner: QueryRunner): Promise<void> {
+  const matrix: Record<string, string[]> = {
+    warehouse_keeper: [
+      'base:warehouse:view',
+      'base:warehouse:create',
+      'base:warehouse:update',
+      'base:warehouse:delete',
+    ],
+    system_admin: [
+      'base:category:view',
+      'base:style:view',
+      'base:vendor:view',
+      'base:warehouse:view',
+      'base:warehouse:create',
+      'base:warehouse:update',
+      'base:warehouse:delete',
+      'base:config:view',
+    ],
+    purchaser: [
+      'base:warehouse:view',
+      'purchase:order:view',
+      'purchase:order:create',
+      'purchase:order:update',
+      'purchase:order:delete',
+      'inbound:order:view',
+    ],
+    salesperson: [
+      'sale:order:view',
+      'sale:order:create',
+      'sale:order:update',
+      'sale:order:delete',
+      'sale:payment:add',
+      'base:warehouse:view',
+    ],
+    finance_staff: [
+      'finance:charge:view',
+      'finance:receivable:view',
+      'finance:payable:view',
+      'finance:transaction:view',
+      'base:warehouse:view',
+    ],
+  };
+
+  for (const [roleCode, permissionCodes] of Object.entries(matrix)) {
+    for (const code of permissionCodes) {
+      await queryRunner.query(
+        `INSERT INTO role_permissions (role_id, permission_id)
+         SELECT r.id, p.id FROM roles r, permissions p
+         WHERE r.code = $1 AND p.code = $2
+         ON CONFLICT DO NOTHING`,
+        [roleCode, code],
+      );
+    }
+  }
+
+  console.log(`  Seeded role-permission matrix for ${Object.keys(matrix).length} roles`);
+}
