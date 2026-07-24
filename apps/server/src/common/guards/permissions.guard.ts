@@ -29,6 +29,11 @@ export class PermissionsGuard implements CanActivate {
       throw new ForbiddenException({ code: 40301, message: '未授权访问' });
     }
 
+    // super_admin 旁路（R11）：不依赖 Redis 可用性，直接放行
+    if (user.roleCode === 'super_admin') {
+      return true;
+    }
+
     const cacheKey = `user_permissions:${user.userId}`;
     const cached = await this.redis.get(cacheKey);
     let userPermissions: string[];
