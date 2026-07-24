@@ -47,6 +47,9 @@ const permissions: PermissionSeed[] = [
   { code: 'system:login-log:view', name: '查看登录日志', module: 'system', type: 'menu' },
   { code: 'system:login-log:export', name: '导出登录日志', module: 'system', type: 'button' },
 
+  // System - Permissions
+  { code: 'system:permission:view', name: '查看权限', module: 'system', type: 'menu' },
+
   // Base - Categories
   { code: 'base:category:view', name: '查看分类', module: 'base', type: 'menu' },
   { code: 'base:category:create', name: '创建分类', module: 'base', type: 'button' },
@@ -115,6 +118,9 @@ const permissions: PermissionSeed[] = [
   // Inventory - Stock log
   { code: 'inventory:stock-log:view', name: '查看库存日志', module: 'inventory', type: 'menu' },
   { code: 'inventory:stock-log:export', name: '导出库存日志', module: 'inventory', type: 'button' },
+
+  // Inventory - Check (盘点)
+  { code: 'inventory:check:view', name: '查看盘点', module: 'inventory', type: 'menu' },
 
   // Sale
   { code: 'sale:order:view', name: '查看销售单', module: 'sale', type: 'menu' },
