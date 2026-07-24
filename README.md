@@ -1,6 +1,31 @@
-# WE-ERP
+# WE-ERP（Spec Coding 培训版）
+
+> ⚠️ **培训用脱敏仓库** — 本仓库为 **国金证券 Spec Coding 培训** 专用，已对全部历史进行数据脱敏（客户名、IP、手机号均为占位符），与生产系统**无关**。
+> 不要在此仓库提交任何真实业务数据、真实凭证或内部主机信息。
 
 珠宝行业 ERP 系统重构项目，基于老系统「示例珠宝公司ERP系统」进行现代化重建。
+
+---
+
+## 🎓 培训说明
+
+本仓库用于 **Spec Coding 实操**：练习"先写规格（Spec），再从 Spec 生成/实现代码"的工作流。
+
+- **完整 commit 历史保留**（58 个 commit）—— 可对照查看 spec → commit → 演进全过程
+- **默认登录**：`admin / Admin@123`（仅 seed 种子密码，非真实凭证）
+- **练习题**：见 [Issues](../../issues) 标签区，按难度分级
+- **0→1 Vibe Coding 演练**：如需从零起手练习，请前往沙盒仓库 [`vibe-coding-sandbox`](https://github.com/renzhichao/vibe-coding-sandbox)
+
+### 快速开始
+
+```bash
+pnpm install
+pnpm dev          # server (:3000) + web (:5173)
+```
+
+详细命令见 [`CLAUDE.md`](CLAUDE.md)。
+
+---
 
 ## 背景
 
