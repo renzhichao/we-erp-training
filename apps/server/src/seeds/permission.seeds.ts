@@ -132,16 +132,25 @@ const permissions: PermissionSeed[] = [
   { code: 'finance:charge:update', name: '编辑费用', module: 'finance', type: 'button' },
   { code: 'finance:charge:delete', name: '删除费用', module: 'finance', type: 'button' },
   { code: 'finance:charge:export', name: '导出费用', module: 'finance', type: 'button' },
+  { code: 'finance:receivable:view', name: '应收查看', module: 'finance', type: 'menu' },
+  { code: 'finance:payable:view', name: '应付查看', module: 'finance', type: 'menu' },
+  { code: 'finance:transaction:view', name: '交易查看', module: 'finance', type: 'menu' },
+
+  // Outbound
+  { code: 'outbound:lend:view', name: '借出查看', module: 'outbound', type: 'menu' },
+  { code: 'outbound:modify:view', name: '改款查看', module: 'outbound', type: 'menu' },
+  { code: 'outbound:dispose:view', name: '处置查看', module: 'outbound', type: 'menu' },
 
   // Report
-  { code: 'report:sale:view', name: '查看销售报表', module: 'report', type: 'menu' },
-  { code: 'report:sale:export', name: '导出销售报表', module: 'report', type: 'button' },
   { code: 'report:purchase:view', name: '查看采购报表', module: 'report', type: 'menu' },
   { code: 'report:purchase:export', name: '导出采购报表', module: 'report', type: 'button' },
-  { code: 'report:inventory:view', name: '查看库存报表', module: 'report', type: 'menu' },
-  { code: 'report:inventory:export', name: '导出库存报表', module: 'report', type: 'button' },
-  { code: 'report:finance:view', name: '查看财务报表', module: 'report', type: 'menu' },
-  { code: 'report:finance:export', name: '导出财务报表', module: 'report', type: 'button' },
+  { code: 'report:sales-detail:view', name: '销售明细报表', module: 'report', type: 'menu' },
+  { code: 'report:sales-monthly:view', name: '月度销售报表', module: 'report', type: 'menu' },
+  { code: 'report:sales-category:view', name: '销售分类报表', module: 'report', type: 'menu' },
+  { code: 'report:inventory-summary:view', name: '库存汇总报表', module: 'report', type: 'menu' },
+  { code: 'report:flow-records:view', name: '流水记录报表', module: 'report', type: 'menu' },
+  { code: 'report:receivables-analysis:view', name: '应收分析报表', module: 'report', type: 'menu' },
+  { code: 'report:cashflow:view', name: '现金流报表', module: 'report', type: 'menu' },
 ];
 
 export async function seedPermissions(
