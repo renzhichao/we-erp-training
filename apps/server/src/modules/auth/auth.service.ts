@@ -69,7 +69,7 @@ export class AuthService {
     // Find user by username
     const user = await this.userRepo.findOne({
       where: { username: dto.username },
-      relations: ['roles'],
+      relations: ['roles', 'roles.permissions'],
     });
 
     if (!user) {
@@ -151,6 +151,9 @@ export class AuthService {
 
     // Store refresh token in Redis
     await this.storeRefreshToken(user.id, tokens.refreshToken);
+
+    // 写入权限缓存（三路径统一调用 loadUserPermissions）
+    await this.loadUserPermissions(user.id);
 
     return tokens;
   }
