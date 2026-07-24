@@ -259,6 +259,9 @@ export class AuthService {
       });
     }
 
+    // 写入权限缓存（三路径统一调用 loadUserPermissions）
+    await this.loadUserPermissions(user.id);
+
     // Collect all unique permission codes across all roles
     const permissionSet = new Set<string>();
     const permissionDetails: any[] = [];
@@ -386,5 +389,50 @@ export class AuthService {
     log.status = status;
     (log as any).failReason = failReason;
     await this.loginLogRepo.save(log);
+  }
+
+  /**
+   * 加载用户权限并写入 Redis 缓存。
+   * 三路径（login/getProfile/refreshToken）统一调用。
+   *
+   * 设计决策（R11）：super_admin 旁路由 PermissionsGuard 短路实现
+   * （if user.roleCode === 'super_admin' return true），本方法对
+   * super_admin 仍写入真实权限码（非 ['*'] 标记），便于审计与未来
+   * 移除旁路。guard 短路保证 super_admin 不依赖 Redis 可用性。
+   *
+   * @param userId 用户 ID
+   * @returns 权限码数组
+   */
+  private async loadUserPermissions(userId: string): Promise<string[]> {
+    const user = await this.userRepo.findOne({
+      where: { id: userId },
+      relations: ['roles', 'roles.permissions'],
+    });
+
+    if (!user) {
+      return [];
+    }
+
+    // 收集所有角色的权限码（去重）；super_admin 同样写入真实码（便于审计）
+    const permissionSet = new Set<string>();
+    for (const role of user.roles ?? []) {
+      for (const perm of role.permissions ?? []) {
+        permissionSet.add(perm.code);
+      }
+    }
+    const permissions = Array.from(permissionSet);
+
+    try {
+      await this.redis.set(
+        `user_permissions:${userId}`,
+        JSON.stringify(permissions),
+        'EX',
+        900,
+      );
+    } catch {
+      // Redis 写入失败不阻断登录/刷新；guard 读空缓存 → 40302 → 前端 refresh 重写
+    }
+
+    return permissions;
   }
 }
