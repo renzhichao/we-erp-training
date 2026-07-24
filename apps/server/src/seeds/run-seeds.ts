@@ -3,7 +3,7 @@ import { DataSource } from 'typeorm';
 import { seedCategories } from './category.seeds';
 import { seedConfigs } from './config.seeds';
 import { seedPermissions } from './permission.seeds';
-import { seedRoles } from './role.seeds';
+import { seedRolePermissions, seedRoles } from './role.seeds';
 import { seedUsers } from './user.seeds';
 import { seedLabels } from './label.seeds';
 
@@ -43,6 +43,7 @@ async function runSeeds(): Promise<void> {
 
       console.log('4. Seeding users...');
       await seedUsers(queryRunner);
+      await seedRolePermissions(queryRunner);
 
       console.log('5. Seeding configs...');
       await seedConfigs(queryRunner);
